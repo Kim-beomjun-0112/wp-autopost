@@ -6356,6 +6356,25 @@
   "page": "https://run-42195.com/race-detail.html?id=r117"
  },
  {
+  "id": "r395",
+  "title": "2026 모악트레일런",
+  "region": "jeolla",
+  "date": "2026-12-05",
+  "location": "전북 완주군 대한민국술테마박물관",
+  "price": "23K 60,000원 · 10K 40,000원",
+  "courses": [
+   "23K",
+   "10K"
+  ],
+  "applyPeriod": {
+   "start": "2026-10-26",
+   "end": "2026-11-20"
+  },
+  "applyUrl": null,
+  "description": "완주군과 완주군체육회가 주최하는 트레일런 대회로, 대한민국술테마박물관 일원에서 23K와 10K 코스로 진행됩니다. 오전 8시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r395"
+ },
+ {
   "id": "r365",
   "title": "2026 하남 미사 호수 에너지런",
   "region": "gyeonggi",
@@ -6589,6 +6608,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r024"
  },
  {
+  "id": "r396",
+  "title": "2026 평창 스노우런",
+  "region": "gangwon",
+  "date": "2026-12-12",
+  "location": "강원 평창군 알펜시아 스키점프센터",
+  "price": "챌린저 15km 70,000원 · 마스터 7.5km 50,000원 · 드림 100m 15,000원",
+  "courses": [
+   "15K",
+   "7.5K",
+   "100m"
+  ],
+  "applyPeriod": {
+   "start": "2026-10-24",
+   "end": "2026-11-20"
+  },
+  "applyUrl": null,
+  "description": "평창관광문화재단이 주최하는 겨울 러닝 대회로, 알펜시아 스키점프센터에서 15km·7.5km·100m 종목으로 열립니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r396"
+ },
+ {
   "id": "r386",
   "title": "화성레이스",
   "region": "gyeonggi",
@@ -6705,6 +6744,24 @@
   "applyUrl": "https://www.omrun.co.kr/",
   "description": "2026년의 마지막 달 영종 씨사이드파크 해안을 달리는 러닝대회로 12월 12일 오전 9시에 출발하며 하프·10km·5km 종목이 있다. 새마펄스가 주최하고 접수는 9월 14일부터 선착순으로 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r330"
+ },
+ {
+  "id": "r397",
+  "title": "2026 이순신 런 페스타",
+  "region": "chungcheong",
+  "date": "2026-12-13",
+  "location": "충남 아산시 신정호국민관광지 야외음악당",
+  "price": 10000,
+  "courses": [
+   "6.4K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-03",
+   "end": "2026-12-02"
+  },
+  "applyUrl": "https://yssmarathon.com/apply/",
+  "description": "(사)이순신백의종군길마라톤이 주최하는 대회로, 아산 신정호국민관광지 야외음악당에서 6.4km 코스로 진행됩니다. 선착순 1,000명이며 오전 8시 30분 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r397"
  },
  {
   "id": "r368",
