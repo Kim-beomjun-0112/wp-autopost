@@ -1,0 +1,132 @@
+---
+title: 예금 이자 계산 방법, 단리·월복리 세후 이자 예시표 (1천만·3천만·5천만 원)
+slug: deposit-interest-calculation-after-tax
+keyword: 예금 이자 계산 방법
+description: 예금 이자 계산 방법을 단리·월복리로 나누고 세금 15.4%를 뺀 세후 이자를 1천만·3천만·5천만 원 예시표로 정리했습니다.
+---
+<p>예금에 돈을 맡겨 두면 만기에 이자가 들어오는데, 막상 통장에 찍히는 금액은 생각보다 적어서 당황하는 분이 많습니다. 이번 글에서는 예금 이자 계산 방법을 단리와 월복리로 나누어 정리하고, 세금 15.4%를 뺀 세후 이자까지 계산해 보겠습니다.</p>
+<p>결론부터 말하면 <strong class="hl">이자에서 15.4%가 원천징수되기 때문에 세후 이자는 세전 이자의 약 84.6%</strong>입니다. 예를 들어 세전 이자가 100만 원이라면 실제로 받는 돈은 84만 6천 원이에요. 단리와 월복리의 차이는 1년 만기 기준으로는 크지 않다는 점도 표로 확인할 수 있습니다.</p>
+<p>이 글에서는 예금 이자 계산 방법의 기본 공식, 1천만·3천만·5천만 원 세후 이자 예시표, 비과세종합저축 같은 제도 확인법을 담았습니다. 표에 쓴 금리는 모두 계산을 위한 예시이며 현재 상품 금리가 아니라는 점을 먼저 말씀드립니다.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>단리 공식:</strong> 원금 × 연이율 × (개월 수 ÷ 12)</li>
+<li><strong>세금:</strong> 소득세 14% + 지방소득세 1.4% = <strong>15.4%</strong></li>
+<li><strong>예시:</strong> 3천만 원, 연 3.0% 단리 1년이면 세전 90만 원, 세후 <strong>761,400원</strong></li>
+<li><strong>예금 이자 계산 방법 핵심:</strong> 표시 금리가 세전인지, 단리인지 월복리인지부터 확인!</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">예금 이자 계산 방법, 단리와 월복리는 어떻게 다를까</h3>
+<p>단리는 원금에만 이자가 붙는 방식이고, 복리는 이미 붙은 이자에도 다시 이자가 붙는 방식입니다. 정기예금은 만기에 한꺼번에 이자를 주는 만기일시지급이 흔해서, <strong class="hl">1년 만기 예금은 단리로 계산한 값이 곧 이자</strong>인 경우가 많아요.</p>
+<p>단리는 <strong>원금 × 연이율 × 예치 개월 수 ÷ 12</strong>로 구하고, 월복리는 <strong>원금 × (1 + 연이율 ÷ 12)<sup>개월 수</sup> − 원금</strong>으로 구합니다. 이자를 매달 원금에 더해 다음 달 이자를 계산하는 상품이라면 후자에 가까워요.</p>
+<p>다만 상품마다 이자 지급 방식이 다릅니다. 만기에 한 번 받는 상품, 매달 이자를 받는 상품, 이자를 원금에 합쳐 굴리는 상품이 섞여 있어서 가입 전에 약관의 이자 계산 방식을 꼭 읽어야 합니다. 이 부분은 은행마다 달라질 수 있어 확정적으로 말하기 어렵습니다.</p>
+<p>또 하나 짚을 점은 적금입니다. 적금은 매달 넣는 돈의 예치 기간이 다 달라서 같은 금리여도 이자가 예금보다 훨씬 적게 나옵니다. 이 글의 예금 이자 계산 방법은 목돈을 한 번에 맡기는 예금 기준이에요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">예금 이자 계산 방법 예시표, 1천만·3천만·5천만 원 세후 이자</h3>
+<p>아래 표는 1년(12개월) 만기를 가정한 계산값입니다. 연 2.5%, 3.0%, 3.5%는 계산을 위해 임의로 고른 <strong>예시 금리</strong>이며 현재 판매 중인 상품의 금리가 아닙니다. 파이썬으로 계산한 뒤 원 단위에서 반올림했습니다.</p>
+<p>먼저 단리 기준입니다. <strong class="hl">세금 15.4%는 세전 이자에 곱해 계산</strong>하므로 세후 이자는 세전 이자 × 0.846입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">원금</th><th style="border:1px solid #ddd; padding:10px;">예시 금리</th><th style="border:1px solid #ddd; padding:10px;">세전 이자(단리)</th><th style="border:1px solid #ddd; padding:10px;">세후 이자</th><th style="border:1px solid #ddd; padding:10px;">세금 15.4%</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">250,000원</td><td style="border:1px solid #ddd; padding:10px;">211,500원</td><td style="border:1px solid #ddd; padding:10px;"><strong>38,500원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">300,000원</td><td style="border:1px solid #ddd; padding:10px;">253,800원</td><td style="border:1px solid #ddd; padding:10px;"><strong>46,200원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">350,000원</td><td style="border:1px solid #ddd; padding:10px;">296,100원</td><td style="border:1px solid #ddd; padding:10px;"><strong>53,900원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">750,000원</td><td style="border:1px solid #ddd; padding:10px;">634,500원</td><td style="border:1px solid #ddd; padding:10px;"><strong>115,500원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">900,000원</td><td style="border:1px solid #ddd; padding:10px;">761,400원</td><td style="border:1px solid #ddd; padding:10px;"><strong>138,600원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">1,050,000원</td><td style="border:1px solid #ddd; padding:10px;">888,300원</td><td style="border:1px solid #ddd; padding:10px;"><strong>161,700원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">1,250,000원</td><td style="border:1px solid #ddd; padding:10px;">1,057,500원</td><td style="border:1px solid #ddd; padding:10px;"><strong>192,500원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">1,500,000원</td><td style="border:1px solid #ddd; padding:10px;">1,269,000원</td><td style="border:1px solid #ddd; padding:10px;"><strong>231,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">1,750,000원</td><td style="border:1px solid #ddd; padding:10px;">1,480,500원</td><td style="border:1px solid #ddd; padding:10px;"><strong>269,500원</strong></td></tr>
+</tbody>
+</table>
+
+<p>다음은 매달 이자가 원금에 붙는 월복리 기준입니다. 같은 금리라도 단리보다 조금 더 많이 나오지만 1년 만기에서는 차이가 작습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">원금</th><th style="border:1px solid #ddd; padding:10px;">예시 금리</th><th style="border:1px solid #ddd; padding:10px;">세전 이자(월복리)</th><th style="border:1px solid #ddd; padding:10px;">세후 이자</th><th style="border:1px solid #ddd; padding:10px;">단리 대비 추가분</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">252,885원</td><td style="border:1px solid #ddd; padding:10px;">213,940원</td><td style="border:1px solid #ddd; padding:10px;">+2,885원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">304,160원</td><td style="border:1px solid #ddd; padding:10px;">257,319원</td><td style="border:1px solid #ddd; padding:10px;">+4,160원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">355,670원</td><td style="border:1px solid #ddd; padding:10px;">300,896원</td><td style="border:1px solid #ddd; padding:10px;">+5,670원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">758,654원</td><td style="border:1px solid #ddd; padding:10px;">641,821원</td><td style="border:1px solid #ddd; padding:10px;">+8,654원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">912,479원</td><td style="border:1px solid #ddd; padding:10px;">771,957원</td><td style="border:1px solid #ddd; padding:10px;">+12,479원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">1,067,009원</td><td style="border:1px solid #ddd; padding:10px;">902,689원</td><td style="border:1px solid #ddd; padding:10px;">+17,009원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">1,264,423원</td><td style="border:1px solid #ddd; padding:10px;">1,069,702원</td><td style="border:1px solid #ddd; padding:10px;">+14,423원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">1,520,798원</td><td style="border:1px solid #ddd; padding:10px;">1,286,595원</td><td style="border:1px solid #ddd; padding:10px;">+20,798원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5천만 원</td><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">1,778,348원</td><td style="border:1px solid #ddd; padding:10px;">1,504,482원</td><td style="border:1px solid #ddd; padding:10px;">+28,348원</td></tr>
+</tbody>
+</table>
+
+<p>예를 들어 5천만 원을 연 3.5%로 1년간 맡기면 단리 기준 세전 이자는 175만 원이고 세후는 1,480,500원입니다. 월복리 기준이면 세전 1,778,348원, 세후 1,504,482원으로 계산돼요. 두 방식의 세후 차이는 이 경우 약 2만 원 남짓입니다.</p>
+<p>표를 보면 <strong class="hl">같은 금리에서 원금이 3배가 되면 이자도 3배</strong>가 된다는 점이 분명합니다. 그래서 예금 이자 계산 방법을 익혀 두면 어떤 원금이든 비례해서 빠르게 어림할 수 있어요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">세후 이자 15.4% 구성과 비과세종합저축 등 제도 확인</h3>
+<p>예금 이자에는 소득세 14%와 지방소득세 1.4%(소득세의 10%)를 합친 15.4%가 원천징수되는 것이 일반적입니다. 은행이 이자를 줄 때 미리 떼기 때문에 별도로 신고하지 않아도 되는 경우가 대부분이에요.</p>
+<p>세금을 줄이는 제도로는 비과세종합저축이 알려져 있습니다. 알려진 바로는 전 금융기관 합산 원금 5천만 원까지 이자에 세금이 붙지 않는 제도이고, <strong class="hl">2026년부터는 가입 대상이 줄어든 것으로 보도</strong>되어 있어요. 대상과 한도는 법 개정에 따라 바뀔 수 있어 확정된 내용으로 단정하지 않겠습니다. 내가 해당되는지는 가입하려는 금융기관이나 국세청에서 확인하세요.</p>
+<p>세금우대 같은 과거 제도는 현재 신규 가입이 가능한지 제가 직접 확인하지 못했습니다. 그래서 이 글에서는 따로 설명하지 않았어요. 이름이 비슷한 상품 광고를 볼 때는 <strong class="hl">현재 가입 가능 여부와 적용 기한</strong>을 반드시 따져 보시기 바랍니다.</p>
+<p>이자와 배당 등 금융소득이 연 2천만 원을 넘으면 종합과세 대상이 될 수 있습니다. 예금만 크게 가진 분이라면 이 기준도 참고하세요. 자세한 내용은 아래 관련 글에서 정리했습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">예금 이자 계산 방법을 활용해 금리 비교할 때 볼 점</h3>
+<p>시중 은행의 1년 만기 정기예금 금리는 최근 보도 기준으로 대략 3%대 안팎에서 은행별로 갈리는 것으로 알려져 있습니다. 다만 제가 은행연합회나 금융감독원 공시 화면을 직접 열어 확인한 것이 아니어서 정확한 범위는 단정하기 어렵습니다. 최신 금리는 공식 비교 페이지에서 직접 확인하세요.</p>
+<p>금리를 비교할 때는 세 가지를 보면 좋습니다. 첫째, 표시된 금리가 우대금리를 포함한 최고금리인지 기본금리인지 봅니다. 둘째, <strong class="hl">세전 금리인지 세후 금리인지</strong>를 확인합니다. 셋째, 중도 해지하면 약정 금리보다 낮은 중도해지 금리가 적용될 수 있다는 점을 감안하세요.</p>
+<ol>
+<li><strong>이자 계산 방식 확인:</strong> 단리인지 월복리인지, 이자 지급 시기가 만기인지 매월인지 약관에서 봅니다.</li>
+<li><strong>세후로 환산:</strong> 광고 금리 × 0.846으로 세후 수준을 어림해 봅니다.</li>
+<li><strong>한도와 예금자보호 확인:</strong> 한 금융기관에 맡긴 원금과 이자의 합계가 보호 한도 안인지 점검합니다.</li>
+</ol>
+<p>금리가 조금 높아 보이는 상품이라도 <strong class="hl">우대 조건을 못 채우면 실제 이자는 줄어듭니다</strong>. 그러니 예금 이자 계산 방법으로 최소 금리와 최고 금리를 각각 계산해 두고 비교하면 판단이 쉬워져요.</p>
+<p>이 글은 정보 제공이 목적이며 특정 상품 가입을 권하지 않습니다. 예시표의 금리는 실제 상품과 무관합니다.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금통위·금리 일정 →</a>
+<a href="https://ipo.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">공모주 캘린더 · 투자 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/deposit-insurance-limit-1-billion/">예금자보호한도 1억 원 총정리, 시행일·원금+이자 합산·은행별 분산 계산표</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/financial-income-comprehensive-tax/">금융소득종합과세 2천만원 기준 정리</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 예금 이자 계산 방법에서 세후 이자는 어떻게 구하나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 세전 이자에 0.846을 곱하면 됩니다. 소득세 14%와 지방소득세 1.4%를 합한 15.4%를 뺀 값이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 단리와 월복리 중 어느 쪽이 유리한가요?</strong></p>
+<p style="margin:0 0 15px;">A2. 같은 금리라면 월복리가 조금 많습니다. 다만 1년 만기에서는 차이가 작고, 상품의 실제 지급 방식에 따라 달라요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 표의 금리로 지금 예금에 가입할 수 있나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 아닙니다. 연 2.5%, 3.0%, 3.5%는 계산을 위한 예시일 뿐이며 판매 중인 상품 금리가 아닙니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 6개월 예금이면 이자는 어떻게 계산하나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 단리라면 1년 이자의 절반으로 어림하면 됩니다. 공식의 개월 수에 6을 넣으면 돼요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 비과세종합저축은 누구나 가입할 수 있나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 대상이 제한된 제도로 알려져 있고 최근 축소되었다는 보도가 있습니다. 가입 가능 여부는 금융기관이나 국세청에서 확인하세요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 은행별 1년 정기예금 금리 보도: <a href="https://kbmaeil.com/article/20260910500499" target="_blank" rel="noopener">KB매일(2026.9.10)</a><br>
+· 정기예금 금리 수준 보도: <a href="https://news.bizwatch.co.kr/article/finance/2026/09/21/0035" target="_blank" rel="noopener">비즈워치(2026.9.21)</a><br>
+· 이자 세율·비과세종합저축 정리: <a href="https://wikidocs.net/blog/@Insight_Lab/23860/" target="_blank" rel="noopener">위키독스 블로그 정리글</a><br>
+· 공식 금리와 세법은 은행연합회·금융감독원 금융상품한눈에, 국세청에서 직접 확인하세요. 위 자료는 보도와 정리글이며 공식 공시가 아닙니다.<br>
+· 이 글은 계산 예시를 담은 정보 제공 글이며 투자·가입 권유가 아닙니다. 제도와 금리는 바뀔 수 있습니다.
+</div>
+
+<p>정리하면 예금 이자 계산 방법의 핵심은 단리·월복리 구분, 그리고 세전 이자에서 15.4%를 뺀 세후 이자입니다. 가입 전에 약관의 계산 방식과 우대 조건을 확인해 두세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

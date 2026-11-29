@@ -1,0 +1,25 @@
+{
+  "site_url": "https://festival.happylife9004.com",
+  "site_label": "매일매일e축제",
+  "site_tagline": "전국 축제 일정·주차·먹거리, 가기 전에 한 번에 확인",
+  "post_status": "draft",
+  "posts_per_run": 1,
+  "adsense": {
+    "client": "ca-pub-8138876695859224",
+    "top_slot": "8124593524",
+    "middle_slot": "8124593524",
+    "bottom_multiplex_slot": "1501566157"
+  },
+  "categories": {
+    "festival": {
+      "label": "전국축제",
+      "color": "#F2542D",
+      "social_link_url": "https://fc.qjawnsl112.com/",
+      "social_link_text": "전국 축제 날짜별로 한눈에 보기"
+    }
+  },
+  "calendar": {
+    "url": "https://fc.qjawnsl112.com/",
+    "name": "전국 축제 캘린더"
+  }
+}

@@ -1,0 +1,61 @@
+name: 글 자동 발행
+
+on:
+  schedule:
+    # 3시간 칸(0·3·6·9·12·15·18·21시)마다 글 1편. GitHub 예약이 가끔 빠지므로 매시 두 번 걸어 두고,
+    # 그 칸에 이미 발행됐으면 scripts/slot_guard.py 가 건너뛰고, 예약이 빠져 오늘 몫보다 적으면 따라잡는다. (한국시간 = UTC+9)
+    # (사용량 절약) 매시간 → 발행 칸 시간(UTC 0·3·…·21시 = 한국 9·12·…·6시)에 두 번 + 다음 시간에 한 번만 확인
+    - cron: "7,37 */3 * * *"
+    - cron: "7 1-23/3 * * *"
+  workflow_dispatch:        # Actions 탭에서 수동 실행
+  push:
+    paths:
+      - "run-now.txt"       # 이 파일을 고쳐서 올리면 즉시 1편 발행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 이 시간 칸에 이미 발행했는지 확인
+        id: guard
+        run: python3 scripts/slot_guard.py
+
+      - uses: actions/setup-python@v6
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: 한글 폰트·이미지 도구 설치
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 글 1편 발행
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python scripts/publish.py
+
+      - name: 발행 기록 저장
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A .
+          git diff --cached --quiet || git commit -m "발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q

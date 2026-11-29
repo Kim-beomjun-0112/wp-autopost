@@ -1,0 +1,54 @@
+name: 축제 SNS 토큰 연장 (매월 1·15일)
+
+# 매일매일e축제 인스타·스레드 계정의 장기 토큰(60일)을 연장한다.
+# 메타가 새 토큰 문자열을 돌려주면 저장소 시크릿에 다시 써 넣어야 하므로 GH_PAT(repo 권한 PAT)가 필요하다.
+# PAT 가 없으면 연장만 하고, 토큰 문자열이 바뀐 경우 실패로 알려 준다.
+on:
+  schedule:
+    - cron: "23 1 1,15 * *"   # 한국시간 10:23
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+    steps:
+      - name: 스레드 토큰 연장
+        env:
+          TOKEN: ${{ secrets.FESTIVAL_THREADS_ACCESS_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "FESTIVAL_THREADS_ACCESS_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.threads.net/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" --data-urlencode "access_token=$TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ 스레드 연장 실패:"; echo "$out" | jq '.error | {type, code, message}'; exit 1; fi
+          echo "✅ 스레드 연장됨 (남은 시간 초): $(echo "$out" | jq '.expires_in')"
+          new=$(echo "$out" | jq -r '.access_token')
+          if [ "$new" != "$TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set FESTIVAL_THREADS_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$new" && echo "🔑 새 스레드 토큰을 시크릿에 저장했어요"
+            else
+              echo "❌ 새 토큰 문자열이 나왔는데 GH_PAT 가 없어 시크릿에 저장하지 못했어요. 메타 개발자 페이지에서 토큰을 다시 받아 등록해 주세요."; exit 1
+            fi
+          fi
+      - name: 인스타 토큰 연장
+        env:
+          TOKEN: ${{ secrets.FESTIVAL_IG_ACCESS_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "FESTIVAL_IG_ACCESS_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" --data-urlencode "access_token=$TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ 인스타 연장 실패:"; echo "$out" | jq '.error | {type, code, message}'; exit 1; fi
+          echo "✅ 인스타 연장됨 (남은 시간 초): $(echo "$out" | jq '.expires_in')"
+          new=$(echo "$out" | jq -r '.access_token')
+          if [ "$new" != "$TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then
+              gh secret set FESTIVAL_IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$new" && echo "🔑 새 인스타 토큰을 시크릿에 저장했어요"
+            else
+              echo "❌ 새 토큰 문자열이 나왔는데 GH_PAT 가 없어 시크릿에 저장하지 못했어요. 메타 개발자 페이지에서 토큰을 다시 받아 등록해 주세요."; exit 1
+            fi
+          fi

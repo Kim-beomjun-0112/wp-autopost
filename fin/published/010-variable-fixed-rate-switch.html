@@ -1,0 +1,156 @@
+---
+title: 변동금리 고정금리 갈아타기 손익분기 계산, 중도상환수수료·DSR 비교 (1억·3억·5억)
+slug: variable-fixed-rate-switch
+keyword: 변동금리 고정금리 갈아타기
+description: 변동금리 고정금리 갈아타기 전 중도상환수수료, 부대비용, 스트레스 DSR을 비교하고 1억·3억·5억 손익분기 개월 수를 계산했습니다.
+---
+<p>대출 금리가 오르내릴 때마다 변동금리 고정금리 갈아타기를 검토하는 분이 많습니다. 금리 차만 보고 움직이면 중도상환수수료와 부대비용 때문에 기대한 만큼 이득이 나지 않을 수 있어서, 이 글에서는 변동금리 고정금리 갈아타기 시 비교할 항목을 숫자로 정리했습니다.</p>
+<p>결론부터 말하면 <strong class="hl">손익분기 개월 수는 대출 잔액과 상관없이 수수료율÷금리 차로 정해집니다</strong>. 수수료율 0.65%, 금리 차 0.5%p라면 약 15.6개월 안에 아끼는 이자가 수수료를 넘는다는 계산이에요. 다만 이는 어림 계산이고, 실제 조건은 은행과 상품마다 다릅니다.</p>
+<p>이 글에서는 중도상환수수료 구조, 인지세·근저당 설정비 같은 부대비용, 갈아타기 서비스와 스트레스 DSR의 관계, 직접 계산한 손익분기표를 순서대로 다룹니다. 변동금리 고정금리 갈아타기를 고민 중이라면 내 대출 약정서를 옆에 두고 대입해 보세요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>중도상환수수료:</strong> 대출일부터 <strong>3년 이내</strong> 상환 시에만 부과 가능 (금융소비자보호법)</li>
+<li><strong>은행 주담대 평균 수수료율:</strong> 2025년 1월 13일 신규 대출부터 고정·변동 모두 <strong>0.65%</strong></li>
+<li><strong>손익분기 공식:</strong> 수수료율 ÷ 금리 차 × 12 = <strong>개월 수</strong></li>
+<li><strong>변동금리 고정금리 갈아타기 핵심:</strong> 금리 차보다 내 약정서의 수수료율과 남은 기간부터 확인!</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">변동금리 고정금리 갈아타기 전에 비교할 항목, 금리 차와 중도상환수수료</h3>
+<p>가장 먼저 볼 것은 새 대출과 기존 대출의 금리 차입니다. 이때 같은 기준으로 비교해야 해요. 변동금리는 시장금리에 따라 바뀌는 대신 시작 금리가 낮은 경우가 있고, 고정금리는 정해진 기간 동안 금리가 유지되는 대신 시작 금리가 더 높은 경우가 있습니다. 어느 쪽이 유리한지는 앞으로의 금리 흐름에 달려 있어 누구도 확정할 수 없습니다.</p>
+<p>두 번째는 중도상환수수료입니다. 금융위원회에 따르면 현행 금융소비자 보호에 관한 법률상 <strong class="hl">대출일부터 3년 이내에 상환하는 경우에만</strong> 중도상환수수료를 부과할 수 있습니다. 즉 대출을 받은 지 3년이 지났다면 수수료 없이 갈아탈 수 있는 구조예요. 다만 상품별 약정 내용은 다를 수 있으니 약정서에서 면제 시점을 확인해야 합니다.</p>
+<p>수수료율은 2025년 1월 13일 신규 대출부터 내려갔습니다. 금융위원회 보도자료 기준으로 5대 시중은행 주택담보대출 평균 수수료율은 고정금리 1.4%에서 0.65%로, 변동금리 1.2%에서 0.65%로 낮아졌습니다. 기존 대출은 영향을 받지 않아서, <strong class="hl">2025년 1월 이전에 받은 대출이라면 더 높은 수수료율이 약정돼 있을 수 있어요</strong>.</p>
+<p>또 금융위원회는 수수료에 포함할 수 있는 항목을 실비용으로 제한했습니다. 자금운용 차질에 따른 기회비용과, 인지세·감정평가수수료·담보권설정비 같은 행정·모집비용이에요. 상호금융권은 2026년 1월 1일 신규 대출부터 담보대출 수수료율이 0.6~0.9% 수준으로 내려갔다는 보도도 있었으므로, 이용 중인 금융권에 따라 따로 확인해야 합니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">항목</th><th style="border:1px solid #ddd; padding:10px;">확인된 내용</th><th style="border:1px solid #ddd; padding:10px;">내 대출에서 볼 곳</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">면제 시점</td><td style="border:1px solid #ddd; padding:10px;">대출일부터 3년 이내 상환 시에만 부과 가능</td><td style="border:1px solid #ddd; padding:10px;">대출 실행일, 약정서</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">은행 주담대 평균 수수료율</td><td style="border:1px solid #ddd; padding:10px;">신규 대출(2025.1.13~) 고정·변동 각 0.65%</td><td style="border:1px solid #ddd; padding:10px;">약정서의 수수료율</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">기존 대출</td><td style="border:1px solid #ddd; padding:10px;">인하 전 약정 유지 (고정 1.4%, 변동 1.2% 평균 수준)</td><td style="border:1px solid #ddd; padding:10px;">대출 실행 시점</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">부과 가능 실비용</td><td style="border:1px solid #ddd; padding:10px;">기회비용, 인지세·감정평가·담보권설정비 등</td><td style="border:1px solid #ddd; padding:10px;">수수료 산정 내역</td></tr>
+</tbody>
+</table>
+
+<p>표의 평균값은 어디까지나 평균이라서 은행마다, 상품마다 다릅니다. 또 수수료는 남은 기간에 따라 줄어드는 구조가 일반적이라고 알려져 있지만, 구체적인 계산식은 은행 약정에 따르므로 이 글에서는 수수료율을 일정하다고 가정했어요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">인지세·근저당 설정비, 대환대출 인프라와 갈아타기 서비스</h3>
+<p>수수료 말고도 변동금리 고정금리 갈아타기에는 부대비용이 따라붙을 수 있습니다. 새 은행에서 담보를 다시 잡는다면 근저당권 설정에 드는 비용과 인지세, 감정평가 비용이 문제가 되고, 기존 담보는 말소 비용이 듭니다. 한 보도는 근저당권 말소 비용이 4~6만 원 수준이라고 전했지만, 금액은 대출 규모와 금융사에 따라 달라서 이 글에서는 표에 넣지 않았어요.</p>
+<p>이런 번거로움을 줄이려고 만들어진 것이 대출 갈아타기 서비스입니다. 정책브리핑 자료에 따르면 주택담보대출 갈아타기는 <strong class="hl">2024년 1월 9일</strong>에 시작됐고, 대상은 시세 조회가 가능한 10억 원 이하 아파트 담보대출입니다. 심사에는 약 2~7일이 걸린다고 안내됐어요.</p>
+<p>금융위원회가 2024년 6월 발표한 개선과제에는 같은 해 9월부터 서비스 대상을 빌라와 주거용 오피스텔 담보대출로 넓힐 예정이라는 내용도 있었습니다. 다만 이후 실제 확대 범위와 현재 대상은 이번에 확인하지 못했으니, 이용 전에 각 은행 앱이나 대출비교 플랫폼에서 대상 여부를 보세요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">비교 항목</th><th style="border:1px solid #ddd; padding:10px;">갈아타기 서비스(확인된 범위)</th><th style="border:1px solid #ddd; padding:10px;">직접 은행 방문</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">시작 시점</td><td style="border:1px solid #ddd; padding:10px;">주담대 2024년 1월 9일</td><td style="border:1px solid #ddd; padding:10px;">해당 없음</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">대상</td><td style="border:1px solid #ddd; padding:10px;">시세 조회 가능한 10억 원 이하 아파트 담보대출(시행 당시)</td><td style="border:1px solid #ddd; padding:10px;">상품별 상이</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">심사 기간</td><td style="border:1px solid #ddd; padding:10px;">약 2~7일 안내</td><td style="border:1px solid #ddd; padding:10px;">은행별 상이</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">부대비용</td><td style="border:1px solid #ddd; padding:10px;">서비스 자료에서 확인 못 함</td><td style="border:1px solid #ddd; padding:10px;">약정서·상담에서 확인</td></tr>
+</tbody>
+</table>
+
+<p>서비스를 쓰더라도 중도상환수수료가 사라지는 것은 아닙니다. 기존 대출의 수수료 부과 여부는 대출일 기준 3년이라는 앞의 규정이 그대로 적용되므로, 서비스 화면에 보이는 금리 차만으로 판단하지 마세요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">변동금리 고정금리 갈아타기와 스트레스 DSR의 관계</h3>
+<p>대환은 새로 대출을 받는 것이므로 DSR 심사가 따라옵니다. 정책브리핑의 갈아타기 Q&amp;A는 현재 DSR 규제비율(은행 40%, 제2금융권 50%)을 초과하는 차주는 주담대 대환이 어렵다고 안내했습니다. 전세대출은 DSR 산정에서 제외된다는 설명도 있었습니다.</p>
+<p>스트레스 DSR은 금융위원회 발표 기준으로 2025년 7월 1일부터 3단계가 시행됐고, 전 업권의 가계대출에 스트레스 금리 기본 1.50%(지방 주담대 0.75%)를 반영합니다. 그래서 변동금리 고정금리 갈아타기 때 고정형이냐 변동형이냐에 따라 한도가 달라질 수 있어요. 금리 유형별 반영 비율은 은행에 문의해야 정확합니다.</p>
+<p>갈아타기와 스트레스 DSR의 관계는 2024년 보도가 자세합니다. 당시 타행 대환에는 스트레스 금리가 단계적으로 반영되고, 같은 은행 안에서 한도 증액 없이 갈아타는 자행대환은 그해 말까지 적용을 유예한다고 전해졌어요. 다만 <strong class="hl">3단계가 시행된 지금도 자행대환 예외가 그대로인지는 이번에 확인하지 못했습니다</strong>. 금융위원회 3단계 보도자료 본문에서는 대환 관련 규정을 찾지 못했어요.</p>
+<p>따라서 지금 시점에는 "자행대환이면 DSR이 면제된다"고 단정하면 안 됩니다. 거래 은행에 증액 없는 대환의 DSR 적용 여부와 한도 계산 방식을 직접 묻는 것이 정확합니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">변동금리 고정금리 갈아타기 손익분기 개월 수 계산표</h3>
+<p>이제 변동금리 고정금리 갈아타기가 이득이 되는 시점을 계산해 보겠습니다. 가정은 <strong class="hl">대출 잔액 전액 대환, 이자만 낸다고 가정, 금리 차는 만기까지 유지, 수수료율은 일정, 인지세·설정비 등 부대비용 제외</strong>입니다. 손익분기 개월 수는 중도상환수수료 ÷ 월 이자 절감액으로 구했어요.</p>
+<p>먼저 신규 대출 은행 평균 수수료율인 0.65%를 대입한 결과입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">대출 잔액</th><th style="border:1px solid #ddd; padding:10px;">금리 차</th><th style="border:1px solid #ddd; padding:10px;">중도상환수수료</th><th style="border:1px solid #ddd; padding:10px;">월 이자 절감</th><th style="border:1px solid #ddd; padding:10px;">손익분기</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">65만 원</td><td style="border:1px solid #ddd; padding:10px;">2.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>26.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">65만 원</td><td style="border:1px solid #ddd; padding:10px;">4.2만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>15.6개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">65만 원</td><td style="border:1px solid #ddd; padding:10px;">8.3만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>7.8개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">195만 원</td><td style="border:1px solid #ddd; padding:10px;">7.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>26.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">195만 원</td><td style="border:1px solid #ddd; padding:10px;">12.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>15.6개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">195만 원</td><td style="border:1px solid #ddd; padding:10px;">25.0만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>7.8개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">325만 원</td><td style="border:1px solid #ddd; padding:10px;">12.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>26.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">325만 원</td><td style="border:1px solid #ddd; padding:10px;">20.8만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>15.6개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">325만 원</td><td style="border:1px solid #ddd; padding:10px;">41.7만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>7.8개월</strong></td></tr>
+</tbody>
+</table>
+
+<p>다음은 2025년 1월 이전 변동금리 은행 평균이던 1.2%를 가정한 표입니다. 인하 전에 받은 대출이라면 이 쪽에 가까울 수 있어요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">대출 잔액</th><th style="border:1px solid #ddd; padding:10px;">금리 차</th><th style="border:1px solid #ddd; padding:10px;">중도상환수수료</th><th style="border:1px solid #ddd; padding:10px;">월 이자 절감</th><th style="border:1px solid #ddd; padding:10px;">손익분기</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">120만 원</td><td style="border:1px solid #ddd; padding:10px;">2.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>48.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">120만 원</td><td style="border:1px solid #ddd; padding:10px;">4.2만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>28.8개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">120만 원</td><td style="border:1px solid #ddd; padding:10px;">8.3만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>14.4개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">360만 원</td><td style="border:1px solid #ddd; padding:10px;">7.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>48.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">360만 원</td><td style="border:1px solid #ddd; padding:10px;">12.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>28.8개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">360만 원</td><td style="border:1px solid #ddd; padding:10px;">25.0만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>14.4개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">0.3%p</td><td style="border:1px solid #ddd; padding:10px;">600만 원</td><td style="border:1px solid #ddd; padding:10px;">12.5만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>48.0개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">0.5%p</td><td style="border:1px solid #ddd; padding:10px;">600만 원</td><td style="border:1px solid #ddd; padding:10px;">20.8만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>28.8개월</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">1.0%p</td><td style="border:1px solid #ddd; padding:10px;">600만 원</td><td style="border:1px solid #ddd; padding:10px;">41.7만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>14.4개월</strong></td></tr>
+</tbody>
+</table>
+
+<p>표를 보면 잔액이 달라도 개월 수는 같습니다. 수수료와 이자 절감이 모두 잔액에 비례하기 때문이에요. 같은 금리 차 0.5%p라면 수수료율 0.65%는 15.6개월, 1.2%는 28.8개월이 걸립니다. <strong class="hl">금리 차가 작고 수수료율이 높을수록 손익분기가 길어지고</strong>, 대출 만기가 그보다 짧거나 도중에 다시 금리가 바뀌면 계산이 달라져요.</p>
+<p>실제 계산에서는 부대비용을 더하고, 원금이 줄어드는 만큼 절감액을 낮추고, 새 대출 금리가 바뀔 가능성도 반영해야 합니다. 변동금리 고정금리 갈아타기는 한 번의 계산보다 조건이 바뀔 때마다 다시 계산하는 쪽이 안전해요. 이 글은 정보 제공이며 특정 대출을 권하지 않습니다.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://zipprice.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">전국 집값 · 지역별 실거래가 →</a>
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금통위·금리 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/base-rate-loan-interest/">기준금리 3% 대출 이자 얼마나 늘었나? 1억·3억·5억 계산표</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/yearend-card-ratio/">연말정산 카드 사용 비율, 10~12월 이렇게 채우세요</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 중도상환수수료는 언제까지 내나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 금융위원회 설명 기준으로 대출일부터 3년 이내에 상환할 때만 부과할 수 있습니다. 3년이 지나면 부과 대상에서 빠지지만, 약정 내용은 꼭 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 은행 주담대 수수료율은 얼마인가요?</strong></p>
+<p style="margin:0 0 15px;">A2. 2025년 1월 13일 신규 대출부터 5대 시중은행 평균이 고정·변동 모두 0.65%로 발표됐습니다. 이전 대출과 다른 금융권은 달라요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 갈아타기 서비스를 쓰면 수수료가 면제되나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 확인한 자료에서는 그런 내용이 없습니다. 기존 대출의 수수료는 약정과 3년 규정에 따라 별도로 판단해야 해요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 자행대환은 스트레스 DSR을 안 받나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 2024년에는 증액 없는 자행대환에 한해 연말까지 유예한다는 보도가 있었으나, 3단계 시행 후 현재 기준은 확인하지 못했습니다. 은행에 문의하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 손익분기가 지나면 무조건 이득인가요?</strong></p>
+<p style="margin:0 0 0px;">A5. 아닙니다. 부대비용, 금리 재산정, 원금 감소를 반영하지 않은 단순 계산이라서 실제 결과는 다를 수 있어요.</p>
+
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 중도상환수수료율 인하(2025.1.13 신규 대출, 3년 규정, 실비용): <a href="https://www.fsc.go.kr/no010101/83833" target="_blank" rel="noopener">금융위원회 보도자료</a>, <a href="https://www.fsc.go.kr/edu/news/83839" target="_blank" rel="noopener">금융위원회 금융소식</a><br>
+· 상호금융 수수료 개편·근저당 말소 비용 보도: <a href="https://www.imaeil.com/page/view/2026092215484210716" target="_blank" rel="noopener">매일신문(2026.9.22)</a><br>
+· 주담대 갈아타기 서비스 Q&amp;A: <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148924607" target="_blank" rel="noopener">정책브리핑(대한민국 정부)</a><br>
+· 갈아타기 서비스 개선과제(2024.6.18): <a href="https://www.fsc.go.kr/no010101/82491" target="_blank" rel="noopener">금융위원회 보도참고</a><br>
+· 3단계 스트레스 DSR 시행방안: <a href="https://www.fsc.go.kr/no010101/84617" target="_blank" rel="noopener">금융위원회 보도자료</a><br>
+· 2024년 갈아타기와 스트레스 DSR 보도: <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01226726638794784" target="_blank" rel="noopener">이데일리</a><br>
+· 손익분기표는 위 가정(이자만 납부, 금리 차 유지, 수수료율 일정, 부대비용 제외)으로 직접 계산한 어림값입니다.<br>
+· 이 글은 정보 제공 글이며 대출 권유가 아닙니다. 제도와 금리는 바뀔 수 있으니 금융당국·거래 은행 안내를 확인하세요.
+</div>
+
+<p>정리하면 변동금리 고정금리 갈아타기는 금리 차 하나가 아니라 수수료율, 3년 기준, 부대비용, DSR이라는 네 가지를 함께 놓고 비교하는 일입니다. 손익분기 공식에 내 약정서의 숫자를 넣어 보는 것부터 시작해 보세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

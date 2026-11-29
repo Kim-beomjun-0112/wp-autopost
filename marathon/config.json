@@ -1,0 +1,37 @@
+{
+  "site_url": "https://marathon.happylife9004.com",
+  "site_label": "run-42195",
+  "site_tagline": "마라톤 대회 일정·준비물·러닝화, 달리기 전에 한 번에 확인",
+  "post_status": "draft",
+  "posts_per_run": 1,
+  "adsense": {
+    "client": "ca-pub-8138876695859224",
+    "top_slot": "8124593524",
+    "middle_slot": "8124593524",
+    "bottom_multiplex_slot": "1501566157"
+  },
+  "categories": {
+    "race": {
+      "label": "마라톤 대회",
+      "color": "#101012",
+      "default_cta_url": "https://run-42195.com/races.html",
+      "default_cta_text": "전국 마라톤 일정 한눈에 보기"
+    },
+    "shoes": {
+      "label": "러닝화·장비",
+      "color": "#101012",
+      "default_cta_url": "https://run-42195.com/guide/running-shoes-guide.html",
+      "default_cta_text": "러닝화 고르는 법 가이드 보기"
+    },
+    "running": {
+      "label": "러닝 이야기",
+      "color": "#101012",
+      "default_cta_url": "https://run-42195.com/races.html",
+      "default_cta_text": "전국 마라톤 일정 한눈에 보기"
+    }
+  },
+  "site": {
+    "url": "https://run-42195.com/",
+    "name": "RUN42195"
+  }
+}

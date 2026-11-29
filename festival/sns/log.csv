@@ -1,0 +1,159 @@
+date,time,slug,channel,status,post_id,note
+2026-10-28,00:36,yeosu-night-sea-fireworks-festival,threads,error,,"POST https://graph.threads.net/v1.0/me/threads → 400: {""error"":{""message"":""An unknown error occurred"",""type"":""OAuthException"",""code"":1,""error_subcode"""
+2026-10-28,00:36,yeosu-night-sea-fireworks-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media → 400: {""error"":{""message"":""Only photo or video can be accepted as media type."",""type"":"
+2026-10-28,08:59,yeosu-night-sea-fireworks-festival,threads,posted,18113145278155358,
+2026-10-28,08:59,yeosu-night-sea-fireworks-festival,ig,posted,18021062024940027,
+2026-10-28,11:20,yanggu-punchbowl-apple-siraegi-festival,threads,posted,18060949514553171,
+2026-10-28,11:20,yanggu-punchbowl-apple-siraegi-festival,ig,posted,18414703903083516,
+2026-10-28,11:20,cheongju-wondosim-golmokgil-festival,threads,posted,18453370048120089,
+2026-10-28,11:20,cheongju-wondosim-golmokgil-festival,ig,posted,18472149790187124,
+2026-10-28,11:20,yesan-uijoeun-brothers-festival,threads,posted,17946761802358009,
+2026-10-28,11:20,yesan-uijoeun-brothers-festival,ig,posted,17912965935474301,
+2026-10-28,11:20,hwasun-unju-culture-festival,threads,posted,18114902183133563,
+2026-10-28,11:20,hwasun-unju-culture-festival,ig,posted,17876708097584654,
+2026-10-28,11:20,seoul-cafe-show,threads,posted,18170490118482080,
+2026-10-28,11:20,seoul-cafe-show,ig,skipped,,daily max
+2026-10-28,11:20,choenamdan-bangeo-festival,threads,posted,18014305358989201,
+2026-10-28,11:20,choenamdan-bangeo-festival,ig,skipped,,daily max
+2026-10-28,11:20,jeju-citrus-expo-festival,threads,posted,17992131380862028,
+2026-10-28,11:20,jeju-citrus-expo-festival,ig,skipped,,daily max
+2026-10-28,18:45,hampyeong-gukhyang-daejeon-2026-festival,threads,posted,18096991838654066,
+2026-10-28,18:45,hampyeong-gukhyang-daejeon-2026-festival,ig,skipped,,daily max
+2026-10-28,18:45,seoul-wellness-travel-week-festival,threads,posted,18117629242817797,
+2026-10-28,18:45,seoul-wellness-travel-week-festival,ig,skipped,,daily max
+2026-10-29,11:29,seongnamdong-coffee-festival,threads,posted,17947979235358112,
+2026-10-29,11:29,seongnamdong-coffee-festival,ig,posted,18007282133808262,
+2026-10-29,11:29,busan-illustration-fair,threads,posted,18104533166380046,
+2026-10-29,11:29,busan-illustration-fair,ig,skipped,,daily max
+2026-10-29,19:02,yeongam-wolchulsan-moonlight-music-festival,threads,posted,17999667123042902,
+2026-10-29,19:02,yeongam-wolchulsan-moonlight-music-festival,ig,skipped,,daily max
+2026-10-29,19:02,ulsan-taehwagang-national-garden-autumn-festival-2026,threads,posted,17932750605164727,
+2026-10-29,19:02,ulsan-taehwagang-national-garden-autumn-festival-2026,ig,skipped,,daily max
+2026-10-30,11:39,light-on-sejong-festival-2026,threads,posted,18171033337469817,
+2026-10-30,11:39,light-on-sejong-festival-2026,ig,posted,17970468285188903,
+2026-10-30,11:39,hipknic-festival-in-ulsan-2026,threads,posted,17943000921373540,
+2026-10-30,11:39,hipknic-festival-in-ulsan-2026,ig,skipped,,daily max
+2026-10-30,19:07,pohang-international-music-festival-2026,threads,posted,18084268475339323,
+2026-10-30,19:07,pohang-international-music-festival-2026,ig,skipped,,daily max
+2026-10-30,19:07,gyeongsan-companion-animal-culture-festival-2026,threads,posted,18125178139908311,
+2026-10-30,19:07,gyeongsan-companion-animal-culture-festival-2026,ig,skipped,,daily max
+2026-10-31,11:27,tongyeong-fishermen-market-port-village-festival,threads,posted,17983075832908371,
+2026-10-31,11:27,tongyeong-fishermen-market-port-village-festival,ig,posted,17908380984570519,
+2026-10-31,11:27,incheon-international-design-fair-festival,threads,posted,18112287503593176,
+2026-10-31,11:27,incheon-international-design-fair-festival,ig,skipped,,daily max
+2026-10-31,18:43,k-rice-festa-goyang-festival,threads,posted,18141760126624589,
+2026-10-31,18:43,k-rice-festa-goyang-festival,ig,skipped,,daily max
+2026-10-31,18:43,seoul-illustration-fair-v22-festival,threads,posted,18138260677726154,
+2026-10-31,18:43,seoul-illustration-fair-v22-festival,ig,skipped,,daily max
+2026-11-01,11:16,busan-bridge-marathon-festival,threads,posted,18136749250663612,
+2026-11-01,11:16,busan-bridge-marathon-festival,ig,posted,18101488838390314,
+2026-11-01,11:16,andong-independence-fair-2026,threads,posted,18115258916597278,
+2026-11-01,11:16,andong-independence-fair-2026,ig,skipped,,daily max
+2026-11-02,11:34,sokrisan-festival-2026,threads,posted,17910458898661305,
+2026-11-02,11:34,sokrisan-festival-2026,ig,posted,18078338738742556,
+2026-11-02,11:34,seosan-chrysanthemum-festival-2026,threads,posted,17915558607503263,
+2026-11-02,11:34,seosan-chrysanthemum-festival-2026,ig,skipped,,daily max
+2026-11-02,20:15,jinan-highland-kimchi-bossam-festival-2026,threads,posted,18252243529310425,
+2026-11-02,20:15,jinan-highland-kimchi-bossam-festival-2026,ig,skipped,,daily max
+2026-11-03,12:57,pohang-guryongpo-gwamegi-festival,threads,posted,17973804591169257,
+2026-11-03,12:57,pohang-guryongpo-gwamegi-festival,ig,posted,18099980672101811,
+2026-11-05,12:31,seosan-eorigul-jeot-festival,threads,posted,18034784582905269,
+2026-11-05,12:31,seosan-eorigul-jeot-festival,ig,posted,18646452484047282,
+2026-11-05,12:31,seoul-lantern-festival-gwanghwamun-market-festival,threads,posted,18151838731480996,
+2026-11-05,12:31,seoul-lantern-festival-gwanghwamun-market-festival,ig,skipped,,daily max
+2026-11-05,22:15,yangchon-dried-persimmon-festival,threads,posted,18082166048711147,
+2026-11-05,22:15,yangchon-dried-persimmon-festival,ig,skipped,,daily max
+2026-11-05,22:15,waemok-sunset-sunrise-festival,threads,posted,18347008315282392,
+2026-11-05,22:15,waemok-sunset-sunrise-festival,ig,skipped,,daily max
+2026-11-05,22:15,haenam-ttangkkeut-sunset-sunrise-festival,threads,posted,17978158623153762,
+2026-11-05,22:15,haenam-ttangkkeut-sunset-sunrise-festival,ig,skipped,,daily max
+2026-11-06,12:28,homigot-sunrise-festival,threads,posted,18087229925320394,
+2026-11-06,12:28,homigot-sunrise-festival,ig,posted,18400721122167320,
+2026-11-07,11:51,hwadamsup-autumn-festival,threads,posted,17930392605186179,
+2026-11-07,11:51,hwadamsup-autumn-festival,ig,posted,18208123786375305,
+2026-11-07,11:51,goheung-yuja-festival,threads,posted,18149456116536386,
+2026-11-07,11:51,goheung-yuja-festival,ig,skipped,,daily max
+2026-11-07,19:17,gunsan-fireworks-festival,threads,posted,18159734806507297,
+2026-11-07,19:17,gunsan-fireworks-festival,ig,skipped,,daily max
+2026-11-07,19:17,pohang-international-fireworks-festival,threads,posted,18003785699800537,
+2026-11-07,19:17,pohang-international-fireworks-festival,ig,skipped,,daily max
+2026-11-08,11:32,gstar-2026-festival,threads,posted,18350033992267306,
+2026-11-08,11:32,gstar-2026-festival,ig,posted,18148232491577600,
+2026-11-08,11:32,iksan-k-gimjang-festival,threads,posted,17895597603433110,
+2026-11-08,11:32,iksan-k-gimjang-festival,ig,skipped,,daily max
+2026-11-08,19:27,paju-jangdan-bean-festival,threads,posted,18144310072524348,
+2026-11-08,19:27,paju-jangdan-bean-festival,ig,skipped,,daily max
+2026-11-08,19:27,wolchulsan-chrysanthemum-festival,threads,posted,17916534666279492,
+2026-11-08,19:27,wolchulsan-chrysanthemum-festival,ig,skipped,,daily max
+2026-11-09,11:43,namsan-dulle-gil-autumn-picnic-festival,threads,posted,17915146005493722,
+2026-11-09,11:43,namsan-dulle-gil-autumn-picnic-festival,ig,posted,18344474695285222,
+2026-11-09,11:43,sinwon-market-night-market-festival,threads,posted,17971980774190574,
+2026-11-09,11:43,sinwon-market-night-market-festival,ig,skipped,,daily max
+2026-11-09,20:39,pohang-marine-corps-culture-festival,threads,posted,18120425284961372,
+2026-11-09,20:39,pohang-marine-corps-culture-festival,ig,skipped,,daily max
+2026-11-09,20:39,pocheon-petstar-art-valley-festival,threads,posted,18004836188796358,
+2026-11-09,20:39,pocheon-petstar-art-valley-festival,ig,skipped,,daily max
+2026-11-09,20:39,incheon-art-show-festival,threads,posted,18127141156932660,
+2026-11-09,20:39,incheon-art-show-festival,ig,skipped,,daily max
+2026-11-10,13:39,seoul-design-festival,threads,posted,17953693731050855,
+2026-11-10,13:39,seoul-design-festival,ig,posted,17880254115566943,
+2026-11-10,13:39,international-battery-expo-pohang-festival,threads,posted,18155126020534564,
+2026-11-10,13:39,international-battery-expo-pohang-festival,ig,skipped,,daily max
+2026-11-10,22:31,upo-wetland-life-road-walking-festival,threads,posted,18038537018903830,
+2026-11-10,22:31,upo-wetland-life-road-walking-festival,ig,skipped,,daily max
+2026-11-10,22:31,busan-game-culture-festival,threads,posted,17937998373400026,
+2026-11-10,22:31,busan-game-culture-festival,ig,skipped,,daily max
+2026-11-10,22:31,gwanganri-beach-book-fair-festival,threads,posted,18115850200875484,
+2026-11-10,22:31,gwanganri-beach-book-fair-festival,ig,skipped,,daily max
+2026-11-17,14:07,beolgyo-cockle-festival,threads,posted,17981988221922762,
+2026-11-17,14:07,beolgyo-cockle-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-17,23:29,beolgyo-cockle-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-17,23:29,sunchang-korea-tteokbokki-festa-festival,threads,posted,18135402490703108,
+2026-11-17,23:29,sunchang-korea-tteokbokki-festa-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,13:26,beolgyo-cockle-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,13:26,sunchang-korea-tteokbokki-festa-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,13:26,seoul-independent-film-festival-2026-festival,threads,posted,18192020188416127,
+2026-11-18,13:26,seoul-independent-film-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,23:04,beolgyo-cockle-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,23:04,sunchang-korea-tteokbokki-festa-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,23:04,seoul-independent-film-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-18,23:04,dandandan-festival-gangneung-2026-festival,threads,posted,18099548243422258,
+2026-11-18,23:04,dandandan-festival-gangneung-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,13:14,seoul-independent-film-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,13:14,dandandan-festival-gangneung-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,13:14,seoul-lantern-festival-2026-festival,threads,posted,18396405613225496,
+2026-11-19,13:14,seoul-lantern-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,23:31,seoul-independent-film-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,23:31,dandandan-festival-gangneung-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,23:31,seoul-lantern-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-19,23:31,seoul-gwanghwamun-market-festival,threads,posted,18131194999842857,
+2026-11-19,23:31,seoul-gwanghwamun-market-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-20,23:04,seoul-lantern-festival-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-20,23:04,seoul-gwanghwamun-market-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-20,23:04,seoul-light-gwanghwamun-festival,threads,posted,18136041991860953,
+2026-11-20,23:04,seoul-light-gwanghwamun-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-20,23:04,seoul-light-ddp-winter-festival,threads,posted,18379421083245070,
+2026-11-20,23:04,seoul-light-ddp-winter-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,13:00,seoul-light-gwanghwamun-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,13:00,seoul-light-ddp-winter-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,13:00,bosingak-new-year-bell-festival,threads,posted,18359938525172634,
+2026-11-21,13:00,bosingak-new-year-bell-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,22:30,seoul-light-gwanghwamun-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,22:30,seoul-light-ddp-winter-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-21,22:30,bosingak-new-year-bell-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media → 400: {""error"":{""message"":""Timeout"",""type"":""OAuthException"",""code"":-2,""error_subcode"":"
+2026-11-24,15:58,seoul-dance-festival,threads,posted,18320801266303429,
+2026-11-24,15:58,seoul-dance-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-25,14:28,seoul-dance-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-25,14:28,gyeongju-g-art-market-festival,threads,posted,18073096733606391,
+2026-11-25,14:28,gyeongju-g-art-market-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-26,14:18,gyeongju-g-art-market-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-26,14:18,unfold-x-2026-festival,threads,posted,18097539986172289,
+2026-11-26,14:18,unfold-x-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-27,14:06,unfold-x-2026-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-27,14:06,busan-christmas-village-festival,threads,posted,17894453487458912,
+2026-11-27,14:06,busan-christmas-village-festival,ig,error,,"POST https://graph.instagram.com/v21.0/17841439100286069/media_publish → 403: {""error"":{""message"":""Application request limit reached"",""type"":""OAuthExc"
+2026-11-28,13:45,busan-christmas-village-festival,ig,posted,18118599398114498,
+2026-11-28,13:45,ulsan-night-christmas-market-festival,threads,posted,18158244205530906,
+2026-11-28,13:45,ulsan-night-christmas-market-festival,ig,skipped,,daily max
+2026-11-28,23:15,agf-2026-festival,threads,posted,18028576958928882,
+2026-11-28,23:15,agf-2026-festival,ig,skipped,,daily max

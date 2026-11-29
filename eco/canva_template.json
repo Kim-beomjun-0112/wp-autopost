@@ -1,0 +1,431 @@
+{
+ "template_design_id": "DAHXLl_TUPU",
+ "size": "1080x1350 (인스타 4:5)",
+ "note": "통일 템플릿 v2. 5장 모두 같은 폰트·색·제목 크기. copy-design 사본은 page_id 가 새로 바뀌고 element_id 는 그대로다 → 사본을 read-design(open_transaction=true) 해서 페이지 순서대로 page_id 를 얻고 locator_id = \"<새 page_id>-<element_id>\" 로 만든다. 글자는 replace_text(요소 전체 교체)로 바꾼다. 색·크기·위치는 절대 바꾸지 않는다. label_* 과 swipe, disclaimer 는 바꾸지 않는다.",
+ "limits": {
+  "title1/title2": "한 줄, 한글 9자 이내(공백 포함 11자 이내). 넘으면 줄바꿈돼 아래와 겹친다",
+  "fact1~4 / item1~4": "한 줄, 공백 포함 27자 이내",
+  "subnote/basis": "한 줄, 공백 포함 36자 이내",
+  "interp/summary": "줄바꿈(\\n)으로 3~4줄, 한 줄 공백 포함 22자 이내",
+  "check1~4": "한 줄 24자 이내, check2 만 2줄 가능",
+  "source": "한 줄 30자 이내",
+  "date": "매일매일e경제 M월 D일 O요일",
+  "pageno": "1/5 … 5/5 고정"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "kind": "cover",
+   "texts": [
+    {
+     "role": "date",
+     "element_id": "LBRZWLZxhcDRT4YB",
+     "text": "매일매일e경제 10월 5일 월요일",
+     "font_px": 26
+    },
+    {
+     "role": "title1",
+     "element_id": "LBM1TzC8mvRt5g6F",
+     "text": "시장이 쉬는 사이",
+     "font_px": 105
+    },
+    {
+     "role": "title2",
+     "element_id": "LBqgs2xCrrYjH3Nk",
+     "text": "판이 바뀌었다",
+     "font_px": 105
+    },
+    {
+     "role": "label_today",
+     "element_id": "LBX8qHM8PjmslFmw",
+     "text": "오늘",
+     "font_px": 42
+    },
+    {
+     "role": "item1",
+     "element_id": "LBst4Vgy1bBx9kzH",
+     "text": "1  미국 고용 쇼크와 금리",
+     "font_px": 42
+    },
+    {
+     "role": "item2",
+     "element_id": "LBzYPnRfxYRC2c7z",
+     "text": "2  G7 비축유 방출과 유가",
+     "font_px": 42
+    },
+    {
+     "role": "item3",
+     "element_id": "LBSwYDqRmR6CNcrW",
+     "text": "3  금융권 AI 해킹",
+     "font_px": 42
+    },
+    {
+     "role": "item4",
+     "element_id": "LBvQM46ZhmgM72Gv",
+     "text": "+  내일 개장 전 체크리스트",
+     "font_px": 42
+    },
+    {
+     "role": "basis",
+     "element_id": "LB1kd9kGhQxWHgSR",
+     "text": "※ 10/2(금) 미국장 마감 기준",
+     "font_px": 33
+    },
+    {
+     "role": "label_summary",
+     "element_id": "LB8xYnMsMck7WXx6",
+     "text": "요약",
+     "font_px": 42
+    },
+    {
+     "role": "summary",
+     "element_id": "LB09ncNCJHtQJXN0",
+     "text": "한국 증시는 대체공휴일로 쉬었어요.\n그 사이 세계에서 바뀐 것만 골랐어요.\n카드 5장으로 쉽게 정리했어요.",
+     "font_px": 43
+    },
+    {
+     "role": "swipe",
+     "element_id": "LB1nn4MzkkFNBMrd",
+     "text": "옆으로 넘겨보세요 →",
+     "font_px": 26
+    },
+    {
+     "role": "pageno",
+     "element_id": "LBQl8MZd6Sm303cV",
+     "text": "1/5",
+     "font_px": 26
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "kind": "issue",
+   "texts": [
+    {
+     "role": "date",
+     "element_id": "LBt5T89pgmD4GVH1",
+     "text": "매일매일e경제 10월 5일 월요일",
+     "font_px": 26
+    },
+    {
+     "role": "title1",
+     "element_id": "LBWFN788NClXs8M6",
+     "text": "나쁜 고용이",
+     "font_px": 105
+    },
+    {
+     "role": "title2",
+     "element_id": "LBwLvmqndThHNkT9",
+     "text": "좋은 뉴스가 된 이유",
+     "font_px": 105
+    },
+    {
+     "role": "label_fact",
+     "element_id": "LBWkqTxFCSD8dpLZ",
+     "text": "사실",
+     "font_px": 42
+    },
+    {
+     "role": "fact1",
+     "element_id": "LBLztwxTzznZK16H",
+     "text": "美 9월 일자리 +2.9만 명 (예상 약 8~9만 명)",
+     "font_px": 42
+    },
+    {
+     "role": "fact2",
+     "element_id": "LBfmYjl6t7w3hX81",
+     "text": "실업률 4.2% (8월 4.1%)",
+     "font_px": 42
+    },
+    {
+     "role": "fact3",
+     "element_id": "LBzyFsfYk7Rnq2FS",
+     "text": "임금 상승률 연 3.0%, 2021년 5월 이후 최저",
+     "font_px": 42
+    },
+    {
+     "role": "fact4",
+     "element_id": "LBp0qH3TFLP2sV7Z",
+     "text": "10월 금리 인상 확률 64.2% → 23.8% (일주일 새)",
+     "font_px": 42
+    },
+    {
+     "role": "subnote",
+     "element_id": "LBcslYhmK9d1f65y",
+     "text": "나스닥 +1.19%, S&P500 +0.73%, 다우 +0.49% (10/2 마감)",
+     "font_px": 33
+    },
+    {
+     "role": "label_interp",
+     "element_id": "LBmBBLdc43cpCL80",
+     "text": "해석",
+     "font_px": 42
+    },
+    {
+     "role": "interp",
+     "element_id": "LBS8B8Ml11PZ7419",
+     "text": "시장은 지금 경기 둔화보다 금리 부담\n완화에 먼저 반응하고 있어요.\n다만 일자리 둔화가 이어지면\n이 호재가 경기 걱정으로 바뀔 수 있어요.",
+     "font_px": 43
+    },
+    {
+     "role": "source",
+     "element_id": "LBSZLYHGJSq2vXXc",
+     "text": "출처: 뉴스핌, 블록미디어, SBS Biz",
+     "font_px": 26
+    },
+    {
+     "role": "pageno",
+     "element_id": "LBhJXx9dhTnHsHdl",
+     "text": "2/5",
+     "font_px": 26
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "kind": "issue",
+   "texts": [
+    {
+     "role": "date",
+     "element_id": "LBr0hzBrqN2Pc5d0",
+     "text": "매일매일e경제 10월 5일 월요일",
+     "font_px": 26
+    },
+    {
+     "role": "title1",
+     "element_id": "LB719P2rFNh37kV0",
+     "text": "비축유 1억 배럴,",
+     "font_px": 105
+    },
+    {
+     "role": "title2",
+     "element_id": "LBqBTRK86HHRnFJq",
+     "text": "시간 벌기일까?",
+     "font_px": 105
+    },
+    {
+     "role": "label_fact",
+     "element_id": "LB2HrVGTTvlcRWVn",
+     "text": "사실",
+     "font_px": 42
+    },
+    {
+     "role": "fact1",
+     "element_id": "LBF3cT2zw92Vx8Xx",
+     "text": "G7, 4개월간 비축유 1억 배럴 방출 합의",
+     "font_px": 42
+    },
+    {
+     "role": "fact2",
+     "element_id": "LBDRTqwPpRRZlLqj",
+     "text": "첫 20일은 경유 집중 공급",
+     "font_px": 42
+    },
+    {
+     "role": "fact3",
+     "element_id": "LBXxCfjXRDPKMc1M",
+     "text": "미국·유럽이 약 90% 부담",
+     "font_px": 42
+    },
+    {
+     "role": "fact4",
+     "element_id": "LBrcYpLFyNy9Txc2",
+     "text": "WTI 91.11달러 (-1.9%), 브렌트유 102.25달러",
+     "font_px": 42
+    },
+    {
+     "role": "subnote",
+     "element_id": "LBsYf8TDykd0NhbR",
+     "text": "사우디의 후티 반군 군사작전 준비 보도로 낙폭 일부 축소",
+     "font_px": 33
+    },
+    {
+     "role": "label_interp",
+     "element_id": "LBKsDymvRlrZcpGx",
+     "text": "해석",
+     "font_px": 42
+    },
+    {
+     "role": "interp",
+     "element_id": "LBzpzxQP5305sbcP",
+     "text": "방출은 가격을 잠시 누르며 시간을 버는\n수단이에요. 공급 불안이 풀리지 않으면\n4개월 뒤가 더 중요해질 수 있어요.",
+     "font_px": 43
+    },
+    {
+     "role": "source",
+     "element_id": "LBHrBNQmVDtLccSB",
+     "text": "출처: 뉴스1, 글로벌이코노믹",
+     "font_px": 26
+    },
+    {
+     "role": "pageno",
+     "element_id": "LB852ccQxDf63MTH",
+     "text": "3/5",
+     "font_px": 26
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "kind": "issue",
+   "texts": [
+    {
+     "role": "date",
+     "element_id": "LB5fH7mqvyLjrk3R",
+     "text": "매일매일e경제 10월 5일 월요일",
+     "font_px": 26
+    },
+    {
+     "role": "title1",
+     "element_id": "LBWdzgZK8xlk8Vh7",
+     "text": "내 돈 이슈,",
+     "font_px": 105
+    },
+    {
+     "role": "title2",
+     "element_id": "LBGnhHDQdYFMcn4j",
+     "text": "금융권 AI 해킹",
+     "font_px": 105
+    },
+    {
+     "role": "label_fact",
+     "element_id": "LBhYpjkGXDQSdkZq",
+     "text": "사실",
+     "font_px": 42
+    },
+    {
+     "role": "fact1",
+     "element_id": "LB6NX8T1mlrLT68R",
+     "text": "4일간 확인된 정보 유출 약 6.8만 건",
+     "font_px": 42
+    },
+    {
+     "role": "fact2",
+     "element_id": "LBcfNQZmp6yvF7wK",
+     "text": "신한은행 2.5만 명, 예가람저축은행 4만 명",
+     "font_px": 42
+    },
+    {
+     "role": "fact3",
+     "element_id": "LBRNpFH4MhZYSL6b",
+     "text": "중국산 오픈소스 AI로 추정 (금융당국 판단)",
+     "font_px": 42
+    },
+    {
+     "role": "fact4",
+     "element_id": "LBvRYDcgxKSTRS65",
+     "text": "금융위·금감원, 휴일 은행장 소집 긴급회의",
+     "font_px": 42
+    },
+    {
+     "role": "subnote",
+     "element_id": "LBmmzyq7lCr9Ykj4",
+     "text": "수칙: 금융사 공지 확인 · 모르는 링크 금지 · 비밀번호 변경",
+     "font_px": 33
+    },
+    {
+     "role": "label_interp",
+     "element_id": "LBZwdS7CMczTTYS1",
+     "text": "해석",
+     "font_px": 42
+    },
+    {
+     "role": "interp",
+     "element_id": "LBJrFnL9CHPXLqxC",
+     "text": "언론이 초유의 AI 해킹이라 부르는\n사건이에요. 앞으로 금융권 보안 투자와\n규제 논의가 빨라질 가능성이 있어요.",
+     "font_px": 43
+    },
+    {
+     "role": "source",
+     "element_id": "LBr1xZDmjkMCvHv8",
+     "text": "출처: 한국경제 외",
+     "font_px": 26
+    },
+    {
+     "role": "pageno",
+     "element_id": "LBZgwHY602CKNndz",
+     "text": "4/5",
+     "font_px": 26
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "kind": "checklist",
+   "texts": [
+    {
+     "role": "date",
+     "element_id": "LBkhZzwHmJtb52W2",
+     "text": "매일매일e경제 10월 5일 월요일",
+     "font_px": 26
+    },
+    {
+     "role": "title1",
+     "element_id": "LBvx0XbFKJ4dzHYM",
+     "text": "내일 개장 전,",
+     "font_px": 105
+    },
+    {
+     "role": "title2",
+     "element_id": "LB5jLvrmLdvm5prG",
+     "text": "이것만 체크",
+     "font_px": 105
+    },
+    {
+     "role": "check1",
+     "element_id": "LBrJ0g1W7cQVB3tg",
+     "text": "오늘 밤 美 ISM 비제조업지수 (전월 55.4)",
+     "font_px": 42
+    },
+    {
+     "role": "check2",
+     "element_id": "LBqt0lgmfb0NMSLD",
+     "text": "10/6(화) 국내 증시 개장: 미 고용 발표 전에\n끝난 10/2 종가(코스피 7,003.74)에서 출발",
+     "font_px": 42
+    },
+    {
+     "role": "check3",
+     "element_id": "LBN9VHftmfTvmcGY",
+     "text": "10/14 美 9월 CPI: 금리 방향을 가를 변수",
+     "font_px": 42
+    },
+    {
+     "role": "check4",
+     "element_id": "LBJDTJHcpRK5HPdK",
+     "text": "중동 정세와 유가",
+     "font_px": 42
+    },
+    {
+     "role": "label_interp",
+     "element_id": "LBBlT9Ff62dJPpWy",
+     "text": "해석",
+     "font_px": 42
+    },
+    {
+     "role": "interp",
+     "element_id": "LB9Mscrkcr7HGfyn",
+     "text": "시장의 질문이 ‘금리를 더 올릴까’에서\n‘경기는 괜찮을까’로 옮겨가는 중이에요.",
+     "font_px": 43
+    },
+    {
+     "role": "disclaimer",
+     "element_id": "LBtH9D4sjpSdn8X9",
+     "text": "※ 해석은 사실이 아닌 관점이에요. 투자 판단의 책임은 본인에게 있습니다.",
+     "font_px": 26
+    },
+    {
+     "role": "source",
+     "element_id": "LB7h8q5FNCv9BwJC",
+     "text": "출처: 뉴스핌, 블록미디어, 뉴스1, 한국경제 등",
+     "font_px": 26
+    },
+    {
+     "role": "pageno",
+     "element_id": "LB3R1JNhW9Pf1BvH",
+     "text": "5/5",
+     "font_px": 26
+    }
+   ]
+  }
+ ]
+}

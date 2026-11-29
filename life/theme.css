@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jua&display=swap");
+
+/* 알쓸생활 — 주제별 색 메모지(타일) 디자인. 카테고리 슬러그: admin / saving / welfare / season */
+:root{--life-ink:#26303b;--life-line:#e8e6e1;--life-page:#fbfaf7;}
+.post{--c-bg:#f1efe8;--c-mid:#b4b2a9;--c-ink:#444441;--c-name:"생활 정보";}
+.category-admin{--c-bg:#fdeee8;--c-mid:#f0997b;--c-ink:#8a3415;--c-name:"생활 행정";}
+.category-saving{--c-bg:#e3f6ef;--c-mid:#5dcaa5;--c-ink:#0a5b47;--c-name:"요금 절약";}
+.category-welfare{--c-bg:#efeefe;--c-mid:#afa9ec;--c-ink:#3f3792;--c-name:"복지 지원";}
+.category-season{--c-bg:#fbf0dc;--c-mid:#efb04f;--c-ink:#6f4307;--c-name:"계절 생활";}
+
+/* 기본 */
+body,button,input,select,textarea{font-family:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
+body{background:var(--life-page);color:#22262b;word-break:keep-all;}
+
+/* 헤더·푸터 */
+.site-header{background:#fff;border-bottom:1px solid var(--life-line);}
+.main-title a{font-family:"Jua","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:28px;color:var(--life-ink);letter-spacing:-.01em;}
+.site-description{color:#7a7f87;font-size:13px;}
+.site-footer,.site-info{background:transparent;color:#8a8f97;font-size:14px;}
+
+/* ── 글 목록: 사이드바 없이 타일 격자 ── */
+.blog .site-content,.archive .site-content,.search .site-content{display:block;}
+.blog .content-area,.archive .content-area,.search .content-area{width:100%;}
+.blog .is-right-sidebar,.archive .is-right-sidebar,.search .is-right-sidebar{display:none;}
+.blog .site-main,.archive .site-main,.search .site-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 16px!important;}
+@media(min-width:769px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 20px!important;}}
+@media(min-width:1100px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.blog .site-main > *:not(article),.archive .site-main > *:not(article),.search .site-main > *:not(article){grid-column:1/-1;margin:0!important;}
+
+.blog .site-main > article,.archive .site-main > article,.search .site-main > article{margin:0!important;position:relative;}
+.blog article .inside-article,.archive article .inside-article,.search article .inside-article{
+  background:var(--c-bg);border-radius:16px;padding:16px 16px 18px!important;height:100%;min-height:150px;
+  display:flex;flex-direction:column;transition:transform .15s;}
+.blog article:hover .inside-article,.archive article:hover .inside-article{transform:translateY(-3px);}
+
+/* 타일 머리: 색 점 + 주제 이름 */
+.blog article .inside-article::before,.archive article .inside-article::before,.search article .inside-article::before{
+  content:var(--c-name);font-family:"Jua","IBM Plex Sans KR",sans-serif;font-size:14px;color:var(--c-ink);
+  padding-left:18px;margin-bottom:10px;line-height:1.2;
+  background:radial-gradient(circle at 6px 50%,var(--c-mid) 0 6px,transparent 6.5px) no-repeat;}
+
+/* 타일 제목: 세 줄까지 */
+.blog article .entry-title,.archive article .entry-title,.search article .entry-title{font-size:17px;line-height:1.45;font-weight:700;margin:0;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.blog article .entry-title a,.archive article .entry-title a,.search article .entry-title a{color:var(--c-ink);text-decoration:none;}
+.blog article .entry-title a::after,.archive article .entry-title a::after,.search article .entry-title a::after{content:"";position:absolute;inset:0;}
+@media(min-width:769px){.blog article .entry-title,.archive article .entry-title{font-size:19px;}}
+
+/* 타일에서 숨길 것: 사진·요약·작성자·카테고리 줄 */
+.blog article .post-image,.archive article .post-image,.search article .post-image,
+.blog article .entry-summary,.archive article .entry-summary,.search article .entry-summary,
+.blog article footer.entry-meta,.archive article footer.entry-meta,.search article footer.entry-meta,
+.blog article .byline,.archive article .byline,.search article .byline{display:none!important;}
+.blog article .entry-header .entry-meta,.archive article .entry-header .entry-meta,.search article .entry-header .entry-meta{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--c-ink);opacity:.75;}
+.blog article .entry-header,.archive article .entry-header,.search article .entry-header{display:flex;flex-direction:column;flex:1;}
+
+/* 카테고리 페이지 제목 */
+.page-header{background:transparent;padding:0!important;}
+.page-header .page-title{font-family:"Jua",sans-serif;font-weight:400;font-size:24px;color:var(--life-ink);}
+
+/* ── 글 본문 ── */
+.single .inside-article,.page .inside-article{background:#fff;border:1px solid var(--life-line);border-radius:18px;}
+.single .entry-title{font-size:29px;font-weight:700;line-height:1.38;letter-spacing:-.02em;color:var(--life-ink);}
+.single .entry-header::before{content:var(--c-name);display:inline-block;font-family:"Jua",sans-serif;font-size:14px;
+  background:var(--c-bg);color:var(--c-ink);padding:5px 12px;border-radius:999px;margin-bottom:12px;}
+@media(max-width:768px){.single .entry-title{font-size:23px;}}
+.entry-meta,.entry-meta a{color:#8a8f97;font-size:14px;}
+.single .byline{display:none;}
+
+.entry-content{font-size:17px;line-height:1.95;}
+.entry-content > p{text-indent:1.2em!important;margin:0 0 1.25em;}
+.entry-content > p[style*="text-align"]{text-indent:0!important;}
+
+/* 형광펜: 주제 색 */
+.hl{background:linear-gradient(transparent 45%,color-mix(in srgb,var(--c-mid) 60%,var(--c-bg)) 45%);font-weight:700;padding:0 2px;}
+
+/* 소제목: 번호 없이 색 점 + 밑줄 */
+.entry-content h3{color:var(--life-ink)!important;font-size:21px!important;font-weight:700;line-height:1.45;
+  padding:0 0 10px 22px!important;border:0!important;border-bottom:2px solid var(--c-mid)!important;border-radius:0;
+  background:radial-gradient(circle at 7px .72em,var(--c-mid) 0 7px,transparent 7.5px) no-repeat!important;margin-top:2em;}
+
+/* 표·목록·링크 */
+.entry-content table{font-size:15px;border-radius:12px;overflow:hidden;border-color:var(--life-line);}
+.entry-content th{background:var(--c-bg);color:var(--c-ink);}
+.entry-content td,.entry-content th{padding:10px 8px!important;}
+@media(max-width:600px){.entry-content table{font-size:13.5px;}}
+.entry-content li{margin-bottom:.4em;}
+.entry-content a{color:var(--c-ink);text-underline-offset:3px;}
+.entry-content a[style*="background"]{color:#fff!important;text-decoration:none;transition:transform .15s;}
+.entry-content a[style*="background"]:hover{transform:translateY(-2px);}

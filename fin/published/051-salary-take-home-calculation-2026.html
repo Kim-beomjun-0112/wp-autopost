@@ -1,0 +1,158 @@
+---
+title: 연봉 실수령액 계산 2026, 연봉별 월 실수령액 표 (4대보험 요율 반영)
+slug: salary-take-home-calculation-2026
+keyword: 연봉 실수령액 계산 2026
+description: 연봉 실수령액 계산 2026 결과를 연봉 2,400만~1억 원 월 실수령액 표로 정리하고 4대보험 요율과 어림값 차이 이유를 설명합니다.
+---
+<p>올해 월급명세서를 받아 보고 "연봉은 그대로인데 통장에 찍히는 돈이 왜 이렇지?" 하고 느끼신 분이 많을 거예요. 이번 글에서는 연봉 실수령액 계산 2026를 연봉 2,400만 원부터 1억 원까지 한눈에 볼 수 있게 표로 정리했습니다.</p>
+<p>결론부터 말하면 <strong class="hl">연봉 5,000만 원이라면 월 세전 약 416만 원 중 실수령액은 약 350만 원대</strong>로 어림됩니다. 다만 표의 숫자는 제가 파이썬으로 계산한 <strong>대략적인 어림값</strong>이고, 부양가족 수·비과세 항목·회사 급여 구조에 따라 달라질 수 있어요.</p>
+<p>이 글에서는 2026년 적용 요율, 연봉별 월 실수령액 표, 어림값이 실제와 달라지는 이유, 내 실수령액을 빠르게 확인하는 순서를 설명합니다. 연봉 실수령액 계산 2026가 필요한 분이라면 끝까지 확인해 보세요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>국민연금:</strong> 보험료율 9.5%, 근로자 부담 <strong>4.75%</strong></li>
+<li><strong>건강보험:</strong> 보험료율 7.19%, 근로자 부담 <strong>3.595%</strong> + 장기요양(소득의 0.9448%)</li>
+<li><strong>고용보험:</strong> 근로자 부담 <strong>0.9%</strong> (참고 자료 기준)</li>
+<li><strong>연봉 실수령액 계산 2026 핵심:</strong> 표는 어림값이라 내 명세서와 다를 수 있음</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">연봉 실수령액 계산 2026, 2026년 4대보험 요율부터 확인</h3>
+<p>월급에서 빠지는 돈은 크게 4대보험과 세금으로 나뉩니다. 먼저 4대보험 요율을 확인해 볼게요. 국민건강보험공단 안내에 따르면 <strong class="hl">2026년 건강보험료율은 7.19%</strong>로 지난해 7.09%보다 0.1%p 올랐고, 장기요양보험료율은 소득 대비 0.9448%입니다.</p>
+<p>직장가입자는 건강보험료를 회사와 근로자가 반반 나눠 내기 때문에 근로자 몫은 3.595%예요. 장기요양보험료는 건강보험료에 연동되어 붙는데, 건강보험료의 약 13.14% 수준으로 알려져 있어서 이 글의 계산에도 같은 비율을 썼습니다.</p>
+<p>국민연금은 2026년부터 보험료율이 9%에서 9.5%로 올랐다는 보도가 있고, 직장가입자는 회사와 절반씩 부담해 근로자 몫이 4.75%가 됩니다. 기준소득월액 상·하한은 보도 기준으로 2026년 7월부터 상한 659만 원, 하한 41만 원으로 바뀌었어요. 이전에는 상한 637만 원, 하한 40만 원이었고, 새 기준은 2027년 6월까지 적용됩니다.</p>
+<p>고용보험은 근로자 부담이 0.9%로 알려져 있습니다. 다만 이 수치는 공공기관 원문이 아니라 정책 안내 글에서 확인한 것이라, 정확한 값은 고용노동부나 4대사회보험 정보연계센터에서 한 번 더 보시길 권해요.</p>
+
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">보험</th><th style="border:1px solid #ddd; padding:10px;">근로자 부담 요율</th><th style="border:1px solid #ddd; padding:10px;">비고</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">국민연금</td><td style="border:1px solid #ddd; padding:10px;"><strong>4.75%</strong></td><td style="border:1px solid #ddd; padding:10px;">월 소득 상한 659만 원(2026.7~), 하한 41만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">건강보험</td><td style="border:1px solid #ddd; padding:10px;"><strong>3.595%</strong></td><td style="border:1px solid #ddd; padding:10px;">전체 7.19%를 회사와 반반</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">장기요양</td><td style="border:1px solid #ddd; padding:10px;">건강보험료의 약 13.14%</td><td style="border:1px solid #ddd; padding:10px;">소득 대비 0.9448% 기준</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">고용보험</td><td style="border:1px solid #ddd; padding:10px;"><strong>0.9%</strong></td><td style="border:1px solid #ddd; padding:10px;">근로자는 실업급여분만 부담</td></tr>
+</tbody>
+</table>
+
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">연봉별 월 실수령액 표, 연봉 실수령액 계산 2026 어림값</h3>
+<p>아래 표는 파이썬으로 계산한 연봉 실수령액 계산 2026 결과입니다. 계산 가정은 이렇습니다. <strong class="hl">본인 1인 가구(부양가족 없음), 비과세 수당 없음, 월급을 연봉의 12분의 1로 계산</strong>했고, 위의 4대보험 요율을 적용했어요. 소득세는 소득세법 기본세율 구간으로 연간 세액을 어림한 뒤 12로 나눴고, 지방소득세는 소득세의 10%로 붙였습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">연봉</th><th style="border:1px solid #ddd; padding:10px;">월 세전</th><th style="border:1px solid #ddd; padding:10px;">4대보험 합계</th><th style="border:1px solid #ddd; padding:10px;">소득세+지방세</th><th style="border:1px solid #ddd; padding:10px;">월 실수령액(어림)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">2,400만 원</td><td style="border:1px solid #ddd; padding:10px;">200.0만</td><td style="border:1px solid #ddd; padding:10px;">19.4만</td><td style="border:1px solid #ddd; padding:10px;">1.6만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 179.0만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,000만 원</td><td style="border:1px solid #ddd; padding:10px;">250.0만</td><td style="border:1px solid #ddd; padding:10px;">24.3만</td><td style="border:1px solid #ddd; padding:10px;">3.4만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 222.3만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,600만 원</td><td style="border:1px solid #ddd; padding:10px;">300.0만</td><td style="border:1px solid #ddd; padding:10px;">29.2만</td><td style="border:1px solid #ddd; padding:10px;">8.7만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 262.2만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">4,000만 원</td><td style="border:1px solid #ddd; padding:10px;">333.3만</td><td style="border:1px solid #ddd; padding:10px;">32.4만</td><td style="border:1px solid #ddd; padding:10px;">13.1만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 287.8만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5,000만 원</td><td style="border:1px solid #ddd; padding:10px;">416.7만</td><td style="border:1px solid #ddd; padding:10px;">40.5만</td><td style="border:1px solid #ddd; padding:10px;">24.4만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 351.8만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">6,000만 원</td><td style="border:1px solid #ddd; padding:10px;">500.0만</td><td style="border:1px solid #ddd; padding:10px;">48.6만</td><td style="border:1px solid #ddd; padding:10px;">36.1만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 415.3만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">7,000만 원</td><td style="border:1px solid #ddd; padding:10px;">583.3만</td><td style="border:1px solid #ddd; padding:10px;">56.7만</td><td style="border:1px solid #ddd; padding:10px;">47.8만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 478.8만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">8,000만 원</td><td style="border:1px solid #ddd; padding:10px;">666.7만</td><td style="border:1px solid #ddd; padding:10px;">64.4만</td><td style="border:1px solid #ddd; padding:10px;">65.9만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 536.4만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">10,000만 원</td><td style="border:1px solid #ddd; padding:10px;">833.3만</td><td style="border:1px solid #ddd; padding:10px;">72.7만</td><td style="border:1px solid #ddd; padding:10px;">106.4만</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 654.2만 원</strong></td></tr>
+</tbody>
+</table>
+
+<p>이 표의 소득세는 국세청 근로소득 간이세액표 값이 <strong>아닙니다</strong>. 간이세액표 원본을 이번에 직접 열어 확인하지 못했기 때문에, 세법 구조를 따라 제가 어림한 값이에요. 그래서 대략적인 어림값이며 부양가족 수·비과세 항목에 따라 달라집니다.</p>
+<p>특히 식대 같은 비과세 수당이 있으면 과세 대상 급여가 줄어 실제 소득세는 표보다 적게 나올 가능성이 큽니다. 반대로 부양가족이 없는 1인 가구 기준이라, 자녀나 부모님이 있다면 원천징수되는 세금이 더 줄어들 수 있어요.</p>
+<p>4대보험만 따로 보고 싶은 분을 위해 항목별 월 금액도 정리했습니다. 연봉이 7,900만 원대를 넘으면 국민연금이 상한(월 소득 659만 원 기준)에 걸려 더 늘지 않는 모습을 볼 수 있어요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">연봉</th><th style="border:1px solid #ddd; padding:10px;">국민연금</th><th style="border:1px solid #ddd; padding:10px;">건강보험</th><th style="border:1px solid #ddd; padding:10px;">장기요양</th><th style="border:1px solid #ddd; padding:10px;">고용보험</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">2,400만 원</td><td style="border:1px solid #ddd; padding:10px;">9.5만</td><td style="border:1px solid #ddd; padding:10px;">7.2만</td><td style="border:1px solid #ddd; padding:10px;">0.9만</td><td style="border:1px solid #ddd; padding:10px;">1.8만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,000만 원</td><td style="border:1px solid #ddd; padding:10px;">11.9만</td><td style="border:1px solid #ddd; padding:10px;">9.0만</td><td style="border:1px solid #ddd; padding:10px;">1.2만</td><td style="border:1px solid #ddd; padding:10px;">2.2만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,600만 원</td><td style="border:1px solid #ddd; padding:10px;">14.2만</td><td style="border:1px solid #ddd; padding:10px;">10.8만</td><td style="border:1px solid #ddd; padding:10px;">1.4만</td><td style="border:1px solid #ddd; padding:10px;">2.7만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">4,000만 원</td><td style="border:1px solid #ddd; padding:10px;">15.8만</td><td style="border:1px solid #ddd; padding:10px;">12.0만</td><td style="border:1px solid #ddd; padding:10px;">1.6만</td><td style="border:1px solid #ddd; padding:10px;">3.0만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5,000만 원</td><td style="border:1px solid #ddd; padding:10px;">19.8만</td><td style="border:1px solid #ddd; padding:10px;">15.0만</td><td style="border:1px solid #ddd; padding:10px;">2.0만</td><td style="border:1px solid #ddd; padding:10px;">3.7만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">6,000만 원</td><td style="border:1px solid #ddd; padding:10px;">23.8만</td><td style="border:1px solid #ddd; padding:10px;">18.0만</td><td style="border:1px solid #ddd; padding:10px;">2.4만</td><td style="border:1px solid #ddd; padding:10px;">4.5만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">7,000만 원</td><td style="border:1px solid #ddd; padding:10px;">27.7만</td><td style="border:1px solid #ddd; padding:10px;">21.0만</td><td style="border:1px solid #ddd; padding:10px;">2.8만</td><td style="border:1px solid #ddd; padding:10px;">5.2만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">8,000만 원</td><td style="border:1px solid #ddd; padding:10px;">31.3만</td><td style="border:1px solid #ddd; padding:10px;">24.0만</td><td style="border:1px solid #ddd; padding:10px;">3.1만</td><td style="border:1px solid #ddd; padding:10px;">6.0만</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">10,000만 원</td><td style="border:1px solid #ddd; padding:10px;">31.3만</td><td style="border:1px solid #ddd; padding:10px;">30.0만</td><td style="border:1px solid #ddd; padding:10px;">3.9만</td><td style="border:1px solid #ddd; padding:10px;">7.5만</td></tr>
+</tbody>
+</table>
+
+<p>이 표에서 국민연금 8,000만 원과 1억 원 행의 금액이 같은 이유가 상한 때문입니다. 반면 건강보험은 이 구간에서 소득에 비례해 계속 늘어요. 건강보험의 상한액은 이번에 공식 자료로 확인하지 못해서 1억 원까지는 상한이 없다고 가정했습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">연봉 실수령액 계산 2026이 실제 명세서와 다른 이유</h3>
+<p>표를 보고 내 월급명세서와 숫자가 다르다면 오류가 아니라 조건 차이일 가능성이 큽니다. 가장 흔한 차이 원인을 정리해 볼게요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">차이 원인</th><th style="border:1px solid #ddd; padding:10px;">실수령액에 미치는 방향</th><th style="border:1px solid #ddd; padding:10px;">설명</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">비과세 식대·차량보조금</td><td style="border:1px solid #ddd; padding:10px;"><strong>늘어나는 쪽</strong></td><td style="border:1px solid #ddd; padding:10px;">비과세 금액은 소득세 계산 대상에서 빠집니다</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">부양가족 수</td><td style="border:1px solid #ddd; padding:10px;"><strong>늘어나는 쪽</strong></td><td style="border:1px solid #ddd; padding:10px;">원천징수 시 공제 대상 가족이 많을수록 세금이 줄어요</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">상여금·성과급 포함 연봉</td><td style="border:1px solid #ddd; padding:10px;">달라짐</td><td style="border:1px solid #ddd; padding:10px;">월 지급액과 연간 총액의 구성이 달라집니다</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">원천징수 비율 80·100·120%</td><td style="border:1px solid #ddd; padding:10px;">달라짐</td><td style="border:1px solid #ddd; padding:10px;">근로자가 선택하면 매달 떼는 세금이 달라지지만 연말정산에서 정산돼요</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">퇴직금 포함 연봉</td><td style="border:1px solid #ddd; padding:10px;"><strong>줄어드는 쪽</strong></td><td style="border:1px solid #ddd; padding:10px;">월급 기준 금액이 작아집니다</td></tr>
+</tbody>
+</table>
+
+<p>간이세액표는 매달 급여에서 미리 떼는 세금의 기준일 뿐이고, 최종 세금은 연말정산에서 확정됩니다. 그래서 <strong class="hl">매달 실수령액이 적다고 해서 1년 전체 세금이 많은 것은 아닙니다</strong>. 공제를 잘 챙기면 환급으로 돌아오기도 해요.</p>
+<p>연봉 계약서의 금액이 세전인지, 퇴직금이나 상여가 포함된 포괄연봉인지부터 확인하세요. 같은 5,000만 원이라도 월 지급액은 회사마다 크게 달라질 수 있습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">내 연봉 실수령액 계산 2026을 정확히 확인하는 방법</h3>
+<p>표는 감을 잡는 용도이고, 정확한 값은 아래 순서로 확인하는 것이 안전합니다.</p>
+<ol>
+<li><strong>급여명세서의 공제 항목 확인:</strong> 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세 항목을 표와 <strong class="hl">하나씩 대조</strong>해 보세요.</li>
+<li><strong>국세청 홈택스·정부 계산기 활용:</strong> 국세청이 제공하는 원천징수 안내와 4대보험 모의계산 서비스에서 공식 방식으로 계산해 볼 수 있습니다.</li>
+<li><strong>비과세 항목 확인:</strong> 식대, 자가운전보조금 같은 항목이 월급에 포함돼 있는지 <strong class="hl">급여 규정</strong>에서 확인하세요.</li>
+<li><strong>부양가족 등록 상태 점검:</strong> 회사에 제출한 소득·세액공제 신고서에 가족이 빠져 있지 않은지 살펴보세요.</li>
+</ol>
+<p>연봉 실수령액 계산 2026 결과가 생각보다 낮다면 연말정산에서 돌려받을 여지가 있는지도 보면 좋습니다. 의료비, 교육비 등 공제 항목을 모아 두면 환급 가능성을 따져볼 수 있어요.</p>
+<p>월급이 올랐는데 실수령액이 덜 늘어 보이는 것은 구간이 올라가면서 세율과 보험료가 함께 늘기 때문입니다. 연봉이 1,000만 원 오르면 실수령액은 그보다 적게, 대략 700만~800만 원대로 늘어난다고 보는 것이 자연스러워요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://cap.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">본인부담상한제 · 의료비 환급 확인 →</a>
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 주요 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/yearend-tax-changes-2026/">2026 연말정산 달라진 점, 올해 꼭 확인할 변경사항</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/dependent-deduction-income-requirement/">부양가족 공제 소득요건, 내 가족은 대상일까?</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 연봉 실수령액 계산 2026에서 연봉 5,000만 원이면 월 얼마인가요?</strong></p>
+<p style="margin:0 0 15px;">A1. 이 글의 가정(1인 가구, 비과세 없음) 기준으로 약 350만 원대입니다. 어림값이라 실제 명세서와 다를 수 있어요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 2026년에 달라진 4대보험 요율은 무엇인가요?</strong></p>
+<p style="margin:0 0 15px;">A2. 건강보험료율이 7.09%에서 7.19%로, 국민연금 보험료율이 9%에서 9.5%로 올랐습니다. 근로자 몫은 각각 절반입니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 표의 소득세는 간이세액표 값인가요?</strong></p>
+<p style="margin:0 0 15px;">A3. 아닙니다. 세법 구조에 따라 제가 어림한 값이며, 실제 원천징수액은 간이세액표와 부양가족 수에 따라 달라집니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 부양가족이 있으면 실수령액이 더 많아지나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 대체로 원천징수되는 소득세가 줄어 월 실수령액이 늘어나는 방향입니다. 정확한 금액은 소득·세액공제 신고서 내용에 따라 달라요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 매달 뗀 세금은 나중에 돌려받을 수 있나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 연말정산에서 최종 세금이 확정되며, 매달 낸 세금이 더 많으면 환급, 부족하면 추가 납부가 이뤄집니다.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 2026년 건강보험료율·장기요양보험료율: <a href="https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html" target="_blank" rel="noopener">국민건강보험공단 2026년 달라지는 제도 안내</a><br>
+· 국민연금 기준소득월액 상·하한 조정(2026.7): <a href="https://www.segye.com/newsView/20260111508142" target="_blank" rel="noopener">세계일보(2026.1.11)</a>, <a href="https://biz.sbs.co.kr/amp/article/20000321964" target="_blank" rel="noopener">SBS Biz(2026.7.12)</a><br>
+· 고용보험 근로자 부담률(참고): <a href="https://studygov.kr/blog/0423-employment-insurance-rate-2026/" target="_blank" rel="noopener">정책스터디</a> (공공기관 원문 아님, 고용노동부 등에서 재확인 필요)<br>
+· 요율 종합 참고: <a href="https://www.moneynestlab.com/social-insurance" target="_blank" rel="noopener">MoneyNest 사회보험 요율 정리</a> (민간 계산기 페이지)<br>
+· 소득세 원천징수는 국세청 근로소득 간이세액표가 기준이며, 이 글의 소득세 금액은 간이세액표가 아닌 자체 어림값입니다.<br>
+· 이 글은 정보 제공 글이며 세무·노무 상담이 아닙니다. 실제 공제액은 회사 급여 담당자나 국세청 안내로 확인하세요.
+</div>
+
+<p>정리하면 연봉 실수령액 계산 2026는 '4대보험 요율을 알고, 내 조건에 맞는 비과세·부양가족 정보를 더해 보는 것'입니다. 표의 숫자는 어림값이니 명세서와 대조하며 활용해 보세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

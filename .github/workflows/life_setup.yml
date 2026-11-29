@@ -1,0 +1,24 @@
+name: LIFE 사이트 초기 정리 (1회용)
+
+# 사이트 제목·카테고리 생성·샘플 글 삭제. 수동 실행만. 여러 번 돌려도 안전.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: life-publish
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LIFE_WP_URL: ${{ secrets.LIFE_WP_URL }}
+      LIFE_WP_USER: ${{ secrets.LIFE_WP_USER }}
+      LIFE_WP_APP_PASSWORD: ${{ secrets.LIFE_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python life/tools/setup_site.py

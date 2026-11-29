@@ -1,0 +1,22 @@
+{
+ "card": {
+  "url": "https://marathon.happylife9004.com/wp-content/uploads/2026/11/seoul-life-marathon-2026-card.png",
+  "alt": "서울 라이프마라톤 핵심 요약 정리",
+  "w": 1200,
+  "h": 675
+ },
+ "photo": {
+  "url": "https://marathon.happylife9004.com/wp-content/uploads/2026/11/seoul-life-marathon-2026-photo.jpg",
+  "alt": "서울 라이프마라톤 관련 사진",
+  "w": 1200,
+  "h": 855,
+  "by": "unitea"
+ },
+ "photo2": {
+  "url": "https://marathon.happylife9004.com/wp-content/uploads/2026/11/seoul-life-marathon-2026-photo2.jpg",
+  "alt": "서울 라이프마라톤 관련 사진 2",
+  "w": 1200,
+  "h": 800,
+  "by": "MahmurMarganti"
+ }
+}

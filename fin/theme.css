@@ -1,0 +1,49 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+:root{--fin-main:#ff9244;--fin-dark:#2c3e50;--fin-soft:#fff8f2;--fin-line:#e6e9ed;}
+
+/* 기본 글꼴·바탕 */
+body, button, input, select, textarea{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;}
+body{background:#f6f7f9;color:#222;word-break:keep-all;}
+
+/* 글 카드(흰 종이 느낌) */
+.site-main .inside-article,.single .inside-article,.page .inside-article,
+.wp-site-blocks main{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.05);}
+
+/* 글 제목 */
+.entry-title,.wp-block-post-title{color:var(--fin-dark);font-weight:800;line-height:1.35;letter-spacing:-.02em;}
+.single .entry-title{font-size:30px;}
+@media(max-width:768px){.single .entry-title{font-size:24px;}}
+
+/* 본문: 문단 첫 줄 한 칸 들여쓰기 + 읽기 편한 줄간격 (박스 안 문단은 제외: 직계 자식 p 만) */
+.entry-content,.wp-block-post-content{font-size:17px;line-height:1.95;}
+.entry-content > p,.wp-block-post-content > p{text-indent:1.2em!important;margin:0 0 1.25em;}
+
+/* 형광펜 */
+.hl{background:linear-gradient(transparent 58%,#ffe66d 58%);font-weight:700;padding:0 2px;}
+
+/* 소제목: 번호 없이 주황 막대 */
+.entry-content h3,.wp-block-post-content h3{color:var(--fin-dark)!important;border-left:5px solid var(--fin-main)!important;
+  background:var(--fin-soft);padding:12px 14px!important;border-radius:0 10px 10px 0;line-height:1.45;font-size:21px!important;}
+
+/* 표 */
+.entry-content table,.wp-block-post-content table{font-size:15px;border-radius:10px;overflow:hidden;}
+.entry-content th,.wp-block-post-content th{background:#f4f6f8;color:var(--fin-dark);}
+.entry-content td,.entry-content th,.wp-block-post-content td,.wp-block-post-content th{padding:10px 8px!important;}
+@media(max-width:600px){.entry-content table,.wp-block-post-content table{font-size:13.5px;}}
+
+/* 목록·링크 */
+.entry-content li,.wp-block-post-content li{margin-bottom:.4em;}
+.entry-content a,.wp-block-post-content a{color:#d9560b;text-underline-offset:3px;}
+.entry-content a[style*="background"],.wp-block-post-content a[style*="background"]{color:#fff!important;text-decoration:none;
+  transition:transform .15s,box-shadow .15s;}
+.entry-content a[style*="background"]:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(255,146,68,.35);}
+
+/* 글 목록 카드 */
+.blog .inside-article,.archive .inside-article{transition:transform .15s;}
+.blog .inside-article:hover,.archive .inside-article:hover{transform:translateY(-3px);}
+.entry-meta,.entry-meta a{color:#8a919a;font-size:14px;}
+
+/* 헤더·메뉴·푸터 */
+.main-title a,.wp-block-site-title a{font-weight:800;letter-spacing:-.02em;}
+.site-footer,.wp-site-blocks footer{color:#8a919a;font-size:14px;}

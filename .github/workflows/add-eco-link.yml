@@ -1,0 +1,24 @@
+name: economy 글에 eco 링크 한 줄 추가 (1회성)
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = 바뀔 글만 출력(쓰지 않음)"
+        default: "true"
+permissions:
+  contents: read
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WP_URL: ${{ secrets.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python3 scripts/add_eco_link.py --dry-run; else python3 scripts/add_eco_link.py; fi

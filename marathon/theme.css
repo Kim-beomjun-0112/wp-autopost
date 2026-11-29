@@ -1,0 +1,122 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* RUN42195 마라톤 매거진 — run-42195.com 과 같은 검정(#101012)·노랑(#F2C200)·흰 배경.
+   워드프레스 관리자 → 외모 → 사용자 정의하기 → 추가 CSS 에 통째로 붙여넣는다. */
+:root{
+  --m-ink:#101012; --m-soft:#62666f; --m-line:#e8e8ea; --m-page:#ffffff; --m-card:#f6f6f7;
+  --m-yellow:#f2c200; --m-yellow-soft:#fff6cc; --m-hl:#ffe680;
+  --m-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+
+/* 기본 */
+body,button,input,select,textarea{font-family:var(--m-body);}
+body{background:var(--m-page);color:var(--m-ink);word-break:keep-all;-webkit-font-smoothing:antialiased;}
+a{color:var(--m-ink);text-decoration-color:var(--m-yellow);text-underline-offset:3px;}
+a:hover{color:#000;}
+
+/* 머리말: 왼쪽 로고 + 얇은 선 */
+.site-header{background:#fff;border-bottom:1px solid var(--m-line);}
+.site-header .inside-header{padding:16px 20px;}
+.site-branding{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.main-title{margin:0;}
+.main-title a,.main-title a:hover{font-weight:900;font-size:24px;letter-spacing:-.02em;color:var(--m-ink);text-decoration:none;}
+.main-title a::before{content:"R";display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;margin-right:9px;border-radius:9px 9px 9px 2px;background:var(--m-yellow);color:var(--m-ink);font-weight:900;font-size:18px;vertical-align:2px;}
+.site-description{color:var(--m-soft);font-size:13.5px;margin:0;}
+.main-navigation,.main-navigation ul ul{background:transparent;}
+.main-navigation .main-nav ul li a,.menu-toggle{color:var(--m-ink);font-weight:700;}
+.site-footer,.site-info{background:#fff;color:var(--m-soft);font-size:14px;}
+.site-footer{border-top:1px solid var(--m-line);}
+
+/* ── 글 목록: 사이드바 없이 깔끔한 카드 격자 ── */
+.blog .site-content,.archive .site-content,.search .site-content{display:block;}
+.blog .content-area,.archive .content-area,.search .content-area{width:100%;}
+.blog .is-right-sidebar,.archive .is-right-sidebar,.search .is-right-sidebar{display:none;}
+.blog .site-main,.archive .site-main,.search .site-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:22px 16px!important;}
+@media(min-width:700px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 20px!important;}}
+@media(min-width:1100px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.blog .site-main > *:not(article),.archive .site-main > *:not(article),.search .site-main > *:not(article){grid-column:1/-1;margin:0!important;}
+.blog .site-main > article,.archive .site-main > article,.search .site-main > article{margin:0!important;position:relative;}
+.blog article .inside-article,.archive article .inside-article,.search article .inside-article{
+  background:#fff;border:1px solid var(--m-line);border-radius:16px;box-shadow:0 1px 2px rgba(16,16,18,.04);
+  padding:0 0 16px!important;height:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s;}
+.blog article:hover .inside-article,.archive article:hover .inside-article{box-shadow:0 10px 28px rgba(16,16,18,.10);transform:translateY(-2px);border-color:#d6d6d9;}
+.blog article .post-image,.archive article .post-image,.search article .post-image{order:-1;margin:0!important;}
+.blog article .post-image img,.archive article .post-image img,.search article .post-image img{display:block;width:100%;height:auto;border-radius:0;}
+.blog article .entry-header,.archive article .entry-header,.search article .entry-header{padding:0 16px;}
+.blog article .entry-title,.archive article .entry-title,.search article .entry-title{font-size:17px;line-height:1.5;font-weight:800;margin:0;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.blog article .entry-title a,.archive article .entry-title a,.search article .entry-title a{color:var(--m-ink);text-decoration:none;}
+.blog article .entry-title a::after,.archive article .entry-title a::after,.search article .entry-title a::after{content:"";position:absolute;inset:0;}
+.blog article .entry-summary,.archive article .entry-summary,.search article .entry-summary,
+.blog article footer.entry-meta,.archive article footer.entry-meta,.search article footer.entry-meta,
+.blog article .entry-header .entry-meta,.archive article .entry-header .entry-meta,.search article .entry-header .entry-meta{display:none!important;}
+.page-header{background:transparent;padding:0!important;}
+.page-header .page-title{font-weight:900;font-size:26px;color:var(--m-ink);letter-spacing:-.02em;}
+
+/* ── 글 본문: 사이드바 없이 가운데 한 단 ── */
+.single .site-content,.page .site-content{display:block;}
+.single .content-area,.page .content-area{width:100%;}
+.single .is-right-sidebar,.page .is-right-sidebar{display:none;}
+.single .site-main,.page .site-main{max-width:780px;margin-left:auto!important;margin-right:auto!important;}
+.single .inside-article,.page .inside-article{background:#fff;border:1px solid var(--m-line);border-radius:20px;}
+@media(max-width:768px){.single .inside-article,.page .inside-article{border-left:0;border-right:0;border-radius:0;padding:24px 18px!important;}}
+.single .entry-title{font-weight:900;font-size:30px;line-height:1.4;letter-spacing:-.025em;color:var(--m-ink);text-wrap:balance;}
+@media(max-width:768px){.single .entry-title{font-size:25px;}}
+.entry-meta,.entry-meta a{color:var(--m-soft);font-size:14px;}
+.single .byline{display:none;}
+.single .featured-image img,.single .post-image img{border-radius:14px;}
+
+.entry-content{font-size:19px;line-height:2;font-weight:450;letter-spacing:-.01em;color:#16161a;}
+@media(max-width:768px){.entry-content{font-size:18px;line-height:1.95;}}
+.entry-content > p{margin:0 0 1.6em;text-indent:1em;}
+.entry-content li{margin-bottom:.55em;line-height:1.9;}
+.entry-content b,.entry-content strong{font-weight:800;}
+
+/* 소제목: 큰 소제목은 노란 막대, 작은 소제목은 점 */
+.entry-content h2,.entry-content h2.ap-h2{font-size:23px!important;font-weight:900;line-height:1.4;color:var(--m-ink)!important;letter-spacing:-.02em;
+  background:none!important;border:0!important;border-radius:0!important;
+  padding:2px 0 2px 16px!important;margin:2.4em 0 1em!important;position:relative;}
+.entry-content h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:3px;background:var(--m-yellow);}
+@media(max-width:768px){.entry-content h2,.entry-content h2.ap-h2{font-size:21px!important;}}
+.entry-content h3,.entry-content h3.ap-h3{font-size:19px!important;font-weight:800;color:var(--m-ink)!important;margin:1.8em 0 .7em!important;padding-left:18px;position:relative;}
+.entry-content h3.ap-h3::before,.entry-content h3::before{content:""!important;position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--m-ink);}
+
+/* 형광펜 */
+.entry-content .ap-hl{background:linear-gradient(transparent 58%,var(--m-hl) 58%);font-weight:800;padding:0 2px;}
+
+/* 핵심 요약·팁·주의 상자 */
+.entry-content .ap-summary{border:0!important;border-left:5px solid var(--m-yellow)!important;border-radius:6px 14px 14px 6px;background:var(--m-card);padding:18px 22px 12px;margin:26px 0 34px;}
+.entry-content .ap-summary .ap-box-t{background:var(--m-ink)!important;color:var(--m-yellow);font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.02em;}
+.entry-content .ap-summary .ap-hl{background:none;padding:0;}
+.entry-content .ap-summary ul{line-height:1.85;font-size:17px;}
+.entry-content .ap-tip,.entry-content .ap-warn{border:0;border-radius:14px;padding:16px 20px;}
+.entry-content .ap-tip{background:var(--m-yellow-soft);}
+.entry-content .ap-warn{background:#f3f3f4;border-left:5px solid var(--m-ink);border-radius:6px 14px 14px 6px;}
+
+/* 표: 첫 칸(제목 칸)은 검정 바탕 + 흰 글씨. 글 속 인라인 색보다 우선하도록 !important */
+.entry-content table{width:100%;font-size:16px;border:1px solid var(--m-line)!important;border-radius:12px;overflow:hidden;border-collapse:separate!important;border-spacing:0;}
+.entry-content th,.entry-content td{padding:12px 14px!important;border:0!important;border-top:1px solid var(--m-line)!important;vertical-align:middle;}
+.entry-content tr:first-child th,.entry-content tr:first-child td{border-top:0!important;}
+.entry-content th{background:var(--m-ink)!important;color:#fff!important;font-weight:800;text-align:left;border-top-color:#2a2a2e!important;}
+.entry-content td{background:#fff!important;color:var(--m-ink)!important;}
+.entry-content td:first-child:not(:only-child){background:var(--m-card)!important;font-weight:700;}
+.entry-content th + td{background:#fff!important;font-weight:400;}
+@media(max-width:600px){.entry-content table{font-size:14.5px;}.entry-content th,.entry-content td{padding:10px 11px!important;}}
+
+/* 버튼: 노란색 + 검정 글씨 (공식 이동 버튼, 쿠팡 버튼, RUN42195 연결 버튼 모두) */
+.entry-content a[style*="border-radius:999px"],.entry-content a[style*="border-radius:12px"],.entry-content a[style*="border-radius:14px"]{
+  background:var(--m-yellow)!important;color:var(--m-ink)!important;box-shadow:none!important;border:0!important;text-decoration:none!important;transition:filter .15s,transform .15s;}
+.entry-content a[style*="border-radius:999px"]:hover,.entry-content a[style*="border-radius:12px"]:hover,.entry-content a[style*="border-radius:14px"]:hover{filter:brightness(.95);transform:translateY(-1px);}
+.entry-content .ap-cta{background:var(--m-card)!important;border:0;border-radius:16px!important;}
+.entry-content .ap-run42195{background:var(--m-ink)!important;border:0!important;border-radius:16px!important;}
+.entry-content .ap-run42195 p{color:#cfcfd4!important;}
+.entry-content .ap-disclosure{background:var(--m-card)!important;border-radius:10px!important;color:var(--m-soft)!important;font-size:13.5px!important;}
+
+/* 본문 그림 */
+.entry-content figure img,.entry-content .wp-block-image img{border-radius:14px;}
+.entry-content figcaption{font-size:13px;color:var(--m-soft);text-align:center;}
+
+/* 상단 카테고리 메뉴 */
+.main-navigation .main-nav ul li a{font-weight:800;font-size:15px;color:var(--m-ink);padding-left:16px;padding-right:16px;}
+.main-navigation .main-nav ul li a:hover,.main-navigation .main-nav ul li[class*="current-menu-"]>a{color:var(--m-ink);background:transparent;box-shadow:inset 0 -3px 0 var(--m-yellow);}
+@media(max-width:768px){.main-navigation .main-nav ul li a{padding:12px 18px;}}

@@ -1,0 +1,68 @@
+name: 인스타 릴스 발행 (RUN42195, 하루 4편)
+
+# 하루 4편, 저녁 19시 이후 20초짜리 홍보 릴스를 만들어 올린다. 못 올리면 다음 실행 때 다시 시도(reel_log.csv 기준).
+on:
+  schedule:
+    - cron: "20 2-13 * * *"   # 한국시간 11:20~22:20 매시간(올릴 차례일 때만 실제 작업)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = 올릴 차례일 때만 / now = 지금 바로 올리기 / dry = 영상만 만들어 보고 올리지 않음"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-post
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_IG_TOKEN: ${{ secrets.RUN_IG_TOKEN }}
+      RUN_IG_USER_ID: ${{ secrets.RUN_IG_USER_ID }}
+      RUN_THREADS_TOKEN: ${{ secrets.RUN_THREADS_TOKEN }}
+      MODE: ${{ inputs.mode || 'auto' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 지금 올릴 차례인지 확인
+        id: due
+        run: |
+          D=$(python threads/reel_post.py --due)
+          if [ "$MODE" = "auto" ] && [ -z "$RUN_IG_TOKEN" ]; then D=""; echo "RUN_IG_TOKEN 없음 → 대기"; fi
+          echo "올릴 차례: ${D:-아님}"
+          [ -n "$D" ] && echo "go=yes" >> "$GITHUB_OUTPUT" || echo "go=no" >> "$GITHUB_OUTPUT"
+      - name: 도구 설치
+        if: steps.due.outputs.go == 'yes'
+        timeout-minutes: 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          pip install -q pillow playwright numpy
+          python -m playwright install chromium
+          python -m playwright install-deps chromium
+      - name: 릴스 만들고 발행
+        if: steps.due.outputs.go == 'yes'
+        run: python threads/reel_post.py
+      - name: 시험용 영상 올려두기 (dry 일 때만)
+        if: ${{ always() && inputs.mode == 'dry' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: threads/out/reel/reel.mp4
+      - name: 기록 저장
+        if: ${{ always() && steps.due.outputs.go == 'yes' && inputs.mode != 'dry' }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threads/reel_log.csv
+          git diff --cached --quiet || git commit -m "릴스 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 8 + 3)); done

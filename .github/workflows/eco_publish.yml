@@ -1,0 +1,64 @@
+name: ECO 글 발행 (eco.happylife9004.com)
+
+# 매일매일e경제 전용. 기존 WP_* / FIN_WP_* 자동화와 별개. 수동 실행(예약 작업이 gh workflow run 으로 호출).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = 로그인만 확인 / publish = eco/queue 의 글 발행"
+        type: choice
+        options: [check, publish, strip-save, dictionary, dictionary-publish]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eco-publish
+  cancel-in-progress: false
+
+jobs:
+  eco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 로그인 확인
+        if: ${{ inputs.mode == 'check' }}
+        env:
+          ECO_WP_URL: ${{ secrets.ECO_WP_URL }}
+          ECO_WP_USER: ${{ secrets.ECO_WP_USER }}
+          ECO_WP_APP_PASSWORD: ${{ secrets.ECO_WP_APP_PASSWORD }}
+        run: python eco/publish_eco.py --check
+      - name: 글 발행
+        if: ${{ inputs.mode == 'publish' }}
+        env:
+          ECO_WP_URL: ${{ secrets.ECO_WP_URL }}
+          ECO_WP_USER: ${{ secrets.ECO_WP_USER }}
+          ECO_WP_APP_PASSWORD: ${{ secrets.ECO_WP_APP_PASSWORD }}
+        run: python eco/publish_eco.py
+      - name: 저장 버튼 제거 (기존 글)
+        if: ${{ inputs.mode == 'strip-save' }}
+        env:
+          ECO_WP_URL: ${{ secrets.ECO_WP_URL }}
+          ECO_WP_USER: ${{ secrets.ECO_WP_USER }}
+          ECO_WP_APP_PASSWORD: ${{ secrets.ECO_WP_APP_PASSWORD }}
+        run: python eco/tools/strip_save.py
+      - name: 경제 용어 사전 페이지 갱신
+        if: ${{ inputs.mode == 'dictionary' || inputs.mode == 'dictionary-publish' }}
+        env:
+          ECO_WP_URL: ${{ secrets.ECO_WP_URL }}
+          ECO_WP_USER: ${{ secrets.ECO_WP_USER }}
+          ECO_WP_APP_PASSWORD: ${{ secrets.ECO_WP_APP_PASSWORD }}
+        run: python eco/publish_eco.py --${{ inputs.mode }}
+      - name: 기록 저장 (eco/ 폴더만)
+        if: ${{ inputs.mode == 'publish' || inputs.mode == 'dictionary' || inputs.mode == 'dictionary-publish' }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add eco
+          git diff --cached --quiet || git commit -m "eco 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q

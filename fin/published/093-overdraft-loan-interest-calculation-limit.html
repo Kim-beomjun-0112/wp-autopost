@@ -1,0 +1,141 @@
+---
+title: 마이너스통장 이자 계산, 일할 계산 방식과 한도·금리 구조 (1,000만 원 예시표)
+slug: overdraft-loan-interest-calculation-limit
+keyword: 마이너스통장 이자 계산
+description: 마이너스통장 이자 계산을 일할 계산 공식과 예시표로 정리했습니다. 한도 책정, DSR 영향, 금리 구조까지 가정 금리로 쉽게 설명해요.
+---
+<p>급할 때 꺼내 쓰고 여유가 생기면 바로 채워 넣을 수 있는 마이너스통장은 편리하지만, 이자가 어떻게 붙는지 모르고 쓰면 생각보다 부담이 커집니다. 오늘은 마이너스통장 이자 계산를 일할 계산 방식부터 한도, 금리 구조까지 차례로 정리해 보겠습니다.</p>
+<p>결론부터 말하면 <strong class="hl">마이너스통장 이자는 한도 전체가 아니라 실제로 쓴 잔액에 쓴 날수만큼 붙습니다</strong>. 다만 쓰지 않은 한도도 다른 대출 심사에서는 부채로 잡힐 수 있어서, 이자와 한도를 따로 나누어 이해해야 해요.</p>
+<p>이 글에서는 하루 이자를 구하는 공식, 잔액이 바뀔 때의 월 이자 계산 예시, 한도가 정해지는 방식, 금리가 구성되는 구조를 표로 보여드립니다. 예시의 금리는 모두 계산용 가정이며 실제 상품 금리가 아니라는 점을 먼저 밝혀둡니다. 마이너스통장 이자 계산가 헷갈렸던 분이라면 끝까지 확인해 보세요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>하루 이자:</strong> 사용 잔액 × 연 금리 ÷ 365 (윤년은 366)</li>
+<li><strong>이자가 붙는 대상:</strong> 한도가 아니라 <strong>실제로 쓴 금액과 쓴 기간</strong></li>
+<li><strong>계산 예시:</strong> 연 5.0% 가정, 1,000만 원을 30일 쓰면 약 <strong>41,096원</strong></li>
+<li><strong>마이너스통장 이자 계산 주의점:</strong> 안 써도 약정 한도 전액이 DSR 등 다른 대출 심사에 영향</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">마이너스통장 이자 계산, 하루 단위 일할 계산 방식</h3>
+<p>마이너스통장은 일반 신용대출처럼 큰 돈을 한 번에 받아 이자를 내는 구조가 아닙니다. 입출금 통장에 대출 한도가 설정되어 있고, 통장 잔액이 0원 아래로 내려간 만큼이 대출로 바뀌는 방식이에요. 그래서 마이너스통장 이자 계산의 기본은 <strong class="hl">매일 마감 시점의 마이너스 잔액에 하루치 이자를 붙이는 것</strong>입니다.</p>
+<p>KB금융 블로그 설명에 따르면 하루 이자는 <strong class="hl">사용금액 × 연 이자율 × 1/365</strong>로 구하고, 윤년에는 366으로 나눕니다. 이 하루치 이자를 한 달 동안 더한 금액이 그달 이자가 되고, 정해진 날짜에 통장에서 자동으로 빠져나가요. 이 정산일 방식은 은행마다 조금씩 다를 수 있으니 약관을 확인하세요.</p>
+<p>예를 들어 연 5.0%라고 가정하고 1,000만 원을 하루 쓰면 이자는 10,000,000 × 0.05 ÷ 365로 약 1,370원입니다. 이 값을 30일 곱하면 <strong class="hl">41,096원</strong>, 31일이면 42,466원이에요. 한 달 날짜 수가 다르면 이자도 조금 달라집니다.</p>
+<p>그리고 잔액이 매일 달라지는 점이 일반 대출과의 가장 큰 차이입니다. 월급이 들어와 잔액이 줄어드는 날에는 이자도 같이 줄고, 카드값이 빠져나가 잔액이 늘면 이자도 늘어요. 마이너스통장 이자 계산를 정확히 하려면 평균 잔액이 아니라 날짜별 잔액을 기준으로 봐야 합니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">사용 잔액 (연 5.0% 가정)</th><th style="border:1px solid #ddd; padding:10px;">하루 이자</th><th style="border:1px solid #ddd; padding:10px;">30일 이자</th><th style="border:1px solid #ddd; padding:10px;">31일 이자</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">500만 원</td><td style="border:1px solid #ddd; padding:10px;">약 685원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 20,548원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 21,233원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1,000만 원</td><td style="border:1px solid #ddd; padding:10px;">약 1,370원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 41,096원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 42,466원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2,000만 원</td><td style="border:1px solid #ddd; padding:10px;">약 2,740원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 82,192원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 84,932원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,000만 원</td><td style="border:1px solid #ddd; padding:10px;">약 4,110원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 123,288원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 127,397원</td></tr>
+</tbody>
+</table>
+
+<p>표의 금리 연 5.0%는 설명을 위한 가정입니다. 실제 마이너스통장 금리는 은행, 상품, 내 신용상태에 따라 다르니 가입 전 은행 안내로 확인해야 해요. 이 표는 파이썬으로 계산한 값이며 원 단위 이하는 반올림했습니다.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">잔액이 바뀔 때 마이너스통장 이자 계산 예시표</h3>
+<p>실제로는 한 달 내내 같은 금액을 쓰는 경우가 드뭅니다. 이번에는 한 달 30일 동안 잔액이 세 번 바뀐 상황을 가정해 마이너스통장 이자 계산를 해보겠습니다. 금리는 같은 연 5.0% 가정입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">기간</th><th style="border:1px solid #ddd; padding:10px;">사용 잔액</th><th style="border:1px solid #ddd; padding:10px;">일수</th><th style="border:1px solid #ddd; padding:10px;">구간 이자</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1~10일</td><td style="border:1px solid #ddd; padding:10px;">500만 원</td><td style="border:1px solid #ddd; padding:10px;">10일</td><td style="border:1px solid #ddd; padding:10px;">약 6,849원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">11~20일</td><td style="border:1px solid #ddd; padding:10px;">1,500만 원</td><td style="border:1px solid #ddd; padding:10px;">10일</td><td style="border:1px solid #ddd; padding:10px;">약 20,548원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">21~30일</td><td style="border:1px solid #ddd; padding:10px;">2,000만 원</td><td style="border:1px solid #ddd; padding:10px;">10일</td><td style="border:1px solid #ddd; padding:10px;">약 27,397원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>합계</strong></td><td style="border:1px solid #ddd; padding:10px;">평균 약 1,333만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>30일</strong></td><td style="border:1px solid #ddd; padding:10px;"><strong>약 54,795원</strong></td></tr>
+</tbody>
+</table>
+
+<p>구간별 이자를 모두 더하면 54,795원입니다. 평균 잔액 약 1,333만 원에 30일을 곱해도 같은 값이 나와요. 다만 현실에서는 잔액이 매일 움직이니 <strong class="hl">날짜별 잔액을 하나씩 곱해 더한 값</strong>이 실제 청구액에 가깝습니다.</p>
+<p>이자를 줄이는 가장 쉬운 방법은 쓴 날수를 줄이는 것입니다. 같은 2,000만 원이라도 <strong class="hl">쓴 날수를 줄이면 이자가 줄어듭니다</strong>. 20일 쓰면 약 54,795원이지만 5일만 쓰고 갚으면 약 13,699원이에요. 마이너스통장은 대체로 중도상환수수료가 없다고 안내되는 편이라 여윳돈이 생기는 대로 채우는 것이 이자 면에서 유리합니다. 다만 상품별 약관은 확인이 필요해요.</p>
+<p>주의할 점도 있습니다. KB금융 블로그는 이자가 복리로 붙어 부담이 커질 수 있다고 설명하고, 잔액이 부족하면 이자 자동 출금이 안 되어 연체가 생길 수 있다고 안내합니다. 이자 납부일 전에 통장에 여유 금액이 있는지 보는 습관이 필요해요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">마이너스통장 한도 책정과 DSR 영향</h3>
+<p>한도는 은행이 재직 상태, 소득, 신용상태를 심사해서 정합니다. 구체적인 배수나 기준은 은행과 개인마다 달라 이 글에서는 수치를 단정하지 않을게요. 중요한 건 <strong class="hl">한도를 높게 받는다고 이자가 늘어나는 것은 아니지만, 높은 한도는 다른 대출 심사에서 부담으로 잡힌다</strong>는 점입니다.</p>
+<p>KB금융 블로그에 따르면 사용하지 않아도 <strong class="hl">약정 금액 전체가 부채로 잡혀</strong> DSR 산정이나 다른 대출 한도에 영향을 줍니다. 그래서 안 쓰는 마이너스통장 한도를 방치하면 주택담보대출이나 전세대출을 받을 때 한도가 줄어들 수 있어요. 이 부분은 마이너스통장 이자 계산와 별개로 꼭 챙겨야 하는 부분입니다.</p>
+<p>한도를 늘리려면 재심사를 받아야 하고, 줄이려면 사용 중인 금액을 먼저 갚아야 합니다. 또 개설 후 3개월이 지난 뒤 약정금액의 50% 이상을 사용하지 않으면 매월 약정금액의 10%씩 최대 50%까지 한도가 자동으로 줄 수 있다고 안내됩니다. 이 조건은 상품 특약에 따라 다르니 가입 전에 확인하세요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">구분</th><th style="border:1px solid #ddd; padding:10px;">이자 부담</th><th style="border:1px solid #ddd; padding:10px;">심사(DSR) 영향</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>한도만 설정, 사용 0원</strong></td><td style="border:1px solid #ddd; padding:10px;">없음</td><td style="border:1px solid #ddd; padding:10px;">약정 한도 전액이 부채로 잡힐 수 있음</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>한도 3,000만, 1,000만 사용</strong></td><td style="border:1px solid #ddd; padding:10px;">1,000만 원 기준으로 계산</td><td style="border:1px solid #ddd; padding:10px;">한도 3,000만 원 기준으로 반영될 수 있음</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>한도 3,000만, 전부 사용</strong></td><td style="border:1px solid #ddd; padding:10px;">3,000만 원 기준으로 계산</td><td style="border:1px solid #ddd; padding:10px;">한도 3,000만 원 기준으로 반영</td></tr>
+</tbody>
+</table>
+
+<p>DSR은 연소득 대비 모든 대출의 원리금 상환액 비율입니다. 마이너스통장이 DSR에 어떻게 반영되는지는 금융당국 규정과 은행 심사 방식에 따라 달라질 수 있어서, 대출 계획이 있다면 거래 은행에 확인하는 것이 가장 정확해요. 스트레스 DSR에 대한 일반적인 계산이 궁금하다면 아래 글을 참고하세요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">마이너스통장 금리 구조, 기준금리와 가산금리</h3>
+<p>대출금리는 크게 기준이 되는 금리에 은행이 붙이는 가산금리를 더하고, 우대 조건에 따른 감면을 빼는 방식으로 이해하면 쉽습니다. 신용대출은 은행별 산정 방식이 다르고, 마이너스통장 금리는 보통 일반 신용대출보다 높은 편이라고 알려져 있어요. 은행이 얼마나 쓸지 예측하기 어렵다는 점이 반영되기 때문입니다.</p>
+<p>한국은행 기준금리는 현재 연 3.00%로 알려져 있습니다. 7월과 8월에 각각 0.25%p씩 올랐고, 10월 22일은 금융통화위원회가 기준금리를 결정하는 날이라 결과는 한국은행 발표로 확인해야 해요. 다만 한국은행 기준금리가 곧바로 내 마이너스통장 금리와 같아지는 것은 아니고, 은행이 쓰는 기준 지표와 가산금리를 거쳐 정해집니다.</p>
+<p>또 마이너스통장은 기간이 지나면 연장 심사를 받는 경우가 많고, 연장 시점에 기준금리 변동이나 우대 조건 변화, 신용등급 변화에 따라 금리가 오르거나 내릴 수 있다고 안내됩니다. 그래서 마이너스통장 이자 계산를 할 때는 현재 금리뿐 아니라 연장 시점에 달라질 가능성도 함께 보는 것이 좋아요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">가정 금리 (연)</th><th style="border:1px solid #ddd; padding:10px;">1,000만 원 30일 이자</th><th style="border:1px solid #ddd; padding:10px;">1,000만 원 1년 이자(참고)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">4.0%</td><td style="border:1px solid #ddd; padding:10px;">약 32,877원</td><td style="border:1px solid #ddd; padding:10px;"><strong>400,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5.0%</td><td style="border:1px solid #ddd; padding:10px;">약 41,096원</td><td style="border:1px solid #ddd; padding:10px;"><strong>500,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">6.0%</td><td style="border:1px solid #ddd; padding:10px;">약 49,315원</td><td style="border:1px solid #ddd; padding:10px;"><strong>600,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">7.0%</td><td style="border:1px solid #ddd; padding:10px;">약 57,534원</td><td style="border:1px solid #ddd; padding:10px;"><strong>700,000원</strong></td></tr>
+</tbody>
+</table>
+
+<p><strong class="hl">금리가 1%p 달라지면</strong> 1,000만 원을 30일 쓸 때 이자는 약 8,000원 안팎 차이가 납니다. 금리가 0.25%p 오르면 같은 조건에서 약 2,055원 늘어나요. 금액이 크거나 오래 쓸수록 이 차이가 커집니다. 연 이자 열은 잔액이 1년 내내 1,000만 원이라는 단순 가정이라 참고용입니다.</p>
+<p>이자 부담이 걱정된다면 사용 잔액부터 점검해 보세요. 한 번 열어둔 마이너스통장은 생활비 통장처럼 쓰다 보면 잔액이 계속 남기 쉬워요. <strong class="hl">월급이 들어오면 먼저 마이너스 잔액부터 채우는 습관</strong>이 마이너스통장 이자 계산 결과를 줄이는 가장 현실적인 방법입니다.</p>
+<p>끝으로 일반 대출과 비교하고 싶다면 상환 방식별 이자 계산을 다룬 글도 도움이 됩니다. 마이너스통장은 만기일시상환과 비슷하게 이자만 내는 구조이지만 잔액이 매일 변한다는 점이 달라요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금통위 일정 →</a>
+<a href="https://zipprice.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">전국 집값 · 지역별 실거래가 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/loan-interest-calculation-method/">대출 이자 계산 방법, 원리금균등·원금균등·만기일시 비교</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/stress-dsr-stage3-limit/">스트레스 DSR 3단계 대출 한도 계산, 연소득 5천·7천만 원 표</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 마이너스통장 이자 계산은 한도 전체에 붙나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 아닙니다. 실제로 쓴 마이너스 잔액에 쓴 날수만큼 이자가 붙습니다. 안 쓴 한도에는 이자가 붙지 않아요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 하루 이자는 어떻게 구하나요?</strong></p>
+<p style="margin:0 0 15px;">A2. 사용 잔액 × 연 금리 ÷ 365로 구하고 윤년은 366으로 나눕니다. 은행별 산정 방식이 조금 다를 수 있으니 약관을 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 안 쓰는 마이너스통장도 문제가 되나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 이자는 없지만 약정 한도 전액이 다른 대출 심사에서 부채로 잡힐 수 있습니다. 쓰지 않는다면 한도 축소나 해지를 은행에 문의해 볼 수 있어요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 마이너스통장 금리는 기준금리와 같나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 같지 않습니다. 은행이 쓰는 기준 지표에 가산금리를 더하고 우대 조건을 반영해 정해지며, 한국은행 기준금리와는 움직임이 다를 수 있어요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 한도가 자동으로 줄기도 하나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 상품에 따라 개설 3개월 후 약정액의 50% 이상을 쓰지 않으면 매월 10%씩 최대 50%까지 줄 수 있다고 안내됩니다. 상품별 특약을 확인하세요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 마이너스통장 이자·한도 설명: <a href="https://kbthink.com/loan-guide/minus-account.html" target="_blank" rel="noopener">KB Think 마이너스통장 안내</a><br>
+· 기준금리 3.00%·10월 22일 금통위 일정: <a href="https://biz.sbs.co.kr/article/20000340603" target="_blank" rel="noopener">SBS Biz(다음주 경제)</a>, <a href="https://www.metroseoul.co.kr/article/20260910500256" target="_blank" rel="noopener">메트로신문</a><br>
+· 금융통화위원회 공식 결과는 <a href="https://www.bok.or.kr/portal/main/main.do" target="_blank" rel="noopener">한국은행</a>에서 확인하세요.<br>
+· 예시의 금리(연 4~7%)는 계산용 가정이며 실제 상품 금리가 아닙니다. 상품별 약관과 한도 기준은 은행마다 다르며, 이 글은 정보 제공 글로 대출 권유가 아닙니다.
+</div>
+
+<p>정리하면 마이너스통장 이자 계산는 '사용 잔액 × 금리 ÷ 365를 쓴 날수만큼 더하는 것'입니다. 이자는 쓴 만큼만 붙지만 한도는 심사에서 부채로 보일 수 있다는 점을 함께 기억해 두세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

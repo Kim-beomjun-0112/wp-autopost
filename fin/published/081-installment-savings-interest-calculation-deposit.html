@@ -1,0 +1,146 @@
+---
+title: 적금 이자 계산 방법, 월 50만 원 12개월 세후 이자표와 예금 차이 (가정 금리별)
+slug: installment-savings-interest-calculation-deposit
+keyword: 적금 이자 계산
+description: 적금 이자 계산 공식과 월 50만 원 12개월 금리별 세후 이자표(15.4%), 예금과 적금의 실질 수익 차이를 정리했습니다.
+---
+<p>적금에 가입해 놓고 "연 4%라더니 왜 이자가 이것밖에 안 되지?" 하고 의아했던 경험이 있다면 적금 이자 계산 방식을 한 번 짚어 볼 때입니다. 적금은 목돈을 한 번에 맡기는 예금과 달리 매달 나눠서 넣기 때문에, 같은 연 이율이라도 이자가 훨씬 적게 느껴져요.</p>
+<p>결론부터 말하면 단리 적금의 세전 이자는 <strong class="hl">월 납입액 × 연 이율 × n(n+1)/2 ÷ 12</strong>로 구하고, 12개월 만기라면 n(n+1)/2는 78이 됩니다. 월 50만 원을 연 4%로 12개월 넣으면 세전 이자는 13만 원, 이자소득세와 지방소득세 15.4%를 뺀 세후 이자는 약 109,980원이에요. 이 글의 적금 이자 계산은 모두 단리 기준이고, 금리는 특정 상품이 아니라 계산용으로 가정한 값입니다.</p>
+<p>이 글에서는 적금 이자 계산 공식이 왜 그렇게 생겼는지, 가정 금리별 세후 이자표, 가입 기간별 이자표, 그리고 예금과 적금의 실질 수익 차이를 차례로 정리했습니다. 예금 쪽 계산은 기존 글에서 다뤘으니 여기서는 적금에만 집중할게요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>단리 적금 공식:</strong> 월 납입액 × 연 이율 × <strong>n(n+1)/2</strong> ÷ 12 (12개월이면 78)</li>
+<li><strong>세금:</strong> 이자소득세 14% + 지방소득세 1.4% = <strong>15.4%</strong> (일반과세 기준)</li>
+<li><strong>월 50만 원·12개월·연 4%(가정):</strong> 세전 <strong>130,000원</strong>, 세후 약 <strong>109,980원</strong></li>
+<li><strong>예금 대비:</strong> 같은 금액을 1년 맡겨도 적금은 평균 <strong>6.5개월</strong>만 은행에 있어 이자가 예금의 약 54%</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">적금 이자 계산 공식, 왜 n(n+1)/2가 나올까</h3>
+<p>예금은 원금 전체가 만기까지 은행에 있으니 원금 × 금리로 끝나지만, 적금은 돈이 들어가는 시점이 매달 다릅니다. 첫 달에 넣은 돈은 12개월을 맡기고, 둘째 달에 넣은 돈은 11개월, 마지막 달에 넣은 돈은 겨우 1개월만 맡기게 돼요. 그래서 적금 이자 계산의 핵심은 <strong class="hl">각 회차 납입금이 은행에 머문 기간을 모두 더하는 것</strong>입니다.</p>
+<p>12개월 적금이라면 머문 기간은 12, 11, 10, ... 2, 1개월이고, 이를 모두 더하면 78개월입니다. 일반식으로는 n개월 적금의 합이 n(n+1)/2예요. 월 납입액 M, 연 이율 r이라면 한 달치 이자율은 r/12이므로 세전 이자는 M × (r/12) × n(n+1)/2가 되고, 이 식을 풀어 쓴 것이 앞서 말한 공식입니다.</p>
+<p>월 50만 원, 연 4%로 숫자를 직접 넣어 볼게요. 1회차분은 500,000 × 0.04 ÷ 12 × 12개월 = 20,000원, 12회차분은 같은 방식으로 1개월치인 약 1,667원입니다. 이렇게 12회차를 전부 더하면 정확히 130,000원이 나오고, 공식 500,000 × 0.04 × 78 ÷ 12와 같은 값이에요. 파이썬으로 두 방식을 모두 계산해 일치하는 것을 확인했습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">납입 회차</th><th style="border:1px solid #ddd; padding:10px;">그 돈이 은행에 있는 기간</th><th style="border:1px solid #ddd; padding:10px;">그 회차분 세전 이자(연 4%)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1회차</td><td style="border:1px solid #ddd; padding:10px;">12개월</td><td style="border:1px solid #ddd; padding:10px;">20,000원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2회차</td><td style="border:1px solid #ddd; padding:10px;">11개월</td><td style="border:1px solid #ddd; padding:10px;">18,333원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3회차</td><td style="border:1px solid #ddd; padding:10px;">10개월</td><td style="border:1px solid #ddd; padding:10px;">16,667원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">6회차</td><td style="border:1px solid #ddd; padding:10px;">7개월</td><td style="border:1px solid #ddd; padding:10px;">11,667원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">9회차</td><td style="border:1px solid #ddd; padding:10px;">4개월</td><td style="border:1px solid #ddd; padding:10px;">6,667원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">12회차</td><td style="border:1px solid #ddd; padding:10px;">1개월</td><td style="border:1px solid #ddd; padding:10px;">1,667원</td></tr>
+</tbody>
+</table>
+
+<p>표를 보면 앞쪽 회차일수록 이자가 크고 뒤쪽 회차는 거의 붙지 않습니다. 이렇게 <strong class="hl">납입 시점이 늦을수록 이자 기여도가 급격히 줄어드는 구조</strong>라서, 적금 만기에 받는 이자는 같은 금액을 예금에 넣었을 때보다 확연히 작아요.</p>
+<p>한 가지 알아둘 점은 은행마다 원 단위 이하 처리(절사 또는 반올림)와 일 단위 계산 방식이 조금씩 다르다는 것입니다. 실제 가입한 상품의 만기 이자는 이 글의 공식값과 몇 원에서 수십 원 정도 차이가 날 수 있어요. 또 복리 적금이나 우대금리 조건이 붙은 상품은 다른 식을 쓰니, 이 글의 적금 이자 계산은 어디까지나 단리 기준의 어림값이라고 생각해 주세요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">적금 이자 계산 세후 금액, 금리별 월 50만 원 12개월 표</h3>
+<p>이제 세금을 반영해 보겠습니다. 일반과세 상품의 이자에는 소득세법상 원천징수세율 14%가 붙고, 여기에 소득세의 10%인 지방소득세 1.4%가 더해져 총 15.4%가 원천징수됩니다. 금융감독원 금융소비자 정보포털 파인의 예적금 계산기에도 일반과세 상품은 이자 금액의 15.4%로 안내돼 있어요. 아래 금리는 현재 시중 상품 금리가 아니라 계산을 위해 임의로 둔 가정 금리입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">가정 금리(연, 단리)</th><th style="border:1px solid #ddd; padding:10px;">세전 이자</th><th style="border:1px solid #ddd; padding:10px;">세금 15.4%</th><th style="border:1px solid #ddd; padding:10px;">세후 이자</th><th style="border:1px solid #ddd; padding:10px;">납입 원금 대비 세후 이자율</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 2.5%</td><td style="border:1px solid #ddd; padding:10px;">81,250원</td><td style="border:1px solid #ddd; padding:10px;">12,512원</td><td style="border:1px solid #ddd; padding:10px;"><strong>68,738원</strong></td><td style="border:1px solid #ddd; padding:10px;">1.15%</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3.0%</td><td style="border:1px solid #ddd; padding:10px;">97,500원</td><td style="border:1px solid #ddd; padding:10px;">15,015원</td><td style="border:1px solid #ddd; padding:10px;"><strong>82,485원</strong></td><td style="border:1px solid #ddd; padding:10px;">1.37%</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">113,750원</td><td style="border:1px solid #ddd; padding:10px;">17,518원</td><td style="border:1px solid #ddd; padding:10px;"><strong>96,232원</strong></td><td style="border:1px solid #ddd; padding:10px;">1.60%</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4.0%</td><td style="border:1px solid #ddd; padding:10px;">130,000원</td><td style="border:1px solid #ddd; padding:10px;">20,020원</td><td style="border:1px solid #ddd; padding:10px;"><strong>109,980원</strong></td><td style="border:1px solid #ddd; padding:10px;">1.83%</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4.5%</td><td style="border:1px solid #ddd; padding:10px;">146,250원</td><td style="border:1px solid #ddd; padding:10px;">22,522원</td><td style="border:1px solid #ddd; padding:10px;"><strong>123,728원</strong></td><td style="border:1px solid #ddd; padding:10px;">2.06%</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5.0%</td><td style="border:1px solid #ddd; padding:10px;">162,500원</td><td style="border:1px solid #ddd; padding:10px;">25,025원</td><td style="border:1px solid #ddd; padding:10px;"><strong>137,475원</strong></td><td style="border:1px solid #ddd; padding:10px;">2.29%</td></tr>
+</tbody>
+</table>
+
+<p>가정 금리가 0.5%p 오를 때마다 세전 이자는 월 50만 원·12개월 기준으로 16,250원씩, 세후로는 약 13,750원씩 늘어납니다. 반대로 말하면 <strong class="hl">금리가 연 1%p 달라져도 12개월 적금의 세후 이자 차이는 약 2만 7천 원 수준</strong>이라는 뜻이에요. 우대금리 조건을 채우려고 무리하게 거래를 늘리기 전에 이 정도 금액인지 먼저 계산해 보면 판단하기 쉽습니다.</p>
+<p>월 납입액이 달라지면 <strong class="hl">이자는 월 납입액에 정비례</strong>해서 움직입니다. 연 4% 가정으로 월 30만 원이면 세전 78,000원(세후 약 65,988원), 월 100만 원이면 세전 260,000원(세후 약 219,960원)이에요. 표의 숫자를 배수로 바꿔 어림할 수 있습니다.</p>
+<p>세후 이자율 열을 눈여겨보세요. 연 4% 적금이라고 해도 <strong class="hl">납입 원금 600만 원 대비 세후 이자는 1.83% 수준</strong>입니다. 표시 금리와 체감 수익률이 이렇게 벌어지는 이유가 앞서 본 평균 납입 기간 때문이에요.</p>
+<p>세율은 상품에 따라 다를 수 있습니다. 파인 계산기 안내에는 일반과세 외에 세금우대 상품(9.5%)과 조합원 상품(1.4%) 구분도 있으니, 내가 가입한 상품의 과세 유형을 약관이나 상품설명서에서 확인하세요. 이 글의 표는 일반과세 15.4%만 적용했고, 금융소득이 일정 기준을 넘으면 종합과세 대상이 될 수 있다는 점은 기존 글에서 따로 다뤘습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">적금 이자 계산, 가입 기간별로 얼마나 달라질까</h3>
+<p>적금 이자는 기간이 길어질수록 단순히 비례해서 늘지 않고 더 빠르게 늘어납니다. 합산 기간 n(n+1)/2가 기간의 제곱에 가깝게 커지기 때문이에요. 연 4% 가정, 월 50만 원으로 기간만 바꿔 계산한 결과입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">가입 기간</th><th style="border:1px solid #ddd; padding:10px;">납입 원금 합계</th><th style="border:1px solid #ddd; padding:10px;">세전 이자</th><th style="border:1px solid #ddd; padding:10px;">세금 15.4%</th><th style="border:1px solid #ddd; padding:10px;">세후 이자</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">6개월</td><td style="border:1px solid #ddd; padding:10px;">3,000,000원</td><td style="border:1px solid #ddd; padding:10px;">35,000원</td><td style="border:1px solid #ddd; padding:10px;">5,390원</td><td style="border:1px solid #ddd; padding:10px;"><strong>29,610원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">12개월</td><td style="border:1px solid #ddd; padding:10px;">6,000,000원</td><td style="border:1px solid #ddd; padding:10px;">130,000원</td><td style="border:1px solid #ddd; padding:10px;">20,020원</td><td style="border:1px solid #ddd; padding:10px;"><strong>109,980원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">24개월</td><td style="border:1px solid #ddd; padding:10px;">12,000,000원</td><td style="border:1px solid #ddd; padding:10px;">500,000원</td><td style="border:1px solid #ddd; padding:10px;">77,000원</td><td style="border:1px solid #ddd; padding:10px;"><strong>423,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">36개월</td><td style="border:1px solid #ddd; padding:10px;">18,000,000원</td><td style="border:1px solid #ddd; padding:10px;">1,110,000원</td><td style="border:1px solid #ddd; padding:10px;">170,940원</td><td style="border:1px solid #ddd; padding:10px;"><strong>939,060원</strong></td></tr>
+</tbody>
+</table>
+
+<p>12개월에서 24개월로 기간이 두 배가 되면 납입 원금도 두 배지만 세전 이자는 130,000원에서 500,000원으로 약 3.8배가 됩니다. 24개월분의 합산 기간이 300개월(24×25÷2)이라 12개월의 78개월보다 3.8배 가량 크기 때문입니다. <strong class="hl">기간이 길수록 적금 이자 계산에서 이자 몫이 커지는 이유</strong>가 여기에 있어요.</p>
+<p>다만 기간이 길다고 해서 무조건 좋다고 단정할 수는 없습니다. 중도에 해지하면 약정 금리보다 훨씬 낮은 중도해지 이율이 적용되는 상품이 많고, 만기 전에 목돈이 필요해질 수도 있어요. 금리 수준과 내 자금 계획을 함께 보고, 상품별 중도해지 조건을 가입 전에 읽어 보는 것이 좋습니다.</p>
+<p>6개월 적금의 세후 이자는 연 4% 가정에서 <strong class="hl">29,610원</strong>으로 크지 않아요. 짧은 적금은 이자 자체보다 저축 습관을 만드는 용도에 가깝다고 보면 현실적입니다. 이 글은 어떤 기간이 낫다고 권하는 글이 아니라, 기간별로 숫자가 어떻게 달라지는지 보여 드리는 계산 설명이에요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">예금과 적금 실질 수익 차이, 적금 이자는 왜 예금의 절반일까</h3>
+<p>같은 연 이율이라도 예금 600만 원을 1년 맡길 때와 월 50만 원씩 12개월 적금을 부을 때 이자는 크게 다릅니다. 내 돈 600만 원이 1년 동안 은행에 있었다는 점은 같지만, 예금은 처음부터 600만 원 전체가 12개월 머물고 적금은 평균 6.5개월(78÷12) 머무르기 때문이에요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">표시 금리</th><th style="border:1px solid #ddd; padding:10px;">예금 600만 원 1년 세전 이자</th><th style="border:1px solid #ddd; padding:10px;">적금 월 50만 원 12개월 세전 이자</th><th style="border:1px solid #ddd; padding:10px;">적금이 예금의</th><th style="border:1px solid #ddd; padding:10px;">세후 이자(예금 / 적금)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3%</td><td style="border:1px solid #ddd; padding:10px;">180,000원</td><td style="border:1px solid #ddd; padding:10px;">97,500원</td><td style="border:1px solid #ddd; padding:10px;">54.2%</td><td style="border:1px solid #ddd; padding:10px;"><strong>152,280원 / 82,485원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4%</td><td style="border:1px solid #ddd; padding:10px;">240,000원</td><td style="border:1px solid #ddd; padding:10px;">130,000원</td><td style="border:1px solid #ddd; padding:10px;">54.2%</td><td style="border:1px solid #ddd; padding:10px;"><strong>203,040원 / 109,980원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5%</td><td style="border:1px solid #ddd; padding:10px;">300,000원</td><td style="border:1px solid #ddd; padding:10px;">162,500원</td><td style="border:1px solid #ddd; padding:10px;">54.2%</td><td style="border:1px solid #ddd; padding:10px;"><strong>253,800원 / 137,475원</strong></td></tr>
+</tbody>
+</table>
+
+<p>표처럼 같은 표시 금리에서 적금 이자는 예금의 약 54.2%입니다. 비율이 금리와 상관없이 일정한 이유는 평균 납입 기간 6.5개월을 12개월로 나눈 값이 고정이기 때문이에요. <strong class="hl">적금 연 4%는 예금으로 치면 약 연 2.17%와 같은 수준</strong>의 이자를 낸다고 보면 됩니다.</p>
+<p>그렇다면 적금이 불리하다는 뜻일까요? 그렇지 않습니다. 적금은 목돈이 없을 때 매달 소득에서 나눠 모으는 도구이고, 예금은 이미 가진 목돈을 맡기는 도구라서 용도가 다릅니다. 둘의 이자를 단순 비교하는 것이 아니라, 적금 이자 계산 결과를 보고 만기 때 내가 받을 금액을 현실적으로 기대하는 것이 중요해요.</p>
+<p>적금을 넣는 동안 아직 붓지 않은 돈이 입출금 통장에 있다는 점도 고려할 수 있습니다. 내가 가진 목돈이 있다면 예금에, 월급처럼 매달 들어오는 돈이라면 적금에 맡기는 식으로 자금의 성격에 맞춰 선택하는 방식이 일반적이에요. 예금의 세후 이자 계산은 기존 글에 정리돼 있습니다.</p>
+<p>마지막으로 만기 후 활용을 생각해 두세요. 만기 때 받은 원금과 이자를 다시 예금이나 다른 상품으로 옮길 때는 그 시점의 금리를 새로 확인해야 합니다. 이 글의 가정 금리는 계산 연습용이므로, 실제 가입 전에는 해당 금융사의 공시 금리와 우대조건을 직접 확인하세요.</p>
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 기준금리·금통위 일정 →</a>
+<a href="https://ipo.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">공모주 캘린더 · 투자 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/deposit-interest-calculation-after-tax/">예금 이자 계산 방법, 단리·월복리 세후 이자 예시표 (1천만·3천만·5천만 원)</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/financial-income-comprehensive-tax/">금융소득종합과세 2천만원 기준, 14% 원천징수·비교과세·건보료 계산 예시표</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 적금 이자 계산 공식은 어떻게 되나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 단리 기준 세전 이자는 월 납입액 × 연 이율 × n(n+1)/2 ÷ 12입니다. 12개월이면 n(n+1)/2가 78이라 월 납입액 × 연 이율 × 78 ÷ 12로 구해요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 적금 세금은 얼마나 떼나요?</strong></p>
+<p style="margin:0 0 15px;">A2. 일반과세 상품은 이자소득세 14%와 지방소득세 1.4%를 합친 15.4%가 원천징수됩니다. 세금우대나 조합원 상품은 세율이 다를 수 있으니 상품설명서를 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 연 4% 적금인데 왜 받는 이자가 4%보다 훨씬 적나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 매달 나눠 넣어서 돈이 은행에 머무는 평균 기간이 12개월 적금 기준 6.5개월이고, 세금 15.4%도 빠지기 때문입니다. 월 50만 원이면 세후 이자는 원금의 약 1.83%예요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 은행 앱의 만기 이자와 계산값이 몇 원 다른데 괜찮은가요?</strong></p>
+<p style="margin:0 0 15px;">A4. 은행마다 원 단위 이하 처리와 일수 계산 방식이 달라 소액 차이가 날 수 있습니다. 우대금리나 복리 조건이 붙은 상품은 식 자체가 다를 수 있어요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 적금과 예금 중 무엇이 더 이득인가요?</strong></p>
+<p style="margin:0 0 0px;">A5. 용도가 달라 단순 비교가 어렵습니다. 같은 금액을 같은 기간 맡기면 예금 이자가 더 크지만, 적금은 목돈 없이 매달 모으는 방식이에요. 내 자금 상황에 맞게 판단하세요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 이자소득 원천징수세율 14%: <a href="https://www.law.go.kr/LSW//lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000821176&amp;lsId=001565&amp;print=print" target="_blank" rel="noopener">국가법령정보센터 소득세법 제129조(원천징수세율)</a><br>
+· 일반과세 상품 이자의 15.4% 안내: <a href="https://fine.fss.or.kr/fine/fnctip/dpstCalc/view.do?menuNo=900018" target="_blank" rel="noopener">금융감독원 파인 예적금 계산기</a><br>
+· 소득세 14%와 지방소득세 1.4% 구분 참고: <a href="https://m.joseilbo.com/news/view.htm?newsid=329028" target="_blank" rel="noopener">조세일보(2017.7.3) 예금의 이자는 어떻게 과세되나요</a><br>
+· 이 글의 금리는 계산용 가정값이며 특정 상품의 금리가 아닙니다. 실제 금리와 우대조건은 각 금융사 공시를 확인하세요.<br>
+· 이 글은 계산 구조를 설명하는 정보 제공 글이며 가입·투자 권유가 아닙니다. 세율과 상품 조건은 바뀔 수 있습니다.
+</div>
+
+<p>정리하면 적금 이자 계산은 '월 납입액 × 연 이율 × n(n+1)/2 ÷ 12'로 세전 이자를 구하고 15.4%를 빼는 것입니다. <strong class="hl">표시 금리보다 체감 이자가 작게 나오는 것은 정상</strong>이니, 가입 전에 내 월 납입액과 기간을 대입해 만기 금액을 미리 계산해 보세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

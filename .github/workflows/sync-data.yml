@@ -1,0 +1,26 @@
+name: 사이트 데이터 동기화
+
+on:
+  schedule:
+    - cron: "13 11 * * 0"   # 매주 일요일 오후 8시 13분 (한국시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: node scripts/sync_data.mjs
+      - run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "사이트 데이터 동기화 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+          git pull --rebase -q && git push -q

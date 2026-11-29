@@ -1,0 +1,33 @@
+name: ECO 글에 쇼츠 영상 넣기 (eco.happylife9004.com)
+# eco/videos/YYYY-MM-DD.json 을 올리면 그날 eco 글 맨 위에 유튜브 쇼츠를 넣는다. 다른 자동화와 별개.
+on:
+  push:
+    paths:
+      - "eco/videos/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eco-publish
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: eco
+      - name: 글 맨 위에 영상 넣기
+        env:
+          ECO_WP_URL: ${{ secrets.ECO_WP_URL }}
+          ECO_WP_USER: ${{ secrets.ECO_WP_USER }}
+          ECO_WP_APP_PASSWORD: ${{ secrets.ECO_WP_APP_PASSWORD }}
+        run: python3 eco/tools/add_video.py
+      - name: 기록 저장 (eco/videos 만)
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add eco/videos
+          git diff --cached --quiet || git commit -m "eco 영상 반영 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q

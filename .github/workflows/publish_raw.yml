@@ -1,0 +1,34 @@
+name: 완성글 특수 발행 (raw)
+
+on:
+  workflow_dispatch:        # Actions 탭에서 수동 실행
+  push:
+    paths:
+      - "raw/run-raw-now.txt"   # 이 파일을 고쳐서 올리면 raw/ 폴더의 글들을 즉시 발행
+
+permissions:
+  contents: write
+
+jobs:
+  publish-raw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 한글 폰트·이미지 도구 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow
+
+      - name: raw 글 발행
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python scripts/publish_raw.py

@@ -1,0 +1,123 @@
+name: 마라톤 글 발행 (marathon.happylife9004.com)
+
+# 다른 사이트 자동화와 별개. marathon/ 폴더만 쓴다.
+# 자동: 하루 6편(한국시간 8·10·13·15·18·20시 기준, 대회 글과 일반 글(러닝화·러닝 이야기)을 번갈아 — 대회 3 + 일반 3). GitHub 예약은 가끔 건너뛰므로 매시간 확인해서 오늘 몫보다 모자라면 1편 올린다.
+on:
+  schedule:
+    - cron: "47 23,0-12 * * *"   # 한국시간 08:47 ~ 21:47 매시간
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = 로그인·패턴·대기 글 확인만 / setup = 사이트 초기 정리 / publish = 대기열 앞에서부터 올리기 / publish-drafts = 임시글을 공개로 바꾸기(slugs 를 쓰면 그 글만, 비우면 전부) / seo = 올린 글에 SEO 정보 다시 넣기 / update = 올린 글 본문 다시 만들어 덮어쓰기(slugs, 비우면 전체) / redo = slugs 글을 지우고 대기열로 되돌리기"
+        type: choice
+        options: [check, setup, publish, publish-drafts, update, seo, redo]
+        default: check
+      slugs:
+        description: "update·redo·publish-drafts 모드에서 대상 글 슬러그(쉼표 구분)"
+        default: ""
+      count:
+        description: "publish 모드에서 올릴 편수"
+        default: "1"
+      status:
+        description: "publish 모드에서 올리는 상태 (draft = 임시글, publish = 바로 공개)"
+        type: choice
+        options: [draft, publish]
+        default: draft
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marathon-publish
+  cancel-in-progress: false
+
+jobs:
+  marathon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WP_URL: ${{ secrets.MARATHON_WP_URL }}
+      WP_USER: ${{ secrets.MARATHON_WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.MARATHON_WP_APP_PASSWORD }}
+      MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: 오늘 올릴 차례인지 계산 (자동 실행일 때)
+        id: due
+        run: |
+          GO=no
+          if [ "$MODE" = "auto" ]; then
+            H=$(TZ=Asia/Seoul date +%-H); D=$(TZ=Asia/Seoul date +%F)
+            EXP=0; for s in 8 10 13 15 18 20; do [ "$H" -ge "$s" ] && EXP=$((EXP+1)); done
+            DONE=0; [ -f marathon/log.csv ] && DONE=$(tr -d '\r' < marathon/log.csv | grep -c "^$D .*,publish,http" || true)
+            Q=$(ls marathon/queue/*.html 2>/dev/null | wc -l)
+            echo "한국시간 ${H}시 · 오늘 몫 $EXP · 오늘 올린 글 $DONE · 대기 $Q편"
+            if [ "$DONE" -lt "$EXP" ] && [ "$Q" -gt 0 ]; then GO=yes; fi
+            if [ $((DONE % 2)) -eq 0 ]; then KIND=race; else KIND=general; fi
+            echo "kind=$KIND" >> "$GITHUB_OUTPUT"
+          elif [ "$MODE" = "publish" ]; then
+            GO=yes
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: ${{ env.MODE != 'auto' || steps.due.outputs.go == 'yes' }}
+        with:
+          python-version: "3.12"
+      - name: 대기 글 형식 검사
+        if: ${{ env.MODE != 'auto' || steps.due.outputs.go == 'yes' }}
+        run: python marathon/publish_marathon.py --check
+      - name: 사이트 초기 정리
+        if: ${{ env.MODE == 'setup' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow
+          python marathon/tools/setup_site.py
+      - name: 올린 글 지우고 대기열로 되돌리기
+        if: ${{ env.MODE == 'redo' }}
+        env:
+          SLUGS: ${{ inputs.slugs }}
+        run: python marathon/publish_marathon.py --redo "$SLUGS"
+      - name: 올린 글 본문 고쳐 올리기
+        if: ${{ env.MODE == 'update' }}
+        env:
+          SLUGS: ${{ inputs.slugs }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow
+          python marathon/publish_marathon.py --update "${SLUGS:-all}"
+      - name: 임시글을 공개로 바꾸기
+        if: ${{ env.MODE == 'publish-drafts' }}
+        env:
+          SLUGS: ${{ inputs.slugs }}
+        run: python marathon/publish_marathon.py --publish-drafts "$SLUGS"
+      - name: 올린 글에 SEO 정보 넣기
+        if: ${{ env.MODE == 'seo' }}
+        run: python marathon/publish_marathon.py --seo-fix
+      - name: 로그인·패턴 확인
+        if: ${{ env.MODE == 'check' || env.MODE == 'setup' || env.MODE == 'seo' }}
+        run: python marathon/publish_marathon.py --login
+      - name: 한글 폰트·이미지 도구 설치
+        if: ${{ steps.due.outputs.go == 'yes' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow
+      - name: 글 발행
+        if: ${{ steps.due.outputs.go == 'yes' }}
+        env:
+          POST_KIND: ${{ env.MODE == 'auto' && steps.due.outputs.kind || '' }}
+          POSTS_PER_RUN: ${{ env.MODE == 'auto' && '1' || inputs.count }}
+          POST_STATUS: ${{ env.MODE == 'auto' && 'publish' || inputs.status }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python marathon/publish_marathon.py
+      - name: 기록 저장 (marathon/ 폴더만)
+        if: ${{ always() && (steps.due.outputs.go == 'yes' || env.MODE == 'redo' || env.MODE == 'publish-drafts' || env.MODE == 'update' || env.MODE == 'setup') }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add marathon
+          git diff --cached --quiet || git commit -m "marathon 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q

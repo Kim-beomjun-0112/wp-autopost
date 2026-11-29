@@ -1,0 +1,134 @@
+---
+title: 대출 이자 계산 방법, 원리금균등·원금균등·만기일시 비교 (1억·3억·5억 예시)
+slug: loan-interest-calculation-method
+keyword: 대출 이자 계산 방법
+description: 대출 이자 계산 방법을 원리금균등·원금균등·만기일시 비교표와 1억·3억·5억 원 예시로 정리했습니다. 금리는 계산용 가정입니다.
+---
+<p>대출을 받기 전이나 갈아타기를 고민할 때 가장 먼저 부딪히는 질문이 내가 한 달에 얼마를 내고, 끝났을 때 이자를 합치면 얼마인가 하는 점입니다. 오늘은 대출 이자 계산 방법을 상환 방식별로 나누어 직접 계산해 보겠습니다.</p>
+<p>결론부터 말하면 <strong class="hl">같은 금리와 기간이라도 상환 방식에 따라 월 납입액과 총이자가 크게 달라집니다</strong>. 이 글의 계산은 모두 <strong>연 4.0%, 30년(360개월)이라는 가정</strong>을 둔 예시이고, 현재 실제 대출금리가 아닙니다. 본인 금리를 넣어 같은 방식으로 다시 계산해 볼 수 있도록 공식도 함께 적었어요.</p>
+<p>이 글에서는 대출 이자 계산 방법의 기본 공식, 원리금균등·원금균등·만기일시 비교표, 1억·3억·5억 원 예시, 금리가 달라질 때의 변화, 점검할 점을 순서대로 다룹니다. 정보 제공용이며 특정 상품이나 대출을 권하는 글이 아닙니다.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>가정:</strong> 연 <strong>4.0%</strong>, <strong>30년</strong>, 고정금리 (모두 예시)</li>
+<li><strong>3억 원 원리금균등:</strong> 월 약 <strong>143.2만 원</strong>, 총이자 약 21,560.9만 원</li>
+<li><strong>원금균등:</strong> 총이자가 가장 적지만 첫 달 부담이 큼</li>
+<li><strong>대출 이자 계산 방법 핵심:</strong> 월 부담과 총이자를 함께 비교!</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">대출 이자 계산 방법, 먼저 세 가지 상환 방식부터</h3>
+<p>대출 상환 방식은 크게 세 가지입니다. 원리금균등상환은 원금과 이자를 합친 금액을 매달 같게 내는 방식이고, 원금균등상환은 매달 같은 원금에 남은 잔액에 붙는 이자를 더해 내는 방식이에요. 만기일시상환은 기간 중 이자만 내다가 만기에 원금을 한꺼번에 갚습니다.</p>
+<p>핀테크 은행 안내 자료에서도 <strong class="hl">원리금균등은 매달 금액이 같고, 원금균등은 총이자가 가장 적으며, 만기일시는 월 부담이 가장 작지만 총이자가 가장 많다</strong>고 정리하고 있습니다. 아래 표에서 직접 계산한 숫자로 확인해 보겠습니다.</p>
+<p>대출 이자 계산 방법의 기본은 월 이율입니다. 연 금리를 12로 나눈 값을 남은 원금에 곱하면 그달 이자가 나와요. 예를 들어 연 4.0%라면 월 이율은 약 0.3333%입니다. 이 값이 세 방식 모두의 출발점입니다.</p>
+<p>공식은 이렇습니다. 만기일시는 <strong class="hl">원금 × 연 금리 ÷ 12</strong>가 매달 이자입니다. 원금균등은 매달 갚는 원금이 원금 ÷ 개월 수로 일정하고, 이자는 남은 원금 × 월 이율이에요. 원리금균등은 월 납입액 = 원금 × 월 이율 ÷ (1 − (1 + 월 이율)의 −개월 수 제곱)으로 계산합니다.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">대출 이자 계산 방법 비교표, 1억·3억·5억 원 월 납입액</h3>
+<p>아래는 파이썬으로 계산한 결과입니다. 연 4.0%, 30년, 매월 상환, 중간에 금리가 바뀌지 않는다는 가정이며 <strong class="hl">금리 4.0%는 계산을 위한 예시일 뿐 현재 대출금리가 아닙니다</strong>. 원 단위는 반올림했어요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">원금</th><th style="border:1px solid #ddd; padding:10px;">원리금균등 월 납입액</th><th style="border:1px solid #ddd; padding:10px;">원금균등 첫 달 → 마지막 달</th><th style="border:1px solid #ddd; padding:10px;">만기일시 월 이자</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">477,415원</td><td style="border:1px solid #ddd; padding:10px;">611,111원 → 278,704원</td><td style="border:1px solid #ddd; padding:10px;">333,333원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">1,432,246원</td><td style="border:1px solid #ddd; padding:10px;">1,833,333원 → 836,111원</td><td style="border:1px solid #ddd; padding:10px;">1,000,000원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">2,387,076원</td><td style="border:1px solid #ddd; padding:10px;">3,055,556원 → 1,393,519원</td><td style="border:1px solid #ddd; padding:10px;">1,666,667원</td></tr>
+</tbody>
+</table>
+
+<p>같은 3억 원이라도 원리금균등은 매달 1,432,246원으로 일정하고, 원금균등은 첫 달 1,833,333원에서 시작해 마지막 달 836,111원까지 줄어듭니다. 만기일시는 매달 1,000,000원만 내면 되지만 만기에 3억 원을 한 번에 갚아야 해요.</p>
+<p>원금균등은 초반 부담이 큽니다. 1억 원 기준으로도 첫 달 납입액이 원리금균등보다 133,696원 많아요. 소득 대비 상환 한도를 보는 DSR 심사에서도 상환 방식에 따라 연간 원리금 상환액이 다르게 잡힐 수 있어, 한도가 중요한 분은 은행에 방식별 한도를 먼저 문의해 보세요.</p>
+<p>이 표에서 대출 이자 계산 방법의 핵심은 월 납입액이 아니라 구조입니다. 원리금균등은 초반에 이자 비중이 높고 원금 비중이 낮으며, 시간이 갈수록 원금 비중이 커지는 구조예요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">대출 이자 계산 방법별 총이자, 얼마나 차이 날까</h3>
+<p>월 납입액만 보면 만기일시가 가장 가벼워 보입니다. 하지만 원금이 줄지 않으니 총이자는 가장 커요. 같은 가정으로 30년간 낸 총이자를 계산했습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">원금</th><th style="border:1px solid #ddd; padding:10px;">원리금균등 총이자</th><th style="border:1px solid #ddd; padding:10px;">원금균등 총이자</th><th style="border:1px solid #ddd; padding:10px;">만기일시 총이자</th><th style="border:1px solid #ddd; padding:10px;">원리금균등-원금균등 차이</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;">7,187.0만 원</td><td style="border:1px solid #ddd; padding:10px;">6,016.7만 원</td><td style="border:1px solid #ddd; padding:10px;">12,000.0만 원</td><td style="border:1px solid #ddd; padding:10px;">1,170.3만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">21,560.9만 원</td><td style="border:1px solid #ddd; padding:10px;">18,050.0만 원</td><td style="border:1px solid #ddd; padding:10px;">36,000.0만 원</td><td style="border:1px solid #ddd; padding:10px;">3,510.9만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5억 원</td><td style="border:1px solid #ddd; padding:10px;">35,934.8만 원</td><td style="border:1px solid #ddd; padding:10px;">30,083.3만 원</td><td style="border:1px solid #ddd; padding:10px;">60,000.0만 원</td><td style="border:1px solid #ddd; padding:10px;">5,851.4만 원</td></tr>
+</tbody>
+</table>
+
+<p>3억 원이라면 원리금균등과 원금균등의 총이자 차이가 약 3,510.9만 원입니다. 매달 같은 금액을 내는 편안함의 대가라고 볼 수도 있고, 초반 부담이 더 큰 원금균등의 이점이라고 볼 수도 있어요. 어느 쪽이 낫다고 단정할 수는 없습니다.</p>
+<p>만기일시의 30년 총이자는 3억 원 기준 36,000.0만 원로 원금 3억 원을 넘어서는 규모까지 불어납니다. 다만 현실에서 만기일시는 보통 1년 단위로 연장 심사를 받는 단기 상품에 쓰이니, 30년 동안 이어진다고 보는 것은 비교를 위한 가정입니다. <strong class="hl">만기일시는 만기에 원금을 마련할 계획</strong>이 반드시 필요해요.</p>
+<p>또 총이자는 상환 기간이 길수록 빠르게 늘어납니다. 참고로 같은 연 4.0%에서 1억 원을 20년(240개월)으로 갚으면 원리금균등 월 납입액은 605,980원, 총이자는 4,543.5만 원입니다. 월 납입액이 늘어도 기간을 줄이면 이자가 크게 줄어드는 것을 볼 수 있어요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">대출 이자 계산 방법, 금리가 달라지면 어떻게 될까</h3>
+<p>금리도 예시이므로 어느 정도 흔들릴 수 있습니다. 3억 원, 30년, 원리금균등 기준으로 금리만 바꿔 보았어요. 아래 금리도 모두 가정이며 <strong class="hl">현재 금리나 전망이 아닙니다</strong>.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">가정 금리</th><th style="border:1px solid #ddd; padding:10px;">원리금균등 월 납입액</th><th style="border:1px solid #ddd; padding:10px;">원리금균등 총이자</th><th style="border:1px solid #ddd; padding:10px;">만기일시 월 이자</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3.5%</td><td style="border:1px solid #ddd; padding:10px;">1,347,134원</td><td style="border:1px solid #ddd; padding:10px;">18,496.8만 원</td><td style="border:1px solid #ddd; padding:10px;">875,000원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4.0%</td><td style="border:1px solid #ddd; padding:10px;">1,432,246원</td><td style="border:1px solid #ddd; padding:10px;">21,560.9만 원</td><td style="border:1px solid #ddd; padding:10px;">1,000,000원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4.5%</td><td style="border:1px solid #ddd; padding:10px;">1,520,056원</td><td style="border:1px solid #ddd; padding:10px;">24,722.0만 원</td><td style="border:1px solid #ddd; padding:10px;">1,125,000원</td></tr>
+</tbody>
+</table>
+
+<p>금리가 0.5%p 달라질 때마다 3억 원 기준 월 납입액이 대략 8만 원 안팎씩 움직이는 것을 볼 수 있어요. 변동금리 대출은 금리가 재산정되면 남은 원금과 남은 기간을 기준으로 월 납입액이 다시 계산됩니다.</p>
+<p>실제 대출은 월 납입 시점, 이자 계산 일수(실제 일수 기준), 중도상환, 우대금리, 수수료에 따라 위 표와 몇천 원에서 몇만 원 차이가 날 수 있습니다. 확정 금액은 대출 계약서나 은행 앱의 상환 스케줄에서 확인하세요. 중도상환을 생각 중이라면 수수료가 붙는 기간과 비용도 함께 계산해야 합니다.</p>
+<p>그래서 대출 이자 계산 방법을 쓸 때는 두 가지를 같이 보세요. 하나는 지금 낼 수 있는 월 납입액, 다른 하나는 끝까지 갔을 때의 총이자입니다. 하나만 보면 판단이 한쪽으로 치우치기 쉬워요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">대출 이자 계산 방법, 직접 계산해 보는 순서와 점검할 점</h3>
+<ol>
+<li><strong>조건 적기:</strong> 대출 원금, 연 금리, 기간(개월), 상환 방식 네 가지를 <strong class="hl">먼저 확인</strong>하세요. 은행 앱의 대출 상세 화면에서 볼 수 있습니다.</li>
+<li><strong>월 이율 구하기:</strong> 연 금리 ÷ 12로 월 이율을 정하고, 위 공식에 대입해 월 납입액을 계산하세요.</li>
+<li><strong>총이자 비교하기:</strong> 방식별 총이자와 첫 달 납입액을 나란히 놓고 <strong class="hl">월 부담과 총이자를 함께</strong> 비교하세요.</li>
+<li><strong>금리가 오를 때 점검하기:</strong> 금리가 0.5%p 오를 때 월 납입액이 얼마나 늘어나는지도 한 번 계산해 두세요.</li>
+</ol>
+<p>엑셀이나 스프레드시트를 쓴다면 PMT 함수에 월 이율, 개월 수, 원금을 넣으면 원리금균등 월 납입액이 나옵니다. 숫자를 직접 넣어 보는 과정에서 대출 구조가 훨씬 잘 이해돼요.</p>
+<p>대출 금액은 집값과도 연결됩니다. 지역별 실거래가를 먼저 보고 필요 금액을 어림해 두면 계산이 한결 현실적이에요. 아래 사이트 모음도 참고해 보세요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://zipprice.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">전국 집값 · 지역별 실거래가 →</a>
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금리 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/mortgage-prepayment-fee/">주택담보대출 중도상환수수료 계산, 갈아타기 전 확인할 점</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/stress-dsr-stage3-limit/">스트레스 DSR 3단계, 대출 한도가 얼마나 줄어드나</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 대출 이자 계산 방법에서 가장 기본이 되는 공식은 무엇인가요?</strong></p>
+<p style="margin:0 0 15px;">A1. 월 이자는 남은 원금 × 연 금리 ÷ 12입니다. 여기에 상환 방식에 따라 원금 상환분이 더해져 월 납입액이 정해져요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 원리금균등과 원금균등 중 어느 쪽이 이자를 덜 내나요?</strong></p>
+<p style="margin:0 0 15px;">A2. 같은 조건이면 원금균등의 총이자가 적습니다. 다만 초반 월 납입액이 크니 소득과 상환 여력을 함께 보셔야 해요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 위 표의 금리 4.0%는 지금 대출금리인가요?</strong></p>
+<p style="margin:0 0 15px;">A3. 아닙니다. 계산을 위해 정한 예시 금리입니다. 본인 금리는 대출 계약서나 은행 앱에서 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 만기일시상환은 이자가 싸지 않나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 월 이자는 가장 적지만 원금이 줄지 않아 총이자는 가장 많습니다. 만기에 원금을 갚을 계획과 연장 가능 여부도 확인해야 해요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 실제 은행 이자와 계산 결과가 조금 다른 이유는 무엇인가요?</strong></p>
+<p style="margin:0 0 0px;">A5. 일수 계산 방식, 상환일, 중도상환, 금리 재산정, 우대금리 적용 여부에 따라 차이가 날 수 있습니다. 정확한 금액은 은행의 상환 스케줄을 기준으로 보세요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 상환 방식별 특징 참고: <a href="https://www.tossbank.com/articles/equal-principal-and-interest-repayment" target="_blank" rel="noopener">토스뱅크 원리금균등·원금균등 설명 자료</a><br>
+· 표의 숫자는 연 4.0%, 30년, 매월 상환, 고정금리를 가정해 파이썬으로 직접 계산한 예시이며 실제 금리와 다릅니다.<br>
+· 정확한 금리·상환 스케줄은 대출 계약서와 거래 은행에서 최종 확인하시기 바랍니다.<br>
+· 이 글은 계산 예시를 담은 정보 제공 글이며 투자·대출 권유가 아닙니다.
+</div>
+
+<p>정리하면 대출 이자 계산 방법은 상환 방식, 금리, 기간 세 가지로 결정됩니다. 월 납입액과 총이자를 함께 비교하는 습관이 가장 안전한 출발점이에요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

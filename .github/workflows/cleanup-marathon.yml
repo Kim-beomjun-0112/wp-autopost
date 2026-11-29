@@ -1,0 +1,24 @@
+name: 만물상에서 마라톤 글·카테고리 정리 (1회성)
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "false = 대상 목록만 출력(아무것도 안 바꿈) / true = 글을 휴지통으로 보내고 마라톤 카테고리 삭제"
+        default: "false"
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WP_URL: ${{ secrets.WP_URL }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          if [ "${{ inputs.apply }}" = "true" ]; then python3 scripts/cleanup_marathon.py --apply; else python3 scripts/cleanup_marathon.py; fi

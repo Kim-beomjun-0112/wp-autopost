@@ -1,0 +1,22 @@
+{
+  "post_status": "publish",
+  "posts_per_run": 1,
+  "site_label": "알쓸생활",
+  "thumb_base": [
+    22,
+    160,
+    133
+  ],
+  "thumb_dark": [
+    14,
+    106,
+    92
+  ],
+  "site_tagline": "알아두면 쓸모 있는 생활 정보",
+  "categories": {
+    "admin": "생활 행정",
+    "saving": "요금 절약",
+    "welfare": "복지 지원",
+    "season": "계절 생활"
+  }
+}

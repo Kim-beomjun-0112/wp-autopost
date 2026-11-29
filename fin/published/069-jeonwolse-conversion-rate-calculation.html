@@ -1,0 +1,133 @@
+---
+title: 전월세 전환율 계산, 법정 상한 5% 산식과 보증금↔월세 환산표 (기준금리 3.00%)
+slug: jeonwolse-conversion-rate-calculation
+keyword: 전월세 전환율 계산
+description: 전월세 전환율 계산 방법과 법정 상한(기준금리+2%p, 현재 5.00%), 보증금 1억 감액 월세표, 월세→보증금 환산표, 초과 시 대처를 정리했습니다.
+---
+<p>전세 보증금 일부를 월세로 돌리자는 제안을 받으면 가장 먼저 필요한 것이 전월세 전환율 계산입니다. 이 글에서는 법에서 정한 상한이 어떻게 만들어지는지, 지금 기준금리로 계산하면 얼마인지 차근차근 풀어 보겠습니다.</p>
+<p>결론부터 말하면 <strong class="hl">현재 법정 전환율 상한은 연 5.00%</strong>입니다. 한국은행 기준금리 연 3.00%에 2%p를 더한 값이고, 이 값이 연 10%보다 낮아 5.00%가 적용됩니다. 다만 기준금리가 바뀌면 상한도 함께 바뀌니 계약을 바꾸는 시점의 숫자를 꼭 다시 확인해야 해요.</p>
+<p>이 글에서는 산식과 현재 수치, 보증금에서 월세로 바꾸는 계산표, 반대로 월세를 보증금으로 환산하는 표, 그리고 상한을 넘는 요구를 받았을 때의 대처를 정리했습니다. 전월세 전환율 계산이 처음인 분도 표만 따라 보면 내 경우를 바로 어림해 볼 수 있어요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>법정 상한 산식:</strong> 연 10%와 <strong>(기준금리 + 2%p)</strong> 중 낮은 비율</li>
+<li><strong>현재 상한:</strong> 기준금리 연 3.00% + 2%p = <strong>연 5.00%</strong></li>
+<li><strong>월세 계산:</strong> 줄이는 보증금 × 전환율 ÷ 12 (1억 원 줄이면 월 <strong>약 41.7만 원</strong>)</li>
+<li><strong>전월세 전환율 계산 주의:</strong> 기준금리가 바뀌면 상한도 바뀌고, 상한을 넘는 요구는 따져 볼 수 있어요</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">전월세 전환율 계산의 법정 산식, 기준금리 + 2%p</h3>
+<p>보증금의 전부 또는 일부를 월세로 바꿀 때는 주택임대차보호법 제7조의2가 상한을 정해 두고 있습니다. 전환하는 금액에 곱하는 비율이 법에서 정한 여러 비율 중 낮은 것을 넘지 못하게 하는 방식이에요.</p>
+<p>그 비율의 구체적인 값은 시행령 제9조에 있습니다. 국가법령정보센터에서 확인한 시행령 제9조(2026년 7월 1일 시행 기준)에는 <strong class="hl">연 10퍼센트와 연 2퍼센트</strong>가 각각 정해져 있고, 앞의 것은 그대로 쓰고 뒤의 것은 한국은행 기준금리에 더해 쓰게 됩니다. 그래서 상한은 '10%'와 '기준금리 + 2%p' 중 낮은 쪽이 됩니다.</p>
+<p>지금은 기준금리가 높지 않은 편이라 두 번째 값이 훨씬 낮습니다. 한국은행은 2026년 8월 27일 기준금리를 연 2.75%에서 연 3.00%로 0.25%p 올렸고, 그 결과 상한은 3.00% + 2%p = 5.00%가 됩니다. 한국부동산원 임대차분쟁조정위원회의 계산 페이지에도 산정률 2%가 기준금리와 합산되는 구조로 나와 있어요.</p>
+<p>상한이 어떻게 달라져 왔는지도 알아 두면 좋습니다. 같은 분쟁조정위원회 페이지 표 기준으로 2026년 7월 16일부터는 기준금리 2.75%에 2%p를 더한 4.75%였고, 8월 27일 인상 이후 5.00%가 된 것이에요. 전월세 전환율 계산을 할 때 <strong class="hl">어느 날짜의 기준금리를 쓰느냐</strong>에 따라 결과가 달라질 수 있다는 뜻입니다.</p>
+<p>또 하나 짚을 점은 이 상한이 시장 평균 전환율과는 다른 개념이라는 점입니다. 시장에서 실제로 오가는 전환율은 지역과 주택 유형에 따라 더 높거나 낮을 수 있지만, 법 적용을 받는 전환에서는 위 상한이 기준이 됩니다. 구체적으로 어떤 계약이 해당하는지는 아래 소제목에서 다시 설명할게요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">보증금을 월세로 바꿀 때 전월세 전환율 계산표</h3>
+<p>계산식은 단순합니다. <strong class="hl">월세 = 줄이는 보증금 × 연 전환율 ÷ 12</strong>예요. 상한인 연 5.00%를 넣어 보면 보증금 1억 원을 줄일 때 월세는 1억 × 5% ÷ 12 = 약 416,667원이 됩니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">줄이는 보증금</th><th style="border:1px solid #ddd; padding:10px;">연 5.00% 적용 월세(상한)</th><th style="border:1px solid #ddd; padding:10px;">연 4.00% 적용 월세</th><th style="border:1px solid #ddd; padding:10px;">1년 월세 합계(5.00%)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1,000만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 4.2만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 3.3만 원</td><td style="border:1px solid #ddd; padding:10px;">50만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3,000만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 12.5만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 10.0만 원</td><td style="border:1px solid #ddd; padding:10px;">150만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">5,000만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 20.8만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 16.7만 원</td><td style="border:1px solid #ddd; padding:10px;">250만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">1억 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 41.7만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 33.3만 원</td><td style="border:1px solid #ddd; padding:10px;">500만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2억 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>약 83.3만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">약 66.7만 원</td><td style="border:1px solid #ddd; padding:10px;">1,000만 원</td></tr>
+</tbody>
+</table>
+
+<p>표의 5.00% 열이 지금 기준금리에서 나오는 법정 상한이고, 4.00% 열은 비교를 위한 예시 값입니다. 보증금을 줄인 만큼 매달 나가는 돈이 늘어나는 구조라서, 1년으로 합친 금액까지 같이 보는 것이 좋아요.</p>
+<p>예를 들어 보증금 3억 원 전세에서 1억 원을 월세로 돌린다면 새 조건은 <strong class="hl">보증금 2억 원에 월세 약 41.7만 원 이하</strong>가 됩니다. 월세를 이보다 높게 부르는 경우라면 실제 전환율이 5%를 넘는다는 의미이니 다음 소제목의 확인 방법을 써 보세요.</p>
+<p>한 가지 더, 이 계산표는 보증금에 붙는 이자 개념과 반대로 움직입니다. 보증금이 줄면 임대인이 돌려주는 돈이 생기고, 그 대가로 월세를 받는 구조이기 때문에 전환율은 '보증금 1원당 연간 월세'를 비율로 나타낸 값이에요. 이 개념을 알고 나면 전월세 전환율 계산 결과가 어떤 숫자로 나와도 거꾸로 따져 볼 수 있습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">월세를 보증금으로 환산하는 전월세 전환율 계산표</h3>
+<p>반대로 지금 내는 월세를 전세 보증금으로 환산하고 싶을 때도 있습니다. 같은 비율을 거꾸로 쓰면 되고, 식은 <strong class="hl">환산 보증금 = 월세 × 12 ÷ 연 전환율</strong>입니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">월세</th><th style="border:1px solid #ddd; padding:10px;">연 5.00% 환산 보증금</th><th style="border:1px solid #ddd; padding:10px;">연 4.00% 환산 보증금</th><th style="border:1px solid #ddd; padding:10px;">연 6.00% 환산 보증금</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">20만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>4,800만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">6,000만 원</td><td style="border:1px solid #ddd; padding:10px;">4,000만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">30만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>7,200만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">9,000만 원</td><td style="border:1px solid #ddd; padding:10px;">6,000만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">50만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>1억 2,000만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">1억 5,000만 원</td><td style="border:1px solid #ddd; padding:10px;">1억 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">70만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>1억 6,800만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">2억 1,000만 원</td><td style="border:1px solid #ddd; padding:10px;">1억 4,000만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">100만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>2억 4,000만 원</strong></td><td style="border:1px solid #ddd; padding:10px;">3억 원</td><td style="border:1px solid #ddd; padding:10px;">2억 원</td></tr>
+</tbody>
+</table>
+
+<p>같은 월세라도 전환율이 낮을수록 환산 보증금이 커진다는 점이 보입니다. 월세 50만 원은 5%로 보면 1억 2,000만 원, 6%로 보면 1억 원 정도예요. 같은 월세를 두고 전월세 전환율 계산을 다르게 하면 2천만 원 차이가 생기는 셈입니다.</p>
+<p>월세를 보증금으로 환산하는 방향은 법으로 상한이 정해진 계산이 아니라 비교를 위한 참고용 환산입니다. 한국부동산원 임대차분쟁조정위원회의 임대료 계산 페이지도 같은 방식으로 환산 보증금을 구하는 식을 안내하고 있어요. 다만 이 식이 모든 계약 판단에 그대로 쓰이는 것은 아니니 어림값으로 활용하세요.</p>
+<p>반전세나 월세 계약을 비교할 때 이 전월세 전환율 계산표를 쓰면 편합니다. 예를 들어 보증금 1억 원에 월세 50만 원인 집과 보증금 2억 원에 월세 20만 원인 집이 있다면, 각각 환산 보증금으로 맞춰 놓고 어느 쪽이 총비용이 낮은지 따져 볼 수 있어요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">전환율 상한을 넘는 요구를 받았다면, 이렇게 대처하세요</h3>
+<p>임대인이 5%보다 높은 전환율을 적용한 월세를 제시했다면 먼저 숫자로 확인하는 것이 순서입니다. 요구한 월세를 12배 해서 줄이는 보증금으로 나누면 실제 전환율이 나와요. 보증금 1억 원을 줄이는 경우를 예로 들면 아래와 같습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">제시한 월세</th><th style="border:1px solid #ddd; padding:10px;">실제 전환율</th><th style="border:1px solid #ddd; padding:10px;">5.00% 상한 월세</th><th style="border:1px solid #ddd; padding:10px;">월세 초과분</th><th style="border:1px solid #ddd; padding:10px;">연간 초과분</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">45만 원</td><td style="border:1px solid #ddd; padding:10px;">5.4%</td><td style="border:1px solid #ddd; padding:10px;">약 41.7만 원</td><td style="border:1px solid #ddd; padding:10px;">약 3.3만 원</td><td style="border:1px solid #ddd; padding:10px;">약 40만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">50만 원</td><td style="border:1px solid #ddd; padding:10px;">6.0%</td><td style="border:1px solid #ddd; padding:10px;">약 41.7만 원</td><td style="border:1px solid #ddd; padding:10px;">약 8.3만 원</td><td style="border:1px solid #ddd; padding:10px;">약 100만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">60만 원</td><td style="border:1px solid #ddd; padding:10px;">7.2%</td><td style="border:1px solid #ddd; padding:10px;">약 41.7만 원</td><td style="border:1px solid #ddd; padding:10px;">약 18.3만 원</td><td style="border:1px solid #ddd; padding:10px;">약 220만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">70만 원</td><td style="border:1px solid #ddd; padding:10px;">8.4%</td><td style="border:1px solid #ddd; padding:10px;">약 41.7만 원</td><td style="border:1px solid #ddd; padding:10px;">약 28.3만 원</td><td style="border:1px solid #ddd; padding:10px;">약 340만 원</td></tr>
+</tbody>
+</table>
+
+<p>월세 50만 원만 해도 1년이면 약 100만 원 차이가 납니다. 그러니 <strong class="hl">먼저 요구 월세로 실제 전환율을 계산해 두는 것</strong>이 가장 중요한 첫 단계예요.</p>
+<p>그다음에는 근거를 정리해 임대인과 대화해 보세요. 기준금리 연 3.00%에 2%p를 더한 값이 상한이고, 이를 넘는 부분은 법이 허용하는 범위를 벗어난다는 점을 시행령 제9조와 한국은행 공시로 설명할 수 있습니다. 감정적으로 다투기보다 계산표를 같이 보여 주는 편이 합의에 도움이 됩니다.</p>
+<p>합의가 어렵다면 한국부동산원 임대차분쟁조정위원회의 상담센터(1644-5599, 평일 낮 시간대)에 문의할 수 있습니다. 해당 페이지에서 확인한 운영 시간은 평일 오전 9시~12시, 오후 1시~5시 30분이고 주말과 공휴일은 쉬어요. 이미 초과분을 낸 경우 돌려받을 수 있는지는 계약 내용과 전환 시점에 따라 달라질 수 있어 <strong class="hl">개별 사안은 전문가 상담</strong>이 필요합니다.</p>
+<p>한 가지 구분할 점은 이 상한이 보증금을 월세로 전환하는 경우를 다룬다는 것입니다. 일반적으로 알려진 설명으로는 새 계약에서 처음 월세 조건을 정할 때는 시장 협상으로 정해지는 부분이 크다고 하니, 내 상황이 전환에 해당하는지 계약서 조항부터 확인해 보세요. 정확한 해석은 분쟁조정위원회나 법률 전문가에게 확인하는 것이 안전해요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://zipprice.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">전국 집값 · 지역별 실거래가 →</a>
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금통위 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/monthly-rent-tax-credit/">월세 세액공제 조건 총정리, 월 30·50·70·100만 원 공제액 계산표</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/jeonse-loan-repayment-deduction/">전세대출 원리금상환액 소득공제, 40%·한도 400만 원 요건과 상환액별 계산표</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 전월세 전환율 계산에서 쓰는 법정 상한은 지금 몇 %인가요?</strong></p>
+<p style="margin:0 0 15px;">A1. 기준금리 연 3.00%에 2%p를 더한 연 5.00%입니다. 이 값이 연 10%보다 낮아 5.00%가 적용돼요. 기준금리가 바뀌면 함께 바뀝니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 10월 22일 금통위에서 기준금리가 바뀌면 상한도 달라지나요?</strong></p>
+<p style="margin:0 0 15px;">A2. 산식상 기준금리가 오르면 상한도 오르고 내리면 내려갑니다. 결과는 확정된 것이 아니니 회의 이후 한국은행 발표를 확인해 보세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 보증금 1억 원을 줄이면 월세는 얼마가 상한인가요?</strong></p>
+<p style="margin:0 0 15px;">A3. 1억 × 5% ÷ 12로 약 416,667원입니다. 이보다 높은 월세를 제시받았다면 실제 전환율이 5%를 넘는다는 뜻이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 월세를 보증금으로 환산할 때도 5%를 쓰나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 참고용 환산에는 같은 비율을 쓰는 경우가 많습니다. 다만 이 방향은 법으로 상한이 정해진 계산이 아니라 비교용 어림값이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 상한을 넘는 요구는 어디에 문의하나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 한국부동산원 임대차분쟁조정위원회 상담센터(1644-5599)에서 안내받을 수 있습니다. 이미 낸 돈의 반환 여부 같은 개별 사안은 법률 전문가 상담이 필요해요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 법정 산정률 규정: <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=130112&amp;chrClsCd=010202" target="_blank" rel="noopener">국가법령정보센터 주택임대차보호법 시행령 제9조(2026.7.1. 시행)</a><br>
+· 월차임 전환 상한 조문: <a href="https://www.law.go.kr/LSW//lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000804653" target="_blank" rel="noopener">국가법령정보센터 주택임대차보호법 제7조의2</a><br>
+· 기준금리 연 3.00%(2026.8.27): <a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?nttId=11064191&amp;menuNo=200690&amp;programType=newsData&amp;relate=Y&amp;depth=200690" target="_blank" rel="noopener">한국은행 통화정책방향</a><br>
+· 산정률·환산식·상담센터: <a href="https://adrhome.reb.or.kr/adrhome/reb/transfer/transferCalculatorForm.do?Key=10304000000002022101900" target="_blank" rel="noopener">한국부동산원 임대차분쟁조정위원회 계산기</a>, <a href="https://www.renthome.go.kr/webportal/minwon/common/rncrgAtmcCalc/rncrgAtmcCalcPopup.open" target="_blank" rel="noopener">렌트홈 임대료 계산</a><br>
+· 다음 금통위 10월 22일: <a href="https://www.tokenpost.kr/news/economy/423581" target="_blank" rel="noopener">토큰포스트 보도</a><br>
+· 이 글은 계산 예시를 담은 정보 제공 글이며 법률·투자·대출 권유가 아닙니다. 실제 계약은 최신 기준금리와 계약 내용을 확인하세요.
+</div>
+
+<p>정리하면 전월세 전환율 계산의 핵심은 '10%와 기준금리+2%p 중 낮은 값, 현재 <strong class="hl">연 5.00%</strong>'입니다. 요구받은 월세로 실제 전환율을 먼저 계산해 보세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

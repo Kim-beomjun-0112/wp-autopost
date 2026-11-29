@@ -1,0 +1,142 @@
+---
+title: 복리 계산 방법 72의 법칙, 원금 2배 되는 기간과 세후 차이 (연 3%·5%·7% 표)
+slug: compound-interest-rule-of-72-deposit
+keyword: 복리 계산 방법 72의 법칙
+description: 복리 계산 방법 72의 법칙을 단리·복리 차이, 근사치와 정확값 비교표, 연 3·5·7% 예시와 세후 15.4% 반영 결과로 정리했습니다.
+---
+<p>"원금이 2배가 되려면 몇 년이 걸리지?"라는 질문에 가장 빠르게 답해 주는 방법이 복리 계산 방법 72의 법칙입니다. 이 글에서는 단리와 복리의 차이부터 복리 공식, 72의 법칙이 얼마나 정확한지까지 숫자로 정리했어요.</p>
+<p>결론부터 말하면 <strong class="hl">72를 연 이자율(%)로 나누면 원금이 2배 되는 햇수의 근사치</strong>가 나옵니다. 연 3%면 약 24년, 연 5%면 약 14.4년, 연 7%면 약 10.3년이에요. 다만 이 값은 어림셈이라 정확한 값과 조금 차이가 있고, 이자에서 세금이 빠지면 기간이 더 늘어납니다.</p>
+<p>아래에서는 파이썬으로 직접 계산한 값으로 표를 만들었습니다. 복리 계산 방법 72의 법칙를 이해하면 예금·적금 이자를 비교할 때 숫자를 보는 눈이 훨씬 편해져요. 특정 상품을 권하는 글이 아니라 계산 원리를 설명하는 정보 글입니다.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>복리 공식:</strong> 원금 × (1 + 이자율)<sup>기간</sup></li>
+<li><strong>72의 법칙:</strong> 72 ÷ 연 이자율(%) = 원금 2배 되는 햇수 <strong>근사치</strong></li>
+<li><strong>연 3%·5%·7%:</strong> 약 <strong>24년·14.4년·10.3년</strong> (정확값 23.45·14.21·10.24년)</li>
+<li><strong>세후(15.4%) 반영:</strong> 연 5%는 14.21년에서 <strong>16.73년</strong>으로 늘어남</li>
+<li><strong>복리 계산 방법 72의 법칙 핵심:</strong> 쉬운 어림셈, 단 세금과 이자 지급 방식은 따로 확인!</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">단리와 복리 차이, 복리 계산 방법 기본</h3>
+<p>한국은행 경제교육 자료는 단리를 원금에 대해서만 이자를 계산하는 방식, 복리를 이미 붙은 이자에도 다시 이자가 붙는 방식으로 설명합니다. 이 자료의 예시에서는 100만 원을 연 5%로 2년 맡기면 단리 이자는 10만 원, 복리 이자는 10만 2,500원입니다.</p>
+<p>이 차이를 식으로 쓰면 복리 계산 방법이 보입니다. 원금을 P, 연 이자율을 r, 기간을 n년이라고 할 때 <strong class="hl">복리 원리금 = P × (1 + r)ⁿ</strong>이고, 단리 원리금은 P × (1 + r × n)입니다. 위 예시에 대입하면 100만 원 × 1.05² = 110만 2,500원이 됩니다.</p>
+<p>처음 1~2년은 차이가 작아서 체감이 어렵지만, 기간이 길어질수록 격차가 빠르게 벌어져요. 아래 표는 1천만 원을 연 1회 복리로 굴린다고 가정해 단리와 비교한 결과입니다. 세금은 아직 뺀 금액이 아닙니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">연 이자율</th><th style="border:1px solid #ddd; padding:10px;">기간</th><th style="border:1px solid #ddd; padding:10px;">단리 원리금</th><th style="border:1px solid #ddd; padding:10px;">복리 원리금</th><th style="border:1px solid #ddd; padding:10px;">복리-단리 차이</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3%</td><td style="border:1px solid #ddd; padding:10px;">10년</td><td style="border:1px solid #ddd; padding:10px;">1,300만 원</td><td style="border:1px solid #ddd; padding:10px;">1,344만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>44만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3%</td><td style="border:1px solid #ddd; padding:10px;">20년</td><td style="border:1px solid #ddd; padding:10px;">1,600만 원</td><td style="border:1px solid #ddd; padding:10px;">1,806만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>206만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5%</td><td style="border:1px solid #ddd; padding:10px;">10년</td><td style="border:1px solid #ddd; padding:10px;">1,500만 원</td><td style="border:1px solid #ddd; padding:10px;">1,629만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>129만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5%</td><td style="border:1px solid #ddd; padding:10px;">20년</td><td style="border:1px solid #ddd; padding:10px;">2,000만 원</td><td style="border:1px solid #ddd; padding:10px;">2,653만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>653만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 7%</td><td style="border:1px solid #ddd; padding:10px;">10년</td><td style="border:1px solid #ddd; padding:10px;">1,700만 원</td><td style="border:1px solid #ddd; padding:10px;">1,967만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>267만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 7%</td><td style="border:1px solid #ddd; padding:10px;">20년</td><td style="border:1px solid #ddd; padding:10px;">2,400만 원</td><td style="border:1px solid #ddd; padding:10px;">3,870만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>1,470만 원</strong></td></tr>
+</tbody>
+</table>
+
+<p>연 5%로 20년이면 단리는 2,000만 원이지만 복리는 약 2,653만 원입니다. <strong class="hl">기간이 길수록, 이자율이 높을수록 복리의 효과가 커진다</strong>는 점이 숫자로 확인되죠. 이 표는 모두 파이썬으로 계산한 값을 만원 단위로 반올림한 것입니다.</p>
+<p>참고로 같은 연 이자율이라도 이자를 지급하는 주기가 다르면 결과가 달라요. 연 5%를 월복리로 계산하면 1년 뒤 실질 수익률은 약 5.12%(1천만 원 기준 이자 약 51만 1,600원)로 연 1회 복리의 50만 원보다 조금 많습니다.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">복리 계산 방법 72의 법칙, 근사치와 정확값 비교</h3>
+<p>복리에서 원금이 정확히 2배가 되는 기간은 ln2 ÷ ln(1 + r)로 구합니다. 계산기 없이 암산하기는 어려워서 쓰는 것이 복리 계산 방법 72의 법칙이고, 72를 이자율(%)로 나누면 됩니다. 연 6%라면 72 ÷ 6 = 12년이에요.</p>
+<p>그렇다면 얼마나 정확할까요? 아래 표에서 근사치와 정확값을 나란히 놓았습니다. <strong class="hl">연 6~10% 구간에서 오차가 0.1년 안팎으로 가장 작고</strong>, 이자율이 낮을수록 근사치가 정확값보다 크게 나오는 경향이 있어요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">연 이자율</th><th style="border:1px solid #ddd; padding:10px;">72의 법칙(근사치)</th><th style="border:1px solid #ddd; padding:10px;">정확값</th><th style="border:1px solid #ddd; padding:10px;">차이(근사-정확)</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 2%</td><td style="border:1px solid #ddd; padding:10px;">36.00년</td><td style="border:1px solid #ddd; padding:10px;">35.00년</td><td style="border:1px solid #ddd; padding:10px;">+1.00년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3%</td><td style="border:1px solid #ddd; padding:10px;">24.00년</td><td style="border:1px solid #ddd; padding:10px;">23.45년</td><td style="border:1px solid #ddd; padding:10px;">+0.55년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 4%</td><td style="border:1px solid #ddd; padding:10px;">18.00년</td><td style="border:1px solid #ddd; padding:10px;">17.67년</td><td style="border:1px solid #ddd; padding:10px;">+0.33년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5%</td><td style="border:1px solid #ddd; padding:10px;">14.40년</td><td style="border:1px solid #ddd; padding:10px;">14.21년</td><td style="border:1px solid #ddd; padding:10px;">+0.19년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 6%</td><td style="border:1px solid #ddd; padding:10px;">12.00년</td><td style="border:1px solid #ddd; padding:10px;">11.90년</td><td style="border:1px solid #ddd; padding:10px;">+0.10년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 7%</td><td style="border:1px solid #ddd; padding:10px;">10.29년</td><td style="border:1px solid #ddd; padding:10px;">10.24년</td><td style="border:1px solid #ddd; padding:10px;">+0.04년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 8%</td><td style="border:1px solid #ddd; padding:10px;">9.00년</td><td style="border:1px solid #ddd; padding:10px;">9.01년</td><td style="border:1px solid #ddd; padding:10px;">-0.01년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 9%</td><td style="border:1px solid #ddd; padding:10px;">8.00년</td><td style="border:1px solid #ddd; padding:10px;">8.04년</td><td style="border:1px solid #ddd; padding:10px;">-0.04년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 10%</td><td style="border:1px solid #ddd; padding:10px;">7.20년</td><td style="border:1px solid #ddd; padding:10px;">7.27년</td><td style="border:1px solid #ddd; padding:10px;">-0.07년</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 12%</td><td style="border:1px solid #ddd; padding:10px;">6.00년</td><td style="border:1px solid #ddd; padding:10px;">6.12년</td><td style="border:1px solid #ddd; padding:10px;">-0.12년</td></tr>
+</tbody>
+</table>
+
+<p>연 3%에서는 근사치 24년, 정확값 약 23.45년으로 0.55년 차이가 납니다. 반대로 연 12%처럼 높으면 근사치가 오히려 조금 작게 나오죠. 그래서 복리 계산 방법 72의 법칙는 대략의 감을 잡는 용도로 쓰고, 중요한 계산은 공식이나 계산기로 확인하는 편이 안전합니다.</p>
+<p>복리 계산 방법 72의 법칙은 거꾸로도 쓸 수 있어요. 10년 안에 원금을 2배로 만들려면 <strong class="hl">필요한 연 이자율은 대략 72 ÷ 10 = 7.2%</strong>입니다. 정확히 계산하면 연 7.18% 정도라서 어림셈과 거의 같습니다. 다만 현재 예금 금리로 이런 수익이 가능하다는 뜻은 아닙니다.</p>
+<p>또 이 법칙은 이자가 계속 같은 비율로 붙고, 중간에 찾지 않으며, 세금을 고려하지 않는다는 가정이 깔려 있습니다. 현실의 예금은 만기마다 금리가 바뀌고 세금도 떼기 때문에 결과는 이 표와 다를 수 있어요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">세후 이자소득세 15.4% 반영 시 복리 계산 방법 차이</h3>
+<p>금융소비자 정보포털 파인의 예금 이자 계산기 안내에는 이자를 지급할 때 이자소득세를 원천징수하며, 일반과세 상품은 이자 금액의 15.4%라고 나와 있습니다. 세금우대나 조합 예탁금 등 다른 구분은 세율이 달라서 본인 상품이 어디에 해당하는지는 따로 확인해야 해요.</p>
+<p>복리로 불어나는 도중에 매년 15.4%가 빠진다고 단순하게 가정하면, 연 이자율에 (1 - 0.154)를 곱한 값이 실질 이자율이 됩니다. 연 5%는 세후 4.23%가 되는 셈이에요. <strong class="hl">세후 이자율로 다시 계산하면 2배 되는 기간이 눈에 띄게 늘어납니다</strong>.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">세전 이자율</th><th style="border:1px solid #ddd; padding:10px;">세후 환산 이자율</th><th style="border:1px solid #ddd; padding:10px;">2배 기간(세전)</th><th style="border:1px solid #ddd; padding:10px;">2배 기간(세후)</th><th style="border:1px solid #ddd; padding:10px;">10년 후 세전 원리금</th><th style="border:1px solid #ddd; padding:10px;">10년 후 세후 원리금</th><th style="border:1px solid #ddd; padding:10px;">10년 세금 영향</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 3%</td><td style="border:1px solid #ddd; padding:10px;">2.54%</td><td style="border:1px solid #ddd; padding:10px;">23.45년</td><td style="border:1px solid #ddd; padding:10px;"><strong>27.66년</strong></td><td style="border:1px solid #ddd; padding:10px;">1,344만 원</td><td style="border:1px solid #ddd; padding:10px;">1,285만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>59만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 5%</td><td style="border:1px solid #ddd; padding:10px;">4.23%</td><td style="border:1px solid #ddd; padding:10px;">14.21년</td><td style="border:1px solid #ddd; padding:10px;"><strong>16.73년</strong></td><td style="border:1px solid #ddd; padding:10px;">1,629만 원</td><td style="border:1px solid #ddd; padding:10px;">1,513만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>116만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 7%</td><td style="border:1px solid #ddd; padding:10px;">5.92%</td><td style="border:1px solid #ddd; padding:10px;">10.24년</td><td style="border:1px solid #ddd; padding:10px;"><strong>12.05년</strong></td><td style="border:1px solid #ddd; padding:10px;">1,967만 원</td><td style="border:1px solid #ddd; padding:10px;">1,778만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>189만 원</strong></td></tr>
+</tbody>
+</table>
+
+<p>연 5%의 경우 2배가 되는 기간이 세전 14.21년에서 세후 16.73년으로 약 2.5년 늘어납니다. 1천만 원으로 10년을 가정하면 세전 약 1,629만 원이 세후 약 1,513만 원이 되어 차이가 약 116만 원입니다.</p>
+<p>다만 이 표는 매년 이자에 과세되고 그 금액이 다시 원금이 되는 단순한 가정입니다. 실제 예금은 만기에 이자와 함께 세금이 정산되고, 만기 때 원금과 이자를 다시 예치할 때 세후 금액이 새 원금이 되는 구조가 일반적이에요. 연 이자 합계가 금융소득종합과세 기준을 넘는지 여부도 따로 봐야 하며, 이 부분은 국세청 안내를 확인하세요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">예금·적금 이자 방식과 복리 계산 방법 확인 요령</h3>
+<p>파인의 예금 이자 계산기에서는 이자 계산 방법으로 단리, 월복리, 3개월 복리, 6개월 복리, 12개월 복리를 고를 수 있습니다. 즉 상품마다 이자를 계산하는 방식이 다를 수 있다는 뜻이고, 가입 전에 상품설명서나 약관에서 <strong class="hl">단리인지 복리인지, 복리라면 어떤 주기인지</strong> 확인해야 합니다.</p>
+<p>은행 예금은 단리로 만기에 이자를 지급하는 상품이 흔한 편으로 알려져 있지만, 상품에 따라 다르니 일반화하기는 어려워요. 복리 상품이라도 중도해지하면 약정금리보다 낮은 중도해지 이율이 적용될 수 있습니다. 이 부분은 기존 글에서 따로 다뤘어요.</p>
+<p>적금은 매월 넣는 돈마다 예치 기간이 달라서 같은 금리라도 예금보다 실제 이자가 적게 느껴집니다. 그래서 복리 계산 방법 72의 법칙처럼 한 번 넣고 기다리는 경우와는 계산 구조가 달라요. 적금 이자 계산은 아래 글에서 월 납입 기준으로 정리했습니다.</p>
+<ol>
+<li><strong>상품설명서 확인:</strong> 이자 계산 방식(단리·복리·복리 주기)과 세금 구분을 <strong class="hl">가입 전에 먼저 확인</strong>하세요.</li>
+<li><strong>세후 기준으로 비교:</strong> 세전 금리가 같아도 세금 구분이 다르면 실제 받는 돈이 달라집니다.</li>
+<li><strong>금리 변동 가정 점검:</strong> 72의 법칙은 금리가 일정하다는 가정이므로 결과를 보장 수치로 받아들이지 마세요.</li>
+</ol>
+<p>복리 계산 방법 72의 법칙는 어디까지나 <strong class="hl">감을 잡는 도구</strong>입니다. 숫자에 익숙해지면 광고 문구의 "복리 효과" 같은 표현도 차분하게 해석할 수 있어요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 금리 지표 일정 →</a>
+<a href="https://zipprice.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">전국 집값 · 지역별 실거래가 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/deposit-interest-calculation-after-tax/">예금 이자 계산 방법, 단리·월복리 세후 이자 예시표 (1천만·3천만·5천만 원)</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/installment-savings-interest-calculation-deposit/">적금 이자 계산 방법, 월 50만 원 12개월 세후 이자표와 예금 차이 (가정 금리별)</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 복리 계산 방법 72의 법칙은 어떻게 쓰나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 72를 연 이자율(%)로 나누면 됩니다. 연 4%면 72 ÷ 4 = 18년이고, 정확값은 약 17.67년입니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 72의 법칙은 항상 정확한가요?</strong></p>
+<p style="margin:0 0 15px;">A2. 아닙니다. 연 6~10% 부근에서 가장 가깝고, 연 2~3%처럼 낮으면 근사치가 0.5~1년 정도 크게 나옵니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 단리와 복리 중 어느 쪽이 이자를 더 주나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 같은 이자율이면 복리가 같거나 더 많습니다. 다만 1년 이하 짧은 기간은 차이가 작고, 실제 상품은 금리 조건도 다르니 약관으로 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 이자소득세 15.4%는 모든 예금에 똑같이 적용되나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 일반과세 기준입니다. 세금우대·비과세 등 구분에 따라 세율이 다를 수 있어서 가입 상품의 안내를 확인해야 해요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 월복리가 연복리보다 얼마나 유리한가요?</strong></p>
+<p style="margin:0 0 0px;">A5. 연 5% 기준 1년 뒤 실질 이자율이 약 5.12%라서 1천만 원당 1만 원 남짓 차이입니다. 기간이 길면 차이가 더 벌어집니다.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 단리·복리 개념과 100만 원 예시: <a href="https://www.bok.or.kr/portal/bbs/B0000216/view.do?nttId=165614&amp;menuNo=20134" target="_blank" rel="noopener">한국은행 경제이야기 따라잡기(고등학생) 18. 이자율</a><br>
+· 이자 계산 방법 구분과 이자소득세 15.4%: <a href="https://fine.fss.or.kr/fine/fnctip/dpstCalc/view.do?menuNo=900018" target="_blank" rel="noopener">금융소비자 정보포털 파인 예금 이자 계산기</a><br>
+· 표의 숫자는 복리 공식으로 파이썬에서 직접 계산했으며 만원 단위로 반올림했습니다. 금융소득종합과세 등 세부 세법은 <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a>에서 확인하세요.<br>
+· 이 글은 계산 원리를 설명하는 정보 제공 글이며 특정 상품의 가입이나 투자를 권유하지 않습니다. 실제 이자는 상품 약관에 따라 달라집니다.
+</div>
+
+<p>정리하면 복리 계산 방법 72의 법칙는 72 ÷ 연 이자율로 원금 2배 기간을 어림하는 방법이며, 세금이 빠지면 기간이 늘어납니다. 가입 전에는 이자 계산 방식과 세금 구분부터 확인해 보세요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

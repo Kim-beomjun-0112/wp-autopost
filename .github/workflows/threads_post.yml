@@ -1,0 +1,73 @@
+name: Threads 카드 발행 (RUN42195)
+
+# A 일정 카드(08:30~) · B 팁 카드(20:30~) · C 브랜드 카드(토 12:00~). GitHub 예약은 가끔 건너뛰므로 15분마다 확인해서 못 올린 것을 보충한다.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # 하루 종일 15분마다(GitHub 예약이 자주 건너뛰므로 촘촘히)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = 지금 올릴 차례인 것만 / A·B·C·A,B = 그 카드를 지금 바로 올리기 / dry = 카드만 만들어 보고 올리지 않음"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+
+jobs:
+  threads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_THREADS_TOKEN: ${{ secrets.RUN_THREADS_TOKEN }}
+      MODE: ${{ inputs.mode || 'auto' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 토큰 확인 (dry 일 때)
+        if: ${{ inputs.mode == 'dry' }}
+        run: python threads/threads_post.py --whoami
+      - name: 지금 올릴 차례인지 확인
+        id: due
+        run: |
+          M="$MODE"; [ "$M" = "dry" ] && M=A,B,C
+          if [ "$MODE" = "auto" ]; then K=$(MODE=auto python threads/threads_post.py --due); else K="$M"; fi
+          echo "올릴 카드: ${K:-없음}"
+          [ -n "$K" ] && echo "go=yes" >> "$GITHUB_OUTPUT" || echo "go=no" >> "$GITHUB_OUTPUT"
+      - name: 도구 설치
+        if: steps.due.outputs.go == 'yes'
+        timeout-minutes: 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow playwright
+          python -m playwright install chromium
+          python -m playwright install-deps chromium
+      - name: 카드 만들고 발행
+        if: steps.due.outputs.go == 'yes'
+        env:
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: |
+          [ "$MODE" = "dry" ] && export MODE=A,B,C
+          python threads/threads_post.py
+      - name: 시험용 카드 그림 올려두기 (dry 일 때만)
+        if: ${{ always() && inputs.mode == 'dry' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: threads/out
+      - name: 기록 저장
+        if: ${{ always() && steps.due.outputs.go == 'yes' && inputs.mode != 'dry' }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threads/log.csv
+          git diff --cached --quiet || git commit -m "threads 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 8 + 3)); done

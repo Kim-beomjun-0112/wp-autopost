@@ -1,0 +1,23 @@
+name: 리리뷰 발행·정리
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "cleanup (제품 후기 비공개) | excerpt (요약 채우기) | schedule (큐 예약 발행) | update (예약글 본문 갱신)"
+        required: true
+        default: schedule
+        type: choice
+        options: [cleanup, excerpt, schedule, update]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 실행
+        env:
+          RR_WP_USER: ${{ secrets.RR_WP_USER }}
+          RR_WP_APP_PASSWORD: ${{ secrets.RR_WP_APP_PASSWORD }}
+        run: python rr/publish.py "${{ inputs.mode }}"

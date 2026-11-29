@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* 매일매일e축제 — 시안 A "오색 깃발". 축제 캘린더(fc.qjawnsl112.com)와 같은 색·글꼴.
+   워드프레스 관리자 → 외모 → 사용자 정의하기 → 추가 CSS 에 통째로 붙여넣는다. */
+:root{
+  --f-ink:#23262d; --f-soft:#5b606a; --f-line:#e9e6df; --f-page:#fffdf8;
+  --f-orange:#ff8e3c; --f-blue:#3a86ff; --f-cyan:#00b4d8; --f-violet:#9b5de5;
+  --f-green:#2eb872; --f-pink:#e63995; --f-yellow:#f2a900; --f-hl:#ffe45c;
+  --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --f-display:"Jua","Pretendard Variable",Pretendard,sans-serif;
+}
+
+/* 기본 */
+body,button,input,select,textarea{font-family:var(--f-body);}
+body{background:var(--f-page);color:var(--f-ink);word-break:keep-all;-webkit-font-smoothing:antialiased;}
+a{color:var(--f-blue);}
+
+/* 머리말: 가운데 로고 + 오색 깃발 줄 */
+.site-header{background:var(--f-page);position:relative;padding-bottom:30px;border:0;}
+.site-header .inside-header{flex-direction:column;align-items:center;text-align:center;padding:22px 16px 12px;}
+.site-branding{text-align:center;}
+.main-title{margin:0;}
+.main-title a,.main-title a:hover{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:0;color:var(--f-ink);}
+.site-description{color:var(--f-soft);font-size:14px;margin-top:2px;}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='24'%3E%3Cpath d='M1 2h26L14 22z' fill='%23ff8e3c'/%3E%3Cpath d='M29 2h26L42 22z' fill='%233a86ff'/%3E%3Cpath d='M57 2h26L70 22z' fill='%23f2a900'/%3E%3Cpath d='M85 2h26L98 22z' fill='%23e63995'/%3E%3Cpath d='M113 2h26L126 22z' fill='%232eb872'/%3E%3Cpath d='M141 2h26L154 22z' fill='%239b5de5'/%3E%3Cpath d='M169 2h26L182 22z' fill='%2300b4d8'/%3E%3Cpath d='M0 0h196v2H0z' fill='%2323262d'/%3E%3C/svg%3E") repeat-x center top;}
+.main-navigation,.main-navigation ul ul{background:transparent;}
+.main-navigation .main-nav ul li a,.menu-toggle{color:var(--f-ink);font-weight:700;}
+.mobile-menu-control-wrapper{position:absolute;right:6px;top:10px;}
+.mobile-menu-control-wrapper .menu-toggle,.mobile-menu-control-wrapper .menu-toggle:hover{background:transparent;}
+.site-footer,.site-info{background:transparent;color:var(--f-soft);font-size:14px;}
+
+/* ── 글 목록: 사이드바 없이 카드 격자, 카드마다 색이 돌아가며 바뀜 ── */
+.blog .site-content,.archive .site-content,.search .site-content{display:block;}
+.blog .content-area,.archive .content-area,.search .content-area{width:100%;}
+.blog .is-right-sidebar,.archive .is-right-sidebar,.search .is-right-sidebar{display:none;}
+.blog .site-main,.archive .site-main,.search .site-main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:22px 16px!important;}
+@media(min-width:700px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:30px 20px!important;}}
+@media(min-width:1100px){.blog .site-main,.archive .site-main,.search .site-main{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.blog .site-main > *:not(article),.archive .site-main > *:not(article),.search .site-main > *:not(article){grid-column:1/-1;margin:0!important;}
+.blog .site-main > article,.archive .site-main > article,.search .site-main > article{margin:0!important;position:relative;--c:var(--f-orange);}
+.blog .site-main > article:nth-of-type(7n+2),.archive .site-main > article:nth-of-type(7n+2),.search .site-main > article:nth-of-type(7n+2){--c:var(--f-blue);}
+.blog .site-main > article:nth-of-type(7n+3),.archive .site-main > article:nth-of-type(7n+3),.search .site-main > article:nth-of-type(7n+3){--c:var(--f-pink);}
+.blog .site-main > article:nth-of-type(7n+4),.archive .site-main > article:nth-of-type(7n+4),.search .site-main > article:nth-of-type(7n+4){--c:var(--f-green);}
+.blog .site-main > article:nth-of-type(7n+5),.archive .site-main > article:nth-of-type(7n+5),.search .site-main > article:nth-of-type(7n+5){--c:var(--f-violet);}
+.blog .site-main > article:nth-of-type(7n+6),.archive .site-main > article:nth-of-type(7n+6),.search .site-main > article:nth-of-type(7n+6){--c:var(--f-yellow);}
+.blog .site-main > article:nth-of-type(7n+7),.archive .site-main > article:nth-of-type(7n+7),.search .site-main > article:nth-of-type(7n+7){--c:var(--f-cyan);}
+.blog article .inside-article,.archive article .inside-article,.search article .inside-article{
+  background:#fff;border:2px solid var(--f-ink);border-radius:18px;box-shadow:5px 5px 0 var(--c);
+  padding:12px 12px 16px!important;height:100%;display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s;}
+.blog article:hover .inside-article,.archive article:hover .inside-article{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--c);}
+.blog article .post-image,.archive article .post-image,.search article .post-image{order:-1;margin:0!important;}
+.blog article .post-image img,.archive article .post-image img,.search article .post-image img{display:block;width:100%;height:auto;border-radius:11px;}
+.blog article .entry-header,.archive article .entry-header,.search article .entry-header{padding:0 4px;}
+.blog article .entry-title,.archive article .entry-title,.search article .entry-title{font-size:18px;line-height:1.45;font-weight:800;margin:0;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.blog article .entry-title a,.archive article .entry-title a,.search article .entry-title a{color:var(--f-ink);text-decoration:none;}
+.blog article .entry-title a::after,.archive article .entry-title a::after,.search article .entry-title a::after{content:"";position:absolute;inset:0;}
+.blog article .entry-summary,.archive article .entry-summary,.search article .entry-summary,
+.blog article footer.entry-meta,.archive article footer.entry-meta,.search article footer.entry-meta,
+.blog article .entry-header .entry-meta,.archive article .entry-header .entry-meta,.search article .entry-header .entry-meta{display:none!important;}
+.page-header{background:transparent;padding:0!important;}
+.page-header .page-title{font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--f-ink);}
+
+/* ── 글 본문: 사이드바 없이 가운데 한 단 ── */
+.single .site-content,.page .site-content{display:block;}
+.single .content-area,.page .content-area{width:100%;}
+.single .is-right-sidebar,.page .is-right-sidebar{display:none;}
+.single .site-main,.page .site-main{max-width:780px;margin-left:auto!important;margin-right:auto!important;}
+.single .inside-article,.page .inside-article{background:#fff;border:2px solid var(--f-ink);border-radius:20px;}
+@media(max-width:768px){.single .inside-article,.page .inside-article{border-left:0;border-right:0;border-radius:0;padding:26px 18px!important;}}
+.single .entry-title{font-family:var(--f-display);font-weight:400;font-size:32px;line-height:1.35;color:var(--f-ink);text-wrap:balance;}
+@media(max-width:768px){.single .entry-title{font-size:26px;}}
+.entry-meta,.entry-meta a{color:var(--f-soft);font-size:14px;}
+.single .byline{display:none;}
+.single .featured-image img,.single .post-image img{border-radius:14px;}
+
+.entry-content{font-size:18px;line-height:1.9;letter-spacing:-.01em;color:var(--f-ink);}
+@media(max-width:768px){.entry-content{font-size:17.5px;}}
+.entry-content > p{margin:0 0 1.3em;}
+.entry-content li{margin-bottom:.45em;}
+.entry-content b,.entry-content strong{font-weight:800;}
+
+/* 소제목: 큰 소제목은 깃발 + 굵은 밑줄, 작은 소제목은 색 깃발만 */
+.entry-content h2,.entry-content h2.ap-h2{font-size:24px!important;font-weight:800;line-height:1.4;color:var(--f-ink)!important;
+  background:none!important;border:0!important;border-bottom:3px solid var(--f-ink)!important;border-radius:0!important;
+  padding:0 0 10px 34px!important;margin:2.4em 0 1em!important;position:relative;}
+.entry-content h2::before{content:"";position:absolute;left:2px;top:.28em;width:0;height:0;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--f-orange);}
+.entry-content h2:nth-of-type(4n+2)::before{border-top-color:var(--f-blue);}
+.entry-content h2:nth-of-type(4n+3)::before{border-top-color:var(--f-pink);}
+.entry-content h2:nth-of-type(4n+4)::before{border-top-color:var(--f-green);}
+@media(max-width:768px){.entry-content h2,.entry-content h2.ap-h2{font-size:21px!important;}}
+.entry-content h3,.entry-content h3.ap-h3{font-size:20px!important;font-weight:800;color:var(--f-ink)!important;margin:1.8em 0 .7em!important;padding-left:22px;position:relative;}
+.entry-content h3.ap-h3::before,.entry-content h3::before{content:""!important;position:absolute;left:0;top:.42em;width:0;height:0;
+  border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid var(--f-violet);}
+
+/* 형광펜 */
+.entry-content .ap-hl{background:linear-gradient(transparent 55%,var(--f-hl) 55%);font-weight:800;padding:0 2px;}
+
+/* 핵심 요약·팁·주의 상자 */
+.entry-content .ap-summary{border:2px solid var(--f-ink)!important;border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--f-yellow);padding:18px 20px 12px;margin:26px 2px 34px;}
+.entry-content .ap-summary .ap-box-t{background:var(--f-ink)!important;color:#fff;font-size:14px;padding:4px 14px;border-radius:999px;}
+.entry-content .ap-summary .ap-hl{background:none;padding:0;}
+.entry-content .ap-summary ul{line-height:1.85;font-size:17px;}
+.entry-content .ap-tip,.entry-content .ap-warn{border:2px solid var(--f-ink);border-radius:16px;padding:16px 20px;}
+.entry-content .ap-tip{background:#fff8d9;}
+.entry-content .ap-warn{background:#ffe9e4;}
+
+/* 표 */
+.entry-content table{font-size:16px;border:2px solid var(--f-ink);border-radius:14px;overflow:hidden;border-collapse:separate;border-spacing:0;}
+.entry-content th{background:var(--f-ink);color:#fff;border:0;}
+.entry-content td{border:0;border-top:1px solid var(--f-line);}
+.entry-content td,.entry-content th{padding:11px 10px!important;}
+.entry-content td:first-child{background:#fff8ec;white-space:nowrap;}
+@media(max-width:600px){.entry-content table{font-size:14.5px;}.entry-content td:first-child{white-space:normal;}}
+
+/* 이동 버튼·사이트 소개 상자 */
+.entry-content a[style*="border-radius:999px"]{background:var(--f-blue)!important;border:2px solid var(--f-ink);box-shadow:4px 4px 0 var(--f-ink)!important;transition:transform .15s,box-shadow .15s;}
+.entry-content a[style*="border-radius:999px"]:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--f-ink)!important;}
+.entry-content .ap-cta{background:#fff!important;border:2px solid var(--f-ink);box-shadow:5px 5px 0 var(--f-cyan);}
+
+/* 본문 그림 */
+.entry-content figure img,.entry-content .wp-block-image img{border-radius:14px;}
+.entry-content figcaption{font-size:13px;color:var(--f-soft);text-align:center;}
+.entry-content table .ap-hl{background:none;padding:0;}
+
+/* 머리말 오른쪽: 축제 캘린더(fc.qjawnsl112.com) 바로가기 버튼 */
+.site-header .inside-header{position:relative;}
+#mobile-menu-control-wrapper,#site-navigation .menu-toggle{display:none!important;}
+#site-navigation{position:absolute;top:50%;right:22px;transform:translateY(-52%);width:auto;background:transparent;}
+#site-navigation .inside-navigation{padding:0;max-width:none;}
+#site-navigation .main-nav>ul{display:block!important;}
+#site-navigation .main-nav ul li{float:none;display:block;}
+#site-navigation .main-nav ul li.ef-fc-btn>a{display:inline-block;line-height:1.2;height:auto;padding:11px 20px 11px 18px;border-radius:999px;
+  background:#e63995;color:#fff!important;font-weight:800;font-size:15px;letter-spacing:-.2px;white-space:nowrap;
+  border:2.5px solid var(--f-ink,#23262d);box-shadow:3px 3px 0 var(--f-ink,#23262d);transition:transform .12s ease,box-shadow .12s ease,background .12s ease;}
+#site-navigation .main-nav ul li.ef-fc-btn>a:hover,#site-navigation .main-nav ul li.ef-fc-btn>a:focus{background:#ff8e3c;transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--f-ink,#23262d);color:#fff!important;}
+#site-navigation .main-nav ul li.ef-fc-btn>a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--f-ink,#23262d);}
+@media (max-width:768px){
+  .site-header .inside-header{padding-top:58px;}
+  #site-navigation{top:12px;right:12px;transform:none;}
+  #site-navigation .main-nav ul li.ef-fc-btn>a{padding:7px 13px;font-size:13px;border-width:2px;box-shadow:2px 2px 0 var(--f-ink,#23262d);}
+}

@@ -1,0 +1,173 @@
+---
+title: 자녀 세액공제 금액 2026, 1~4명 공제액 표와 9세 이상 연령·출생입양 공제 계산
+slug: child-tax-credit-2026
+keyword: 자녀 세액공제 금액 2026
+description: 자녀 세액공제 금액 2026 기준 1~4명 공제액 표, 9세 이상 연령 요건, 출생·입양 공제와 맞벌이 공제 방법을 정리했어요.
+---
+<p>아이가 있는 근로자라면 연말정산 전에 자녀 세액공제 금액 2026 기준부터 확인해 두는 것이 좋습니다. 올해는 금액뿐 아니라 연령 요건이 바뀌는 해라서, 예전 기준으로 계산하면 숫자가 틀릴 수 있어요.</p>
+<p>결론부터 말하면 <strong class="hl">자녀 세액공제 금액은 1명 25만 원, 2명 55만 원, 3명부터는 1명 늘 때마다 40만 원씩 더해지고, 올해부터는 만 8세가 아니라 만 9세 이상 자녀가 대상</strong>으로 정리된 것으로 확인됩니다. 다만 2017년생은 경과규정으로 제외되고, 출생·입양 공제는 정부 세제개편안에서 종료 방침이 나와 앞으로가 확정 아님 상태예요.</p>
+<p>이 글에서는 자녀 수별 공제액 표, 연령 요건, 출생·입양 공제 계산, 기본공제 소득 요건, 맞벌이 부부의 공제 대상자 정하는 법을 순서대로 정리했습니다. 자녀 세액공제 금액 2026을 직접 계산해 볼 수 있도록 표 위주로 구성했어요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>공제액:</strong> 1명 <strong>25만 원</strong>, 2명 <strong>55만 원</strong>, 3명 <strong>95만 원</strong>, 4명 <strong>135만 원</strong></li>
+<li><strong>연령:</strong> 2026년 과세기간은 <strong>9세 이상</strong>(2017년생 제외), 2030년부터 13세 이상</li>
+<li><strong>출생·입양:</strong> 올해 첫째 <strong>30만 원</strong>, 둘째 <strong>50만 원</strong>, 셋째부터 <strong>70만 원</strong></li>
+<li><strong>자녀 세액공제 금액 2026 핵심:</strong> 맞벌이는 한 명에게만 공제, 중복 신청은 안 돼요!</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">자녀 세액공제 금액 2026, 자녀 수별 공제액 표</h3>
+<p>자녀세액공제는 기본공제 대상 자녀 가운데 연령 요건을 채운 자녀 수에 따라 종합소득세에서 직접 깎아주는 세액공제입니다. 소득에서 빼는 공제가 아니라 <strong class="hl">계산된 세금에서 바로 빼기</strong> 때문에 체감 효과가 큰 편이에요.</p>
+<p>정부 법령정보(생활법령정보)와 보도에서 확인한 금액은 <strong class="hl">1명 연 25만 원, 2명 연 55만 원, 3명 이상은 55만 원에 2명을 넘는 자녀 1명당 40만 원을 더한 금액</strong>입니다. 이를 파이썬으로 계산해 자녀 수 1~4명까지 표로 만들었습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">공제 대상 자녀 수</th><th style="border:1px solid #ddd; padding:10px;">자녀 세액공제 금액 합계</th><th style="border:1px solid #ddd; padding:10px;">직전 자녀 수 대비 추가분</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1명</td><td style="border:1px solid #ddd; padding:10px;">25만 원</td><td style="border:1px solid #ddd; padding:10px;">25만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2명</td><td style="border:1px solid #ddd; padding:10px;">55만 원</td><td style="border:1px solid #ddd; padding:10px;">30만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3명</td><td style="border:1px solid #ddd; padding:10px;">95만 원</td><td style="border:1px solid #ddd; padding:10px;">40만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">4명</td><td style="border:1px solid #ddd; padding:10px;">135만 원</td><td style="border:1px solid #ddd; padding:10px;">40만 원</td></tr>
+</tbody>
+</table>
+
+<p>표의 '자녀 수'는 전체 자녀가 아니라 <strong>기본공제 대상이면서 연령 요건을 채운 자녀</strong>의 수입니다. 예를 들어 자녀가 3명이어도 막내가 연령 요건에 못 미치면 <strong class="hl">공제 대상 자녀는 2명으로 계산해 55만 원</strong>이 돼요.</p>
+<p>일부 블로그와 기사는 '첫째 25만 원, 둘째 30만 원, 셋째 이후 40만 원'으로 순서별 금액을 소개합니다. 합산하면 1명 25만 원, 2명 55만 원, 3명 95만 원으로 위 표와 같아요. 표현만 다를 뿐 자녀 세액공제 금액 2026 합계는 같습니다.</p>
+<p>또 자녀세액공제는 세액공제이므로 내 <strong class="hl">결정세액(내야 할 세금)보다 큰 금액은 돌려받을 수 없습니다</strong>. 총급여가 낮아 결정세액이 거의 없는 경우에는 공제 금액이 그대로 환급으로 이어지지 않을 수 있어요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">자녀 세액공제 금액 2026 연령 요건, 8세에서 9세로 바뀐 이유</h3>
+<p>그동안 자녀세액공제는 만 8세 이상 자녀가 대상이었습니다. 그런데 아동수당 지급 대상이 13세 미만까지 단계적으로 넓어지면서, 아동수당과 세액공제를 함께 받는 중복을 막기 위해 <strong class="hl">공제 연령이 2026년 과세기간부터 해마다 한 살씩 올라 2030년에는 13세 이상</strong>이 되도록 소득세법이 개정된 것으로 확인됩니다.</p>
+<p>개정 내용을 정리한 세법 해설 자료에는 공포일이 2026년 4월 21일, 적용시기가 2026년 과세기간분부터로 소개돼 있습니다. 법령정보센터 원문 조문은 직접 확인하지 못했고, 정부 생활법령정보 설명과 세무 해설 자료가 같은 내용을 담고 있다는 점까지만 확인했어요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">과세기간</th><th style="border:1px solid #ddd; padding:10px;">공제 대상 자녀 연령</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">2026 과세기간</td><td style="border:1px solid #ddd; padding:10px;">9세 이상</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2027</td><td style="border:1px solid #ddd; padding:10px;">10세 이상</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2028</td><td style="border:1px solid #ddd; padding:10px;">11세 이상</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2029</td><td style="border:1px solid #ddd; padding:10px;">12세 이상</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2030 이후</td><td style="border:1px solid #ddd; padding:10px;">13세 이상</td></tr>
+</tbody>
+</table>
+
+<p>연령은 일반적으로 과세기간 말일인 12월 31일을 기준으로 봅니다. 상한은 기본공제 대상인 20세 이하이므로, 올해 기준 공제 대상은 만 9세 이상 20세 이하입니다. 그런데 2017년 출생자는 2026~2029년 과세기간 동안 아동수당이 지급되므로 자녀세액공제를 적용하지 않는다는 경과규정이 있습니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">출생연도</th><th style="border:1px solid #ddd; padding:10px;">2026년 말 나이</th><th style="border:1px solid #ddd; padding:10px;">자녀세액공제 해당 여부</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">2006년생</td><td style="border:1px solid #ddd; padding:10px;">20세</td><td style="border:1px solid #ddd; padding:10px;"><strong>해당</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2007년생</td><td style="border:1px solid #ddd; padding:10px;">19세</td><td style="border:1px solid #ddd; padding:10px;"><strong>해당</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2012년생</td><td style="border:1px solid #ddd; padding:10px;">14세</td><td style="border:1px solid #ddd; padding:10px;"><strong>해당</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2016년생</td><td style="border:1px solid #ddd; padding:10px;">10세</td><td style="border:1px solid #ddd; padding:10px;"><strong>해당</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2017년생</td><td style="border:1px solid #ddd; padding:10px;">9세</td><td style="border:1px solid #ddd; padding:10px;"><strong>제외</strong>(경과규정)</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2018년생</td><td style="border:1px solid #ddd; padding:10px;">8세</td><td style="border:1px solid #ddd; padding:10px;">해당 없음(8세)</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2020년생</td><td style="border:1px solid #ddd; padding:10px;">6세</td><td style="border:1px solid #ddd; padding:10px;">해당 없음(6세)</td></tr>
+</tbody>
+</table>
+
+<p>결국 올해 연말정산에서는 <strong class="hl">2016년생 이전, 2006년생 이후</strong> 자녀가 대상이 됩니다. 2017년생이 있는 가정은 자녀 세액공제 금액 2026 계산에서 해당 자녀를 빼야 하고, 2018년생 이후도 아직 대상이 아니에요. 다만 이 자녀들도 기본공제 150만 원 자체는 요건을 채우면 받을 수 있습니다.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">출생·입양 공제 계산, 자녀 세액공제 금액 2026과 함께 받는 금액</h3>
+<p>올해 아이를 낳았거나 입양 신고를 했다면 자녀세액공제와 별도로 출생·입양 공제를 받을 수 있습니다. 확인된 금액은 <strong class="hl">첫째 연 30만 원, 둘째 연 50만 원, 셋째 이상 연 70만 원</strong>이고, 해당 과세연도에 출산하거나 입양 신고한 자녀가 몇째인지에 따라 달라져요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">출생·입양 자녀 순서</th><th style="border:1px solid #ddd; padding:10px;">출생·입양 공제</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1번째 자녀</td><td style="border:1px solid #ddd; padding:10px;">30만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2번째 자녀</td><td style="border:1px solid #ddd; padding:10px;">50만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3번째 자녀</td><td style="border:1px solid #ddd; padding:10px;">70만 원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">4번째 자녀</td><td style="border:1px solid #ddd; padding:10px;">70만 원</td></tr>
+</tbody>
+</table>
+
+<p>두 공제는 서로 겹치지 않고 따로 더해집니다. 다음 표는 막내가 올해 태어났고 나머지 자녀는 모두 공제 연령을 채운 경우를 가정해 계산한 합계입니다. 신생아는 연령 요건에 못 미치므로 자녀세액공제 인원에는 들어가지 않아요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">전체 자녀 수(막내 올해 출생)</th><th style="border:1px solid #ddd; padding:10px;">자녀세액공제(나머지 자녀)</th><th style="border:1px solid #ddd; padding:10px;">출생·입양 공제</th><th style="border:1px solid #ddd; padding:10px;">합계</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">1명</td><td style="border:1px solid #ddd; padding:10px;">0명 → 0만 원</td><td style="border:1px solid #ddd; padding:10px;">1번째 30만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>30만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">2명</td><td style="border:1px solid #ddd; padding:10px;">1명 → 25만 원</td><td style="border:1px solid #ddd; padding:10px;">2번째 50만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>75만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">3명</td><td style="border:1px solid #ddd; padding:10px;">2명 → 55만 원</td><td style="border:1px solid #ddd; padding:10px;">3번째 70만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>125만 원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">4명</td><td style="border:1px solid #ddd; padding:10px;">3명 → 95만 원</td><td style="border:1px solid #ddd; padding:10px;">4번째 70만 원</td><td style="border:1px solid #ddd; padding:10px;"><strong>165만 원</strong></td></tr>
+</tbody>
+</table>
+
+<p>예를 들어 둘째가 올해 태어나고 첫째가 공제 연령이라면 25만 원과 50만 원을 합쳐 75만 원이 됩니다. 이 계산도 자녀 세액공제 금액 2026 점검의 한 부분이에요.</p>
+<p>중요한 주의점이 있습니다. 2026년 8월 3일 발표된 정부 세제개편안에 <strong class="hl">출산·입양 세액공제와 혼인세액공제를 종료하고 재정지출 지원으로 전환</strong>한다는 내용이 포함됐다는 보도가 있었습니다. 이는 국회 심의 전 정부안이라 <strong>확정 아님</strong>이며, 대부분 2027년 시행으로 보도됐지만 이 공제의 정확한 적용 시점은 확인하지 못했어요. 올해분 연말정산이 어떻게 되는지는 국회 확정 내용과 국세청 안내로 다시 확인하세요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">자녀 세액공제 금액 2026 받으려면, 기본공제 소득 요건과 맞벌이 부부 기준</h3>
+<p>자녀세액공제는 기본공제(인적공제) 대상 자녀여야 받을 수 있습니다. 국세청 안내를 보도한 정책뉴스에 따르면 부양가족의 소득이 연 100만 원(근로소득만 있으면 총급여 500만 원)을 넘으면 기본공제를 받을 수 없고, 그러면 자녀세액공제도 적용되지 않아요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">확인 항목</th><th style="border:1px solid #ddd; padding:10px;">기준</th><th style="border:1px solid #ddd; padding:10px;">참고</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">연령(직계비속)</td><td style="border:1px solid #ddd; padding:10px;">20세 이하</td><td style="border:1px solid #ddd; padding:10px;">과세기간 말일 기준으로 보는 것이 일반적</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">연 소득금액</td><td style="border:1px solid #ddd; padding:10px;"><strong>100만 원 이하</strong></td><td style="border:1px solid #ddd; padding:10px;">근로소득만 있으면 총급여 <strong>500만 원 이하</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">자녀세액공제 연령</td><td style="border:1px solid #ddd; padding:10px;">올해 9세 이상(2017년생 제외)</td><td style="border:1px solid #ddd; padding:10px;">기본공제 150만 원과 별개로 판단</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">중복 공제</td><td style="border:1px solid #ddd; padding:10px;"><strong>한 명에게만</strong></td><td style="border:1px solid #ddd; padding:10px;">부부가 같은 자녀를 둘 다 신청하면 안 됨</td></tr>
+</tbody>
+</table>
+
+<p>청소년 자녀가 방학 때 아르바이트를 했다면 소득을 합산해 확인해야 합니다. 총급여가 500만 원을 넘으면 기본공제와 자녀세액공제를 모두 놓치고, 그 금액이 부모의 세금에 더해질 수 있어요.</p>
+<p>맞벌이 부부는 같은 자녀를 부부 중 한 명만 공제받을 수 있습니다. 중복 공제를 조심하라는 보도가 이어지고 있고, 잘못 받으면 나중에 추징될 수 있어요. 누구에게 몰아줄지는 <strong class="hl">세율이 높은 쪽, 즉 결정세액이 충분히 큰 쪽</strong>이 보통 유리하다는 것이 일반적인 설명입니다.</p>
+<p>다만 세액공제는 결정세액을 넘어서 받을 수 없으니, 한쪽의 세금이 이미 거의 없다면 그쪽에 몰아주는 것은 의미가 없습니다. 의료비나 교육비, 기부금은 공제받는 사람이 정해지면 그 사람 기준으로만 공제되는 항목이 있어 한꺼번에 따져 봐야 해요. 자녀 세액공제 금액 2026을 누가 받는 것이 이득인지는 두 사람의 예상 세금을 모두 계산해 비교하는 방법밖에 없습니다.</p>
+<p>연말에는 카드 사용액과 연금저축 납입도 함께 정리하면 좋습니다. 아래 글에서 카드 사용 비율과 연금 한도를 계산해 두었어요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://cap.happylife9004.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">세금 환급 · 놓친 환급금 확인 →</a>
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 연말정산 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/yearend-card-ratio/">연말정산 카드 사용 비율, 10~12월 이렇게 채우세요</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/pension-irp-900/">연금저축 600만 원·IRP 900만 원 세액공제 환급액 계산표</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 자녀 세액공제 금액 2026 금액은 얼마인가요?</strong></p>
+<p style="margin:0 0 15px;">A1. 공제 대상 자녀 1명 25만 원, 2명 55만 원, 3명 95만 원, 4명 135만 원입니다. 3명부터는 2명을 넘는 자녀 1명당 40만 원이 더해져요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 예전처럼 만 8세 이상이면 되나요?</strong></p>
+<p style="margin:0 0 15px;">A2. 아닙니다. 확인된 개정 내용으로는 2026년 과세기간 9세 이상이며, 2017년생은 경과규정으로 제외됩니다. 2030년부터는 13세 이상이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 올해 태어난 아기는 어떤 공제를 받나요?</strong></p>
+<p style="margin:0 0 15px;">A3. 연령 요건 때문에 자녀세액공제는 안 되지만 출생·입양 공제(첫째 30만 원, 둘째 50만 원, 셋째 이상 70만 원)는 해당될 수 있어요. 다만 이 공제는 종료 방침이 나온 정부안 단계이니 확정 여부를 확인하세요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 맞벌이인데 자녀를 둘 다 공제받으면 어떻게 되나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 한 자녀는 부부 중 한 명만 공제받을 수 있어요. 중복으로 신청하면 나중에 세금을 추가로 내야 할 수 있습니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 자녀가 아르바이트를 하면 공제가 되나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 연 소득금액 100만 원(근로소득만이면 총급여 500만 원)을 넘으면 기본공제 대상에서 빠져 자녀세액공제도 받을 수 없습니다.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong><br>
+· 자녀세액공제 금액·출생입양 공제·연령 단계 상향: <a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1126&ccfNo=6&cciNo=2&cnpClsNo=1&menuType=cnpcls" target="_blank" rel="noopener">생활법령정보(법제처)</a><br>
+· 연령 요건 개정 공포일·2017년생 경과규정: <a href="https://www.namucpa.com/wbsGBL_strg/NAMU/board/Notice/2026/04/%5B%EC%97%85%EB%A1%9C%EB%93%9C%EC%9A%A9%5D%202026%20%EC%84%B8%EB%B2%95%EC%9B%8C%ED%81%AC%EB%B6%81%20%EC%B6%94%EB%A1%9D%2002.pdf" target="_blank" rel="noopener">2026 세법워크북 추록(나무세무회계)</a><br>
+· 아동수당 연동 상향 보도: <a href="https://v.daum.net/v/20260317185500740" target="_blank" rel="noopener">다음뉴스(2026.3.17)</a><br>
+· 부양가족 소득 요건·중복공제 주의: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148958494" target="_blank" rel="noopener">정책뉴스(정책브리핑)</a>, <a href="https://view.asiae.co.kr/article/2026012310591083684" target="_blank" rel="noopener">아시아경제(2026.1.23)</a><br>
+· 맞벌이 부부 인적공제: <a href="https://www.newsis.com/view/NISX20250114_0003032229" target="_blank" rel="noopener">뉴시스(2025.1.14)</a>, <a href="https://m.joseilbo.com/news/view.htm?newsid=506954" target="_blank" rel="noopener">조세일보</a><br>
+· 2026 세제개편안(2026.8.3 발표, 확정 아님): <a href="https://www.bkl.co.kr/law/insight/newsletter/6681" target="_blank" rel="noopener">BKL 뉴스레터</a>, <a href="https://www.pwc.com/kr/ko/insights/tax-news-flash/samilpwc_tax-news-flash_260803_kr.pdf" target="_blank" rel="noopener">삼일PwC</a>, <a href="https://www.sbhnews.com/stories/korea-2026-tax-reform-package-186e62bb" target="_blank" rel="noopener">SBH News</a><br>
+· 표의 합계는 위 금액으로 직접 계산한 값입니다. 법령 원문(국가법령정보센터)은 직접 열어 확인하지 못했습니다.<br>
+· 이 글은 정보 제공 글이며 세무 상담이 아닙니다. 개인 상황은 국세청 홈택스나 세무 전문가에게 확인하세요.
+</div>
+
+<p>정리하면 자녀 세액공제 금액 2026은 '1명 25만 원, 2명 55만 원, 3명부터 40만 원씩 추가'이고 올해는 9세 이상, 2017년생 제외가 핵심입니다. 출생·입양 공제는 정부안 단계의 변경이 있어 확정 아님으로 보셔야 해요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>

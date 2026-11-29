@@ -1,0 +1,23 @@
+name: 꾸미기 패턴(autopost-style) 색상 변수 복구
+
+on:
+  workflow_dispatch:   # Actions 탭에서 수동 실행 전용 (자동 스케줄 없음)
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 패턴 CSS를 config.json 최신 카테고리로 재생성
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python3 scripts/fix_style_pattern.py

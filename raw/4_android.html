@@ -1,0 +1,79 @@
+<!-- 제목: 샤오미·오포·비보 폰트 적용 방법 (삼성 아닌 안드로이드, zFont 3 사용법) -->
+<!-- 워드프레스: '사용자 정의 HTML' 블록 1개에 이 전체를 붙여넣으세요 -->
+
+<p style="font-size:17px; line-height:1.9;">삼성 갤럭시가 아닌 <b>샤오미, 오포, 비보, 리얼미, 원플러스 같은 안드로이드 폰에 내 손글씨 폰트를 적용하는 방법</b>이에요. zFont 3가 지원하는 브랜드와 브랜드별 주의점, 안 될 때 확인할 것을 정리했어요.</p>
+
+
+<div style="background:#FFF6E5; border-radius:12px; padding:18px 20px; margin:28px 0; line-height:1.8;">
+<b>⚠ 먼저 읽어주세요</b><br>
+· 이 글은 <b>삼성 갤럭시가 아닌</b> 안드로이드 폰(샤오미, 오포, 비보, 리얼미, 원플러스 등) 이야기예요. 갤럭시는 방법이 달라서 따로 정리했어요.<br>
+· 제조사와 안드로이드 버전에 따라 <b>되는 기종이 달라요.</b> 최신 폰에서 안 될 수도 있어요.<br>
+· 앱의 지원 목록에 없는 기기(예: 구글 픽셀)는 되는지 알 수 없어요.
+</div>
+
+<h2 style="margin-top:40px;">zFont 3가 지원하는 브랜드</h2>
+<p style="line-height:1.9;">폰 전체 글꼴을 바꾸는 대표 앱은 <b>zFont 3</b>예요. 구글 플레이 설명 기준으로 삼성 외에 <b>비보, LG, 화웨이, 아너, 오포, 리얼미, 원플러스, 에이수스, 샤오미, 테크노, 인피닉스</b> 기기를 지원해요. 루팅 없이 쓸 수 있고, 루팅한 경우에는 시스템 모듈로 만드는 기능도 있어요. 브랜드별 주의점은 아래와 같아요.</p>
+<ul style="line-height:2;">
+<li><b>샤오미(HyperOS 포함)</b>: 앱 버전 3.9.0부터 HyperOS 3 대응이 추가됐어요. 파일 선택에서 문제가 생기면 설정에서 <b>Shizuku 파일 처리 방식</b>으로 바꾸라고 안내돼요.</li>
+<li><b>비보·iQOO</b>: 안드로이드 12까지 지원하고, 13 이후는 호환성이 기기마다 달라요.</li>
+<li><b>오포·리얼미</b>: 안드로이드 9까지 지원하고, 10 이상에서는 지역 설정을 미얀마로 바꿔야 한다고 안내돼 있어요.</li>
+<li><b>원플러스(옥시전OS)</b>: 2023년 업데이트에서 지원이 추가됐어요.</li>
+<li><b>테크노·인피닉스</b>: 문제가 생기면 Shizuku 방식을 권해요.</li>
+</ul>
+
+<h2 style="margin-top:40px;">zFont 3로 적용하는 순서</h2>
+<ol style="line-height:2;">
+<li>구글 플레이에서 <b>zFont 3</b>를 설치해요. (공식 사이트 zfont.app의 안내만 믿으세요. 다른 곳의 APK는 받지 마세요.)</li>
+<li>내 .ttf 파일을 폰에 저장해요.</li>
+<li>zFont 3를 열고 폰트 추가 메뉴(<b>+ → Add file</b> 등)로 내 파일을 선택해요.</li>
+<li>미리보기를 확인하고 <b>Apply</b>를 눌러요.</li>
+<li>내 폰 제조사(브랜드)에 맞는 옵션을 고르고, 화면 안내대로 진행해요.</li>
+<li>필요하면 재부팅하고, 설정의 <b>글꼴/디스플레이</b> 메뉴에서 내 폰트가 적용됐는지 확인해요.</li>
+</ol>
+<p style="line-height:1.9;">파일을 가져오는 방식은 앱 안 설정에서 고를 수 있고(레거시 파일, SAF, Shizuku, zFile, 루트), 안드로이드 11 이상에서는 기기에 따라 맞는 방식이 달라요. 앱에서 안내하는 대로 하되, 안 될 때 Shizuku나 zFile로 바꿔 보세요.</p>
+
+
+<h2 style="margin-top:40px;">안 될 때 확인할 것</h2>
+<ul style="line-height:2;">
+<li><b>내 폰 브랜드와 안드로이드 버전이 지원 범위인지</b> 위 목록과 앱 설명에서 확인하세요.</li>
+<li><b>앱 버전이 최신인지</b> 확인하세요. 제조사 업데이트가 나오면 앱도 함께 업데이트돼요.</li>
+<li>파일 선택에서 막히면 앱 설정의 <b>파일 처리 방식</b>을 바꿔 보세요.</li>
+<li>글꼴이 깨지거나 이상하면 설정에서 <b>기본 글꼴로 되돌리고</b> 재부팅하세요. 앱에는 원래 폰트로 되돌리는 기능도 있어요.</li>
+<li>중요한 폰이라면 <b>적용 전에 백업</b>해 두세요.</li>
+</ul>
+
+<h2 style="margin-top:40px;">시스템 글꼴을 못 바꾸는 폰이라면</h2>
+<ul style="line-height:2;">
+<li><b>앱 안에서만 쓰기</b> — 글꼴을 직접 추가할 수 있는 문서·메모·디자인 앱 안에서 쓰는 방법이에요. 앱마다 유료 기능일 수 있으니 미리 확인하세요.</li>
+<li><b>컴퓨터에서 만들어 이미지로 저장하기</b> — 컴퓨터에 폰트를 설치해 글을 쓰고 이미지로 저장하면 카톡·인스타에서도 내 손글씨로 보여요.</li>
+</ul>
+
+<h2 style="margin-top:40px;">자주 묻는 질문</h2>
+<p style="line-height:1.9;"><b>Q. 구글 픽셀은 되나요?</b><br>zFont 3 지원 브랜드 목록에 픽셀이 없어서 이 앱으로는 어렵다고 봐야 해요. 픽셀은 앱 안에서 쓰거나 이미지로 저장하는 방법을 추천해요.</p>
+<p style="line-height:1.9;"><b>Q. 카카오톡 글자도 내 폰트로 바뀌나요?</b><br>시스템 글꼴을 따르는 앱에서는 바뀔 수 있지만, 앱이 자체 글꼴을 쓰면 그대로예요. 확실하게 보여주려면 이미지로 저장해서 보내세요.</p>
+<p style="line-height:1.9;"><b>Q. 안 쓴 글자는 어떻게 나오나요?</b><br>직접 쓴 글자는 내 글씨 그대로이고, 안 쓴 한글은 자모를 조합해서 채워져요.</p>
+
+<div style="background:#F7F7F4; border-radius:12px; padding:18px 22px; margin:32px 0; line-height:1.8;">
+<b>내 폰트, 다른 기기에서도 쓰고 싶다면</b>
+<ul style="margin:8px 0 0; padding-left:20px;">
+<li style="padding:4px 0;"><a href="__URL_PC__" target="_blank">💻 컴퓨터(윈도우·맥) 적용 방법 보기</a></li>
+<li style="padding:4px 0;"><a href="__URL_IOS__" target="_blank">🍎 아이폰·아이패드 적용 방법 보기</a></li>
+<li style="padding:4px 0;"><a href="__URL_GALAXY__" target="_blank">📱 갤럭시(삼성) 적용 방법 보기</a></li>
+<li style="padding:4px 0;"><b>🤖 샤오미·오포 등 안드로이드</b> ← 지금 보는 글</li>
+</ul>
+</div>
+
+<div style="background:#F3F5FD; border-radius:12px; padding:20px; margin:36px 0; text-align:center; line-height:1.8;">
+<b>아직 폰트를 안 만들었다면?</b><br>
+템플릿에 쓰고 사진만 올리면 10분이면 끝나요. 무료, 회원가입 없음.<br>
+<a href="https://font.happylife9004.com" target="_blank" style="display:inline-block; margin-top:10px; background:#2F4FD8; color:#fff; padding:12px 24px; border-radius:10px; text-decoration:none; font-weight:bold;">내 손글씨 폰트 만들러 가기 →</a>
+</div>
+
+
+<p style="font-size:13px; color:#888; line-height:1.8; margin-top:32px;">
+참고:
+<a href="https://play.google.com/store/apps/details?id=com.htetznaing.zfont2" target="_blank" rel="nofollow">zFont 3 (Google Play)</a> ·
+<a href="https://zfont.app/changelog" target="_blank" rel="nofollow">zFont 업데이트 내역</a> ·
+<a href="https://zfont.app/" target="_blank" rel="nofollow">zFont 공식 사이트</a><br>
+※ 앱 지원 범위는 업데이트로 바뀔 수 있어요. 2026년 9월 기준이에요. 직접 기기로 확인하지 못한 부분은 앱 설명 기준이에요.
+</p>

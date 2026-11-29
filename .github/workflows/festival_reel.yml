@@ -1,0 +1,90 @@
+name: 축제 릴스 자동 게시 (3일마다)
+
+# 풍등이가 곧 열리는 축제 4곳(한국관광공사 사진 원본 + 이름·날짜·지역 + 말풍선)을 소개하는 새 릴스(영상+배경음악)를 만들어 매일매일e축제 인스타에 올린다. 같은 영상을 반복해서 올리지 않는다.
+# 매일 한국시간 18:27 에 확인하지만, 마지막 게시일로부터 REEL_INTERVAL_DAYS(3)일이 안 지났으면 설치도 하지 않고 바로 끝낸다.
+# 수동 실행: dry = 영상만 만들어 Artifacts 에 올려 보기 / check = 인스타가 영상을 받아 처리하는지만 확인(게시 안 함) / post-now = 간격 무시하고 지금 게시
+on:
+  schedule:
+    - cron: "27 9 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = 영상만 만들기 / check = 인스타 처리 확인만(게시 안 함) / post-now = 지금 게시"
+        type: choice
+        options: [dry, check, post-now]
+        default: dry
+
+permissions:
+  contents: write
+
+concurrency:
+  group: festival-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ github.event_name == 'schedule' && 'auto' || inputs.mode }}
+      REEL_INTERVAL_DAYS: "3"
+    steps:
+      - uses: actions/checkout@v5
+      - name: 오늘 만들 차례인지 확인 (자동 실행일 때)
+        id: due
+        run: |
+          GO=yes
+          if [ "$MODE" = "auto" ]; then
+            LAST=""
+            [ -f festival/sns/reel_log.csv ] && LAST=$(tr -d '\r' < festival/sns/reel_log.csv | grep ',posted,' | tail -1 | cut -d, -f1 || true)
+            if [ -n "$LAST" ]; then
+              DAYS=$(( ( $(date -d "$(TZ=Asia/Seoul date +%F)" +%s) - $(date -d "$LAST" +%s) ) / 86400 ))
+              echo "마지막 게시 $LAST · ${DAYS}일 지남 (간격 ${REEL_INTERVAL_DAYS}일)"
+              [ "$DAYS" -lt "$REEL_INTERVAL_DAYS" ] && GO=no
+            else
+              echo "아직 게시 기록이 없어요"
+            fi
+          fi
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: ${{ steps.due.outputs.go == 'yes' }}
+        with:
+          python-version: "3.12"
+      - name: 한글 폰트·영상 도구 설치
+        if: ${{ steps.due.outputs.go == 'yes' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          pip install -q pillow numpy
+      - name: 릴스 만들기·게시
+        if: ${{ steps.due.outputs.go == 'yes' }}
+        env:
+          FESTIVAL_IG_ACCESS_TOKEN: ${{ secrets.FESTIVAL_IG_ACCESS_TOKEN }}
+          FESTIVAL_IG_USER_ID: ${{ secrets.FESTIVAL_IG_USER_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          TOURAPI_KEY: ${{ secrets.TOURAPI_KEY }}   # 글에 공식 사진이 없을 때 한국관광공사에서 찾기
+        run: |
+          ARGS=""
+          [ "$MODE" = "dry" ] && ARGS="--dry"
+          [ "$MODE" = "check" ] && ARGS="--check"
+          [ "$MODE" = "post-now" ] && ARGS="--force"
+          python festival/sns/reel.py $ARGS
+      - name: 영상 미리보기 올려두기 (dry·check 일 때)
+        if: ${{ always() && (env.MODE == 'dry' || env.MODE == 'check') && steps.due.outputs.go == 'yes' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: festival-reel-preview
+          path: |
+            festival/sns/out/reel/reel.mp4
+            festival/sns/out/reel/caption.txt
+            festival/sns/out/reel/s*.png
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: 기록 저장
+        if: ${{ always() && steps.due.outputs.go == 'yes' && (env.MODE == 'auto' || env.MODE == 'post-now') }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add festival/sns/reel_log.csv
+          git diff --cached --quiet || git commit -m "festival 릴스 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q

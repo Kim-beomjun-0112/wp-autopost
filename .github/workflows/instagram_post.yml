@@ -1,0 +1,76 @@
+name: 인스타 카드 발행 (RUN42195)
+
+# Threads 와 똑같은 카드를 인스타에도 올린다. A 일정(08:30~) · B 팁(20:30~) · C 브랜드(토 12:00~).
+# Threads 워크플로(05,25,45분)와 겹치지 않게 10분 뒤(15,35,55분)에 돌고, 못 올린 것은 다음 실행 때 보충한다(ig_log.csv 기준).
+on:
+  schedule:
+    - cron: "15,35,55 23,0-12 * * *"   # 한국시간 08:15 ~ 21:55
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = 지금 올릴 차례인 것만 / A·B·C·A,B = 그 카드를 지금 바로 올리기 / dry = 카드만 만들어 보고 올리지 않음(토큰 확인 포함)"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_IG_TOKEN: ${{ secrets.RUN_IG_TOKEN }}
+      RUN_IG_USER_ID: ${{ secrets.RUN_IG_USER_ID }}
+      MODE: ${{ inputs.mode || 'auto' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 토큰·게시 권한 확인 (dry 일 때)
+        if: ${{ inputs.mode == 'dry' }}
+        run: python threads/instagram_post.py --whoami
+      - name: 지금 올릴 차례인지 확인
+        id: due
+        run: |
+          M="$MODE"; [ "$M" = "dry" ] && M=A,B,C
+          if [ "$MODE" = "auto" ]; then K=$(MODE=auto python threads/instagram_post.py --due); else K="$M"; fi
+          if [ "$MODE" = "auto" ] && [ -z "$RUN_IG_TOKEN" ]; then K=""; echo "RUN_IG_TOKEN 시크릿이 아직 없어서 대기"; fi
+          echo "올릴 카드: ${K:-없음}"
+          [ -n "$K" ] && echo "go=yes" >> "$GITHUB_OUTPUT" || echo "go=no" >> "$GITHUB_OUTPUT"
+      - name: 도구 설치
+        if: steps.due.outputs.go == 'yes'
+        timeout-minutes: 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow playwright
+          python -m playwright install chromium
+          python -m playwright install-deps chromium
+      - name: 카드 만들고 발행
+        if: steps.due.outputs.go == 'yes'
+        env:
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: |
+          [ "$MODE" = "dry" ] && export MODE=A,B,C
+          python threads/instagram_post.py
+      - name: 시험용 카드 그림 올려두기 (dry 일 때만)
+        if: ${{ always() && inputs.mode == 'dry' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards-instagram
+          path: threads/out
+      - name: 기록 저장
+        if: ${{ always() && steps.due.outputs.go == 'yes' && inputs.mode != 'dry' }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add threads/ig_log.csv
+          git diff --cached --quiet || git commit -m "instagram 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 8 + 3)); done

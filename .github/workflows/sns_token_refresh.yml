@@ -1,0 +1,76 @@
+name: SNS 토큰 연장 (인스타·Threads, 매월 1·15일)
+
+# 인스타·Threads 장기 토큰은 60일이면 만료된다. 2주마다 연장을 요청해 계속 살려 둔다.
+# 연장 결과로 토큰 문자열이 바뀌면 GitHub 시크릿도 바꿔야 하는데, 기본 GITHUB_TOKEN 으로는 시크릿을 못 쓴다.
+# → 시크릿 GH_PAT(repo 권한 개인 액세스 토큰)가 있으면 자동으로 덮어쓰고, 없으면 실패로 표시해 알려 준다(토큰은 로그에 찍지 않음).
+on:
+  schedule:
+    - cron: "17 0 1,15 * *"   # 한국시간 09:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+    steps:
+      - name: 인스타 토큰 연장
+        env:
+          RUN_IG_TOKEN: ${{ secrets.RUN_IG_TOKEN }}
+        run: |
+          [ -n "$RUN_IG_TOKEN" ] || { echo "RUN_IG_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" --data-urlencode "access_token=$RUN_IG_TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ 인스타 연장 실패:"; echo "$out" | jq '.error|{code,message}'; exit 1; fi
+          echo "✅ 인스타 연장됨 · 남은 일수: $(( $(echo "$out" | jq -r .expires_in) / 86400 ))"
+          new=$(echo "$out" | jq -r .access_token)
+          if [ "$new" != "$RUN_IG_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set RUN_IG_TOKEN -R "$GITHUB_REPOSITORY" --body "$new" && echo "🔁 시크릿 RUN_IG_TOKEN 갱신"; \
+            else echo "⚠️ 새 토큰이 발급됐는데 GH_PAT 가 없어 시크릿을 못 바꿨어요 → Meta 개발자 페이지에서 토큰을 다시 받아 RUN_IG_TOKEN 에 넣어 주세요"; exit 1; fi
+          fi
+      - name: 춘천시민 인스타 토큰 연장
+        env:
+          CHUNCHEON_IG_TOKEN: ${{ secrets.CHUNCHEON_IG_TOKEN }}
+        run: |
+          [ -n "$CHUNCHEON_IG_TOKEN" ] || { echo "CHUNCHEON_IG_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" --data-urlencode "access_token=$CHUNCHEON_IG_TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ 춘천시민 인스타 연장 실패:"; echo "$out" | jq '.error|{code,message}'; exit 1; fi
+          echo "✅ 춘천시민 인스타 연장됨 · 남은 일수: $(( $(echo "$out" | jq -r .expires_in) / 86400 ))"
+          new=$(echo "$out" | jq -r .access_token)
+          if [ "$new" != "$CHUNCHEON_IG_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set CHUNCHEON_IG_TOKEN -R "$GITHUB_REPOSITORY" --body "$new" && echo "🔁 시크릿 CHUNCHEON_IG_TOKEN 갱신"; \
+            else echo "⚠️ 새 토큰이 발급됐는데 GH_PAT 가 없어 시크릿을 못 바꿨어요 → 토큰을 다시 받아 CHUNCHEON_IG_TOKEN 에 넣어 주세요"; exit 1; fi
+          fi
+      - name: Threads 토큰 연장
+        env:
+          RUN_THREADS_TOKEN: ${{ secrets.RUN_THREADS_TOKEN }}
+        run: |
+          [ -n "$RUN_THREADS_TOKEN" ] || { echo "RUN_THREADS_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.threads.net/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" --data-urlencode "access_token=$RUN_THREADS_TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ Threads 연장 실패:"; echo "$out" | jq '.error|{code,message}'; exit 1; fi
+          echo "✅ Threads 연장됨 · 남은 일수: $(( $(echo "$out" | jq -r .expires_in) / 86400 ))"
+          new=$(echo "$out" | jq -r .access_token)
+          if [ "$new" != "$RUN_THREADS_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set RUN_THREADS_TOKEN -R "$GITHUB_REPOSITORY" --body "$new" && echo "🔁 시크릿 RUN_THREADS_TOKEN 갱신"; \
+            else echo "⚠️ 새 토큰이 발급됐는데 GH_PAT 가 없어 시크릿을 못 바꿨어요 → Meta 개발자 페이지에서 토큰을 다시 받아 RUN_THREADS_TOKEN 에 넣어 주세요"; exit 1; fi
+          fi
+      - name: 춘천시민 Threads 토큰 연장
+        env:
+          CHUNCHEON_THREADS_TOKEN: ${{ secrets.CHUNCHEON_THREADS_TOKEN }}
+        run: |
+          [ -n "$CHUNCHEON_THREADS_TOKEN" ] || { echo "CHUNCHEON_THREADS_TOKEN 없음 → 건너뜀"; exit 0; }
+          out=$(curl -sS -G "https://graph.threads.net/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" --data-urlencode "access_token=$CHUNCHEON_THREADS_TOKEN")
+          if echo "$out" | jq -e '.error' >/dev/null; then echo "❌ 춘천시민 Threads 연장 실패:"; echo "$out" | jq '.error|{code,message}'; exit 1; fi
+          echo "✅ 춘천시민 Threads 연장됨 · 남은 일수: $(( $(echo "$out" | jq -r .expires_in) / 86400 ))"
+          new=$(echo "$out" | jq -r .access_token)
+          if [ "$new" != "$CHUNCHEON_THREADS_TOKEN" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set CHUNCHEON_THREADS_TOKEN -R "$GITHUB_REPOSITORY" --body "$new" && echo "🔁 시크릿 CHUNCHEON_THREADS_TOKEN 갱신"; \
+            else echo "⚠️ 새 토큰이 발급됐는데 GH_PAT 가 없어 시크릿을 못 바꿨어요 → Meta 개발자 페이지에서 토큰을 다시 받아 CHUNCHEON_THREADS_TOKEN 에 넣어 주세요"; exit 1; fi
+          fi

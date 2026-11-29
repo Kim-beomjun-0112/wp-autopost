@@ -1,0 +1,91 @@
+name: LIFE 글 발행 (life.happylife9004.com)
+
+# happylife9004·FIN 자동화와 별개. 스케줄(하루 5번 발행) + 수동 실행.
+on:
+  schedule:            # GitHub 스케줄은 가끔 건너뛰므로 매시간(KST 08~22시) 확인 → 오늘 몫(08·11·14·17·20시 기준)보다 모자라면 1편 발행
+    - cron: "23 23,0,2,3,5,6,8,9,11,12,13 * * *"   # (사용량 절약) 발행 기준 시각(한국 8·11·14·17·20시)과 그다음 시간 + 22시 마무리 확인
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = 로그인만 확인 / publish = 대기열 맨 앞 글 1편 올리기(기본 임시글) / publish-drafts = 임시글 공개 / update = 올라간 글을 저장소 내용으로 다시 덮어쓰기"
+        type: choice
+        options: [check, publish, publish-drafts, update]
+        default: check
+      slugs:
+        description: "publish-drafts·update 모드에서 대상 글 슬러그(쉼표 구분)"
+        default: ""
+      count:
+        description: "publish 모드에서 한 번에 올릴 글 수(최대 5)"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: life-publish
+  cancel-in-progress: false
+
+jobs:
+  life:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LIFE_WP_URL: ${{ secrets.LIFE_WP_URL }}
+      LIFE_WP_USER: ${{ secrets.LIFE_WP_USER }}
+      LIFE_WP_APP_PASSWORD: ${{ secrets.LIFE_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 로그인 확인
+        if: ${{ inputs.mode == 'check' }}
+        run: python life/publish_life.py --check
+      - name: 오늘 발행할 차례인지 계산
+        id: due
+        run: |
+          H=$(TZ=Asia/Seoul date +%-H); D=$(TZ=Asia/Seoul date +%F)
+          EXP=0; for s in 8 11 14 17 20; do [ "$H" -ge "$s" ] && EXP=$((EXP+1)); done
+          DONE=0; [ -f life/log.csv ] && DONE=$(tr -d '\r' < life/log.csv | grep -c "^$D .*,publish$" || true)
+          Q=$(ls life/queue/*.html 2>/dev/null | wc -l)
+          echo "KST ${H}시, 오늘 몫 $EXP, 오늘 발행 $DONE, 대기 $Q편"
+          if [ "${{ github.event_name }}" = "schedule" ]; then N=$((EXP-DONE)); [ "$N" -lt 0 ] && N=0; else N="${{ inputs.count }}"; fi
+          case "$N" in ''|*[!0-9]*) N=1;; esac
+          [ "$N" -gt 5 ] && N=5; [ "$N" -gt "$Q" ] && N=$Q; [ "$N" -lt 0 ] && N=0
+          echo "올릴 글 ${N}편"
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" -le 0 ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: 한글 폰트·이미지 도구 설치
+        if: ${{ (github.event_name == 'schedule' && steps.due.outputs.go == 'yes') || inputs.mode == 'publish' || inputs.mode == 'update' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install -q pillow
+      - name: 글 발행
+        id: pub
+        if: ${{ (github.event_name == 'schedule' && steps.due.outputs.go == 'yes') || inputs.mode == 'publish' }}
+        run: |
+          N="${{ steps.due.outputs.n }}"; [ -z "$N" ] && N=1; [ "$N" -lt 1 ] && N=1
+          FAIL=0
+          for i in $(seq 1 "$N"); do
+            python life/publish_life.py || { FAIL=1; echo "::warning::${i}번째 발행 실패 — 이미 올라간 글 기록은 저장합니다"; break; }
+            if [ "$i" -lt "$N" ]; then sleep 20; fi
+          done
+          echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+      - name: 글 고쳐 올리기
+        if: ${{ inputs.mode == 'update' }}
+        run: python life/publish_life.py --update "${{ inputs.slugs }}"
+      - name: 임시글 공개
+        if: ${{ inputs.mode == 'publish-drafts' }}
+        run: python life/publish_life.py --publish-drafts "${{ inputs.slugs }}"
+      - name: 기록 저장 (life/ 폴더만)
+        if: ${{ always() && ((github.event_name == 'schedule' && steps.due.outputs.go == 'yes') || inputs.mode == 'publish') }}
+        run: |
+          git config user.name "wp-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add life
+          git diff --cached --quiet || git commit -m "life 발행 기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push -q
+      - name: 발행 실패였다면 실패로 표시
+        if: ${{ always() && steps.pub.outputs.fail == '1' }}
+        run: exit 1

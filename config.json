@@ -1,0 +1,117 @@
+{
+  "site_url": "https://happylife9004.com",
+  "post_status": "publish",
+  "posts_per_run": 1,
+  "adsense": {
+    "client": "ca-pub-9705278233317075",
+    "top_slot": "5549605452",
+    "middle_slot": "5549605452",
+    "bottom_multiplex_slot": "5874355734"
+  },
+  "categories": {
+    "game-guide": {
+      "wp_id": 1496,
+      "label": "미니오락실 공략",
+      "color": "#6C4DE6",
+      "site_name": "미니오락실",
+      "default_cta_url": "https://qjawnsl112.com/",
+      "default_cta_text": "미니오락실에서 바로 플레이하기"
+    },
+    "economy": {
+      "wp_id": 1497,
+      "label": "경제 용어",
+      "color": "#1F7A5A",
+      "site_name": "경제캘린더",
+      "default_cta_url": "https://ec.qjawnsl112.com/",
+      "default_cta_text": "이번 주 경제일정 확인하기",
+      "extra_link": {
+        "text": "오늘의 경제 뉴스는 매일매일e경제에서 카드뉴스로 정리해요.",
+        "link_text": "오늘의 경제 뉴스 보기",
+        "url": "https://eco.happylife9004.com/category/today-economy/"
+      }
+    },
+    "mbti": {
+      "wp_id": 1498,
+      "label": "MBTI",
+      "color": "#E6558F",
+      "site_name": "몽글MBTI",
+      "default_cta_url": "https://mbti.qjawnsl112.com/",
+      "default_cta_text": "내 MBTI 테스트하러 가기"
+    },
+    "word-game": {
+      "archive_slug": "word-game",
+      "label": "끝말잇기 한방단어",
+      "color": "#2F6FDB",
+      "site_name": "전국민 끝말잇기",
+      "default_cta_url": "https://word.qjawnsl112.com/",
+      "default_cta_text": "전국민 끝말잇기 하러 가기"
+    },
+    "cafe": {
+      "wp_id": 1499,
+      "label": "카페 순위",
+      "color": "#8A5A3B",
+      "site_name": "아아뜨아",
+      "default_cta_url": "https://cafe.happylife9004.com/",
+      "default_cta_text": "우리 동네 카페 순위 보러 가기"
+    },
+    "pharmacy": {
+      "wp_id": 1500,
+      "label": "야간, 공휴일 약국",
+      "color": "#2E8B7A",
+      "site_name": "아플지도",
+      "default_cta_url": "https://open.happylife9004.com/",
+      "default_cta_text": "지금 문 연 약국 찾기"
+    },
+    "acupoint": {
+      "wp_id": 1501,
+      "archive_slug": "acupiont",
+      "label": "혈자리 지도",
+      "color": "#B5442E",
+      "site_name": "혈자리 지도",
+      "default_cta_url": "https://hyul.happylife9004.com/",
+      "default_cta_text": "혈자리 지도 바로 보기"
+    },
+    "handwriting-font": {
+      "wp_id": 1502,
+      "label": "손글씨 폰트",
+      "color": "#4A5FC1",
+      "site_name": "글씨공방",
+      "default_cta_url": "https://font.happylife9004.com/",
+      "default_cta_text": "손글씨 폰트 만들어 보기"
+    },
+    "travel": {
+      "wp_id": 1503,
+      "label": "떠날지도",
+      "color": "#1E9E8C",
+      "site_name": "떠날지도",
+      "default_cta_url": "https://koreatripmap.com/",
+      "default_cta_text": "떠날지도에서 여행지 찾기"
+    },
+    "healthy-life": {
+      "wp_id": 20,
+      "label": "건강한 살림",
+      "color": "#5C8A3A"
+    },
+    "money-info": {
+      "wp_id": 29,
+      "label": "알면 돈 되는 정보",
+      "color": "#C98A1F"
+    },
+    "it-info": {
+      "wp_id": 11,
+      "label": "컴퓨터와 핸드폰",
+      "color": "#3B6FA6",
+      "site_name": "전자기기 알려드림",
+      "default_cta_url": "https://cou.qjawnsl112.com/",
+      "default_cta_text": "전자기기 알려드림에서 확인하기"
+    },
+    "festival": {
+      "wp_id": 1056,
+      "archive_slug": "festival",
+      "label": "전국축제",
+      "color": "#D9700E",
+      "social_link_url": "https://fc.qjawnsl112.com/",
+      "social_link_text": "전국 축제 날짜별로 한눈에 보기"
+    }
+  }
+}
