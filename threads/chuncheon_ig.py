@@ -157,10 +157,34 @@ def wait(cid, token, tries=60):
     raise RuntimeError("릴스 처리 시간 초과")
 
 
+def cdn_url(path, mime):
+    """공개 저장소의 대기함 파일을 jsDelivr 주소로 바로 넘긴다(임시 호스팅 사이트가 죽어도 됨). 확인 실패면 None."""
+    import urllib.parse, urllib.request
+    try:
+        path = Path(path).resolve(); root = QUEUE.parent.resolve()
+        sha = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        rel = urllib.parse.quote(path.relative_to(root).as_posix())
+        u = f"https://cdn.jsdelivr.net/gh/Kim-beomjun-0112/wp-autopost@{sha}/{rel}"
+        for k in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=60) as r:
+                    ct = r.headers.get("Content-Type", ""); n = int(r.headers.get("Content-Length") or 0)
+                if ct.startswith(mime) and n == path.stat().st_size:
+                    print("  (호스팅: jsdelivr)")
+                    return u
+                print(f"  (jsdelivr 확인 불일치: {ct} {n})")
+            except Exception as e:
+                print(f"  (jsdelivr 실패: {str(e)[:70]})")
+            time.sleep(5)
+    except Exception as e:
+        print(f"  (jsdelivr 주소 만들기 실패: {str(e)[:70]})")
+    return None
+
+
 def post(d, meta, token, uid):
     import hosting
-    url = hosting.upload(d / "reel.mp4", "video/mp4")
-    cover = hosting.upload(d / "cover.jpg", "image/jpeg")
+    url = cdn_url(d / "reel.mp4", "video/mp4") or hosting.upload(d / "reel.mp4", "video/mp4")
+    cover = cdn_url(d / "cover.jpg", "image/jpeg") or hosting.upload(d / "cover.jpg", "image/jpeg")
     params = {"media_type": "REELS", "video_url": url, "cover_url": cover, "caption": meta["caption"], "share_to_feed": "true", "access_token": token}
     note = ""
     if os.environ.get("CHUNCHEON_AI_LABEL", "1") != "0":
