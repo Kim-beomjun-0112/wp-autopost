@@ -29,3 +29,4 @@ date,time,kind,status,post_id,note
 2026-12-04,09:48,A,error,,"POST https://graph.threads.net/v1.0/me/threads → 400: {""error"":{""message"":""The image format is not supported."",""code"":36001,""type"":""OAuthException"",""e"
 2026-12-04,12:48,A,error,,"POST https://graph.threads.net/v1.0/me/threads → 400: {""error"":{""message"":""The image format is not supported."",""code"":36001,""type"":""OAuthException"",""e"
 2026-12-04,16:48,A,error,,"POST https://graph.threads.net/v1.0/me/threads → 400: {""error"":{""message"":""The image format is not supported."",""code"":36001,""type"":""OAuthException"",""e"
+2026-12-05,09:48,A,error,,"POST https://graph.threads.net/v1.0/me/threads → 400: {""error"":{""message"":""The image format is not supported."",""code"":36001,""type"":""OAuthException"",""e"
