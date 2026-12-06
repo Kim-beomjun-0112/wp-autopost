@@ -6356,6 +6356,25 @@
   "page": "https://run-42195.com/race-detail.html?id=r117"
  },
  {
+  "id": "r398",
+  "title": "2026 유관순 평화 마라톤",
+  "region": "chungcheong",
+  "date": "2026-12-05",
+  "location": "충남 천안시 독립기념관 겨레의 큰마당",
+  "price": "10km 30,000원 · 5km 20,000원",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-17",
+   "end": "2026-11-23"
+  },
+  "applyUrl": null,
+  "description": "천안시체육회와 대전일보사가 주최하는 대회로, 천안 독립기념관 겨레의 큰마당에서 10km와 5km 코스로 진행됩니다. 오전 9시 출발이며 국가유공자는 50% 할인됩니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r398"
+ },
+ {
   "id": "r395",
   "title": "2026 모악트레일런",
   "region": "jeolla",
@@ -6881,6 +6900,27 @@
   "page": "https://run-42195.com/race-detail.html?id=r085"
  },
  {
+  "id": "r399",
+  "title": "2026 금산 송년 무료 초청 마라톤 축제",
+  "region": "chungcheong",
+  "date": "2026-12-19",
+  "location": "충남 금산군 금산세계인삼엑스포주차장",
+  "price": "코스별 5,000원 (완주 시 지역상품권 5,000원 지급)",
+  "courses": [
+   "풀(42.195K)",
+   "20K",
+   "10K",
+   "4K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-24",
+   "end": "2026-12-11"
+  },
+  "applyUrl": "https://mara1080.com/",
+  "description": "전국마라톤협회가 주최하는 송년 마라톤 축제로, 금산세계인삼엑스포주차장에서 풀·20km·10km·4km 코스로 진행됩니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r399"
+ },
+ {
   "id": "r335",
   "title": "제2회 청춘 릴레이 마라톤",
   "region": "seoul",
@@ -7215,6 +7255,25 @@
   "page": "https://run-42195.com/race-detail.html?id=r341"
  },
  {
+  "id": "r400",
+  "title": "2027 런텐 세종 전국 10K 대회",
+  "region": "chungcheong",
+  "date": "2027-02-27",
+  "location": "세종특별자치시 금강 러닝성지",
+  "price": "10km 50,000원 · 5km 40,000원",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-24",
+   "end": "2027-01-31"
+  },
+  "applyUrl": "https://runten.co.kr/",
+  "description": "(주)러닝브레이커와 전국러닝협회가 주최하는 10K 대회로, 세종 금강 러닝성지에서 10km와 5km 코스로 진행됩니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r400"
+ },
+ {
   "id": "r383",
   "title": "희망드림 제24회 동계마라톤대회",
   "region": "seoul",
@@ -7234,6 +7293,27 @@
   "applyUrl": "https://dkrun.co.kr/marathon_application/app2.asp",
   "description": "(사)한국마라톤연맹이 여는 동계 마라톤으로 여의도 한강 물빛광장에서 32km·하프·10km·5km 코스로 진행됩니다. 오전 8시 출발이며 참가비는 공식 홈페이지에서 확인해야 합니다.",
   "page": "https://run-42195.com/race-detail.html?id=r383"
+ },
+ {
+  "id": "r401",
+  "title": "제11회 산불조심한국 서울마라톤",
+  "region": "seoul",
+  "date": "2027-02-28",
+  "location": "서울 강남구 수서 광평교 일원",
+  "price": "풀 60,000원 · 하프 55,000원 · 10km 50,000원 · 6km 40,000원",
+  "courses": [
+   "풀(42.195K)",
+   "하프(21K)",
+   "10K",
+   "6K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-08",
+   "end": "2027-01-31"
+  },
+  "applyUrl": "https://nobulrun.com/",
+  "description": "한국트레일러너연맹이 주최하는 대회로, 수서 광평교에서 풀·하프·10km·6km 코스로 진행됩니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r401"
  },
  {
   "id": "r010",
@@ -7295,6 +7375,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r389"
  },
  {
+  "id": "r402",
+  "title": "제21회 창녕부곡온천마라톤",
+  "region": "gyeongsang",
+  "date": "2027-03-13",
+  "location": "경남 창녕군 창녕스포츠파크 5구장",
+  "price": "하프 40,000원 · 10km 35,000원 · 5km 25,000원 (5km 학생부 15,000원)",
+  "courses": [
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-07",
+   "end": "2027-01-08"
+  },
+  "applyUrl": "https://cngmarathon.co.kr/",
+  "description": "창녕군체육회와 경남신문사가 주최하는 대회로, 창녕스포츠파크 5구장에서 하프·10km·5km 코스로 진행됩니다. 오전 9시 30분 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r402"
+ },
+ {
   "id": "r385",
   "title": "2027 금산 인삼 웰빙 마라톤대회",
   "region": "chungcheong",
@@ -7315,6 +7415,25 @@
   "page": "https://run-42195.com/race-detail.html?id=r385"
  },
  {
+  "id": "r403",
+  "title": "제28회 이천 도자기 마라톤",
+  "region": "gyeonggi",
+  "date": "2027-03-14",
+  "location": "경기 이천시 이천종합운동장",
+  "price": null,
+  "courses": [
+   "하프(21K)",
+   "10K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-23",
+   "end": null
+  },
+  "applyUrl": "https://mara1080.com/",
+  "description": "이천시체육회가 주최하는 대회로, 이천종합운동장에서 하프와 10km 코스로 진행됩니다. 오전 8시 30분 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r403"
+ },
+ {
   "id": "r342",
   "title": "2027 산불예방 남산 우정마라톤",
   "region": "seoul",
@@ -7332,6 +7451,25 @@
   "applyUrl": "http://koreatrail.net/home/main.php?link=event&einc=eindex&csno=20220129141659&opp=20260326180029",
   "description": "한국트레일러너연맹 주관으로 동대입구역 6번 출구에서 09:00에 출발해 남산을 달리는 15km·8km 트레일 대회다. 접수는 2027년 3월 10일까지 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r342"
+ },
+ {
+  "id": "r404",
+  "title": "2027 스틸런 제11회 포항철강마라톤",
+  "region": "gyeongsang",
+  "date": "2027-03-20",
+  "location": "경북 포항시 송도해수욕장 일원",
+  "price": null,
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2027-01-04",
+   "end": "2027-01-31"
+  },
+  "applyUrl": "https://phsteelrun.com/",
+  "description": "경북매일신문이 주최하는 대회로, 포항 송도해수욕장 일원에서 10km와 5km(학생부 포함) 코스로 진행됩니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r404"
  },
  {
   "id": "r204",
@@ -7371,6 +7509,27 @@
   "applyUrl": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
   "description": "영광군민의날 행사와 연계해 2027년 3월 영광스포티움에서 열리는 마라톤으로, 하프·10km·5km 코스에 최대 8,000명을 모집한다. 전국마라톤협회 접수 플랫폼에서 신청을 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r343"
+ },
+ {
+  "id": "r405",
+  "title": "2027 영주소백산마라톤",
+  "region": "gyeongsang",
+  "date": "2027-04-04",
+  "location": "경북 영주시 영주시민운동장",
+  "price": "풀 60,000원 · 하프 50,000원 · 10km 40,000원 · 5km 30,000원",
+  "courses": [
+   "풀(42.195K)",
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-23",
+   "end": "2026-12-31"
+  },
+  "applyUrl": "https://sobaekmarathon.go.kr/",
+  "description": "영주시와 매일신문사가 주최하는 대회로, 영주시민운동장에서 풀·하프·10km·5km 코스로 진행됩니다. 오전 9시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r405"
  },
  {
   "id": "r344",
@@ -7527,6 +7686,25 @@
   "applyUrl": "http://koreatrail.net/home/main.php?link=event&einc=eindex&csno=20150930092416&opp=20260512131700",
   "description": "한국산악마라톤연맹이 지리산 화엄사에서 대원사까지 종주하는 UTMB INDEX·ITRA 인증 트레일 대회로 48K·40K·34K·21K 종목이 있다. 접수는 2027년 4월 30일까지 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r348"
+ },
+ {
+  "id": "r406",
+  "title": "2027 금강울트라마라톤",
+  "region": "chungcheong",
+  "date": "2027-05-22",
+  "location": "세종특별자치시 금강보행교 남단 수변광장",
+  "price": "100km 120,000원 · 50km 80,000원",
+  "courses": [
+   "100K",
+   "50K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-01",
+   "end": "2027-04-30"
+  },
+  "applyUrl": "https://gultra100k.kr/",
+  "description": "금강울트라마라톤 운영본부가 주최하는 울트라마라톤으로, 세종 금강보행교 남단 수변광장에서 100km와 50km 코스로 진행됩니다. 오후 5시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r406"
  },
  {
   "id": "r349",
