@@ -38,3 +38,4 @@ date,time,kind,status,post_id,note
 2026-12-07,12:48,A,error,,"POST https://graph.instagram.com/v21.0/17841436532485436/media → 400: {""error"":{""message"":""The image format is not supported."",""type"":""OAuthException"""
 2026-12-07,13:14,A,error,,"POST https://graph.instagram.com/v21.0/17841436532485436/media → 400: {""error"":{""message"":""The image format is not supported."",""type"":""OAuthException"""
 2026-12-08,09:48,A,error,,"POST https://graph.instagram.com/v21.0/17841436532485436/media → 400: {""error"":{""message"":""The image format is not supported."",""type"":""OAuthException"""
+2026-12-08,12:48,A,error,,"POST https://graph.instagram.com/v21.0/17841436532485436/media → 400: {""error"":{""message"":""The image format is not supported."",""type"":""OAuthException"""
