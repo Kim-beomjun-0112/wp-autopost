@@ -129,20 +129,21 @@ def _swap(obj, old, new):
 
 
 def mode_notice():
-    """상단 고정 문구의 '10월 올영픽' 부분을 날짜 없는 문구로 교체."""
+    """상단 고정 문구의 '10월 올영픽' 부분을 날짜 없는 문구로 교체(위젯 raw 필드만 갱신)."""
     old = "<b>10월 올영픽</b> 리뷰 요약 업데이트"
     new = "올리브영 고르는 법과 어워즈 정리를 계속 올립니다"
     widgets = call("GET", "/widgets?context=edit&per_page=100")
     done = 0
     for w in widgets:
-        if "10월 올영픽" not in json.dumps(w, ensure_ascii=False):
-            continue
         inst = w.get("instance", {})
-        new_inst, cnt = _swap(json.loads(json.dumps(inst)), old, new)
+        raw = inst.get("raw")
+        if not isinstance(raw, dict) or "10월 올영픽" not in json.dumps(raw, ensure_ascii=False):
+            continue
+        new_raw, cnt = _swap(json.loads(json.dumps(raw)), old, new)
         if cnt == 0:
-            new_inst, cnt = _swap(json.loads(json.dumps(inst)), "10월 올영픽", "올리브영 어워즈")
-        r = call("POST", f"/widgets/{w['id']}", {"instance": new_inst})
-        print("widget updated", w["id"], "replaced", cnt, "ok" if r else r)
+            new_raw, cnt = _swap(json.loads(json.dumps(raw)), "10월 올영픽", "올리브영 어워즈")
+        r = call("POST", f"/widgets/{w['id']}", {"instance": {"raw": new_raw}})
+        print("widget updated", w["id"], "replaced", cnt, "result_id", r.get("id") if isinstance(r, dict) else r)
         done += 1
     print("widgets changed:", done)
 
