@@ -99,6 +99,69 @@ def mode_update():
         print("updated", pid, r.get("status"), len(post["content"]))
 
 
+def mode_inspect():
+    """헤더 위젯 중 '10월 올영픽' 문구가 있는 위젯을 찾아 구조만 출력(값 비밀 없음)."""
+    widgets = call("GET", "/widgets?context=edit&per_page=100")
+    for w in widgets:
+        raw = json.dumps(w, ensure_ascii=False)
+        if "올영픽" in raw:
+            inst = w.get("instance", {})
+            print("widget", w.get("id"), "sidebar", w.get("sidebar_id"), "keys", list(inst.keys()))
+            print("instance_raw_keys", list((inst.get("raw") or {}).keys()) if isinstance(inst.get("raw"), dict) else type(inst.get("raw")).__name__)
+            print("snippet", raw[raw.find("올영픽")-120: raw.find("올영픽")+60])
+
+
+def _swap(obj, old, new):
+    n = 0
+    if isinstance(obj, dict):
+        for k in obj:
+            v, c = _swap(obj[k], old, new)
+            obj[k] = v
+            n += c
+    elif isinstance(obj, list):
+        for i in range(len(obj)):
+            v, c = _swap(obj[i], old, new)
+            obj[i] = v
+            n += c
+    elif isinstance(obj, str) and old in obj:
+        return obj.replace(old, new), obj.count(old)
+    return obj, n
+
+
+def mode_notice():
+    """상단 고정 문구의 '10월 올영픽' 부분을 날짜 없는 문구로 교체."""
+    old = "<b>10월 올영픽</b> 리뷰 요약 업데이트"
+    new = "올리브영 고르는 법과 어워즈 정리를 계속 올립니다"
+    widgets = call("GET", "/widgets?context=edit&per_page=100")
+    done = 0
+    for w in widgets:
+        if "10월 올영픽" not in json.dumps(w, ensure_ascii=False):
+            continue
+        inst = w.get("instance", {})
+        new_inst, cnt = _swap(json.loads(json.dumps(inst)), old, new)
+        if cnt == 0:
+            new_inst, cnt = _swap(json.loads(json.dumps(inst)), "10월 올영픽", "올리브영 어워즈")
+        r = call("POST", f"/widgets/{w['id']}", {"instance": new_inst})
+        print("widget updated", w["id"], "replaced", cnt, "ok" if r else r)
+        done += 1
+    print("widgets changed:", done)
+
+
+def mode_olympick():
+    """올영픽 카테고리(7) 빈 섹션을 채우는 글 발행(즉시 공개)."""
+    sys.path.insert(0, HERE)
+    from olympick import OLYMPICK
+    for title, slug, content in OLYMPICK:
+        found = call("GET", "/posts?status=any&slug=" + urllib.parse.quote(slug) + "&_fields=id,status")
+        if found:
+            print("skip (exists)", slug, found[0]["status"])
+            continue
+        excerpt = plain(re.search(r"<p>(.*?)</p>", content, re.S).group(1))[:120]
+        r = call("POST", "/posts", {"title": title, "slug": slug, "content": content, "excerpt": excerpt,
+                                    "categories": [7], "status": "publish", "comment_status": "closed"})
+        print("published", r["id"], title[:40])
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update}[mode]()
+    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update, "inspect": mode_inspect, "notice": mode_notice, "olympick": mode_olympick}[mode]()
