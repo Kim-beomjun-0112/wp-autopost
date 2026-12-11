@@ -162,7 +162,77 @@ def mode_olympick():
                                     "categories": [7], "status": "publish", "comment_status": "closed"})
         print("published", r["id"], title[:40])
 
+COUPANG_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink"
+COUPANG_DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+
+
+def coupang_auth(method, path, query=""):
+    """쿠팡 파트너스 HMAC-SHA256 CEA 서명 헤더."""
+    import hmac, hashlib
+    access = os.environ["COUPANG_ACCESS_KEY"]
+    secret = os.environ["COUPANG_SECRET_KEY"]
+    signed_date = datetime.datetime.now(datetime.timezone.utc).strftime("%y%m%dT%H%M%SZ")
+    message = signed_date + method + path + query
+    sig = hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest()
+    return f"CEA algorithm=HmacSHA256, access-key={access}, signed-date={signed_date}, signature={sig}"
+
+
+def coupang_short_link(keyword):
+    """검색 페이지 URL을 쿠팡 파트너스 추적 단축링크로 변환."""
+    search = "https://www.coupang.com/np/search?q=" + urllib.parse.quote(keyword)
+    body = json.dumps({"coupangUrls": [search]}).encode()
+    req = urllib.request.Request(
+        "https://api-gateway.coupang.com" + COUPANG_PATH, data=body, method="POST",
+        headers={"Content-Type": "application/json",
+                 "Authorization": coupang_auth("POST", COUPANG_PATH)})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        res = json.load(r)
+    return res["data"][0]["shortenUrl"]
+
+
+def coupang_keyword(title):
+    base = title.split(":")[0].split("|")[0].strip()
+    return base[:40] if base else title[:40]
+
+
+def add_coupang_block(content, keyword):
+    """본문 면책 문구 앞에 쿠팡 파트너스 추천 링크 블록을 넣는다. 이미 있으면 None."""
+    if "link.coupang.com" in content:
+        return None
+    link = coupang_short_link(keyword)
+    block = (f'<p><strong>{html.escape(keyword)}</strong> 가격과 구매 옵션은 아래에서 확인할 수 있어요: '
+             f'<a href="{link}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 가격 보기</a></p>'
+             f'<p><small>{COUPANG_DISCLOSURE}</small></p>')
+    m = re.search(r"<p>\s*(※|\*|<small>|<em>)?[^<]*(면책|본 글|참고)", content)
+    if m:
+        return content[:m.start()] + block + content[m.start():]
+    return content + block
+
+
+def mode_coupang():
+    """쿠팡 파트너스 추적링크를 큐 글과 공개·예약 글 본문에 추가. 키가 없으면 안내 후 종료."""
+    if not os.environ.get("COUPANG_ACCESS_KEY") or not os.environ.get("COUPANG_SECRET_KEY"):
+        print("COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 시크릿이 없습니다. 깃허브 저장 후 다시 실행하세요.")
+        sys.exit(1)
+    # 1) 큐 파일 갱신 (update 모드가 덮어써도 링크가 유지되도록)
+    for f in sorted(glob.glob(os.path.join(HERE, "queue", "*.json"))):
+        post = json.load(open(f, encoding="utf-8"))
+        new = add_coupang_block(post["content"], coupang_keyword(post["title"]))
+        if new:
+            post["content"] = new
+            json.dump(post, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print("queue", post["slug"])
+    # 2) 워드프레스에 이미 올라간 공개·예약 글
+    posts = call("GET", "/posts?status=publish,future&per_page=100&_fields=id,title,content")
+    for p in posts:
+        title = plain(p["title"]["rendered"])
+        new = add_coupang_block(p["content"]["raw"] if "raw" in p["content"] else p["content"]["rendered"],
+                                coupang_keyword(title))
+        if new:
+            call("POST", f"/posts/{p['id']}", {"content": new})
+            print("wp", p["id"], title[:40])
+
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update, "inspect": mode_inspect, "notice": mode_notice, "olympick": mode_olympick}[mode]()
+    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update, "inspect": mode_inspect, "notice": mode_notice, "olympick": mode_olympick, "coupang": mode_coupang}[mode]()

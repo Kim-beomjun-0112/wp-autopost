@@ -7,7 +7,7 @@ on:
         required: true
         default: schedule
         type: choice
-        options: [cleanup, excerpt, schedule, update, inspect, notice, olympick]
+        options: [cleanup, excerpt, schedule, update, inspect, notice, olympick, coupang]
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -20,4 +20,6 @@ jobs:
         env:
           RR_WP_USER: ${{ secrets.RR_WP_USER }}
           RR_WP_APP_PASSWORD: ${{ secrets.RR_WP_APP_PASSWORD }}
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
         run: python rr/publish.py "${{ inputs.mode }}"
