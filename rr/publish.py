@@ -185,8 +185,13 @@ def coupang_short_link(keyword):
         "https://api-gateway.coupang.com" + COUPANG_PATH, data=body, method="POST",
         headers={"Content-Type": "application/json",
                  "Authorization": coupang_auth("POST", COUPANG_PATH)})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        res = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            res = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"쿠팡 API 오류 {e.code}: {e.read().decode(errors='replace')[:300]}")
+    if "data" not in res or not res["data"]:
+        raise SystemExit(f"쿠팡 API 응답 이상: {json.dumps(res, ensure_ascii=False)[:300]}")
     return res["data"][0]["shortenUrl"]
 
 
