@@ -7,7 +7,7 @@ on:
         required: true
         default: schedule
         type: choice
-        options: [cleanup, excerpt, schedule, update, inspect, notice, olympick, coupang]
+        options: [cleanup, excerpt, schedule, update, inspect, notice, olympick, coupang, restore, banner]
 jobs:
   run:
     runs-on: ubuntu-latest

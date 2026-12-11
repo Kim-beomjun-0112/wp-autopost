@@ -83,6 +83,11 @@ def mode_schedule():
         }
         r = call("POST", "/posts", body)
         print("scheduled", r["id"], r["date"], post["title"][:40])
+    for step in (mode_coupang, mode_banner):
+        try:
+            step()
+        except (Exception, SystemExit) as e:
+            print("skip", step.__name__, e)
 
 
 def mode_update():
@@ -164,6 +169,7 @@ def mode_olympick():
 
 COUPANG_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink"
 COUPANG_DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+BANNER_RE = re.compile(r'올리브영 고르는 법[^<"\\]*?(?:계속 올립니다|편 공개 중[^<"\\]*)')
 
 
 def coupang_auth(method, path, query=""):
@@ -177,10 +183,10 @@ def coupang_auth(method, path, query=""):
     return f"CEA algorithm=HmacSHA256, access-key={access}, signed-date={signed_date}, signature={sig}"
 
 
-def coupang_short_link(keyword):
-    """검색 페이지 URL을 쿠팡 파트너스 추적 단축링크로 변환."""
-    search = "https://www.coupang.com/np/search?q=" + urllib.parse.quote(keyword)
-    body = json.dumps({"coupangUrls": [search]}).encode()
+def coupang_short_links(keywords):
+    """키워드 목록을 한 번의 API 호출로 추적 단축링크 목록으로 변환 (호출 횟수 제한 때문에 묶어서 요청)."""
+    urls = ["https://www.coupang.com/np/search?q=" + urllib.parse.quote(k) for k in keywords]
+    body = json.dumps({"coupangUrls": urls}).encode()
     req = urllib.request.Request(
         "https://api-gateway.coupang.com" + COUPANG_PATH, data=body, method="POST",
         headers={"Content-Type": "application/json",
@@ -190,9 +196,9 @@ def coupang_short_link(keyword):
             res = json.load(r)
     except urllib.error.HTTPError as e:
         raise SystemExit(f"쿠팡 API 오류 {e.code}: {e.read().decode(errors='replace')[:300]}")
-    if "data" not in res or not res["data"]:
+    if not res.get("data"):
         raise SystemExit(f"쿠팡 API 응답 이상: {json.dumps(res, ensure_ascii=False)[:300]}")
-    return res["data"][0]["shortenUrl"]
+    return [d["shortenUrl"] for d in res["data"]]
 
 
 def coupang_keyword(title):
@@ -200,11 +206,7 @@ def coupang_keyword(title):
     return base[:40] if base else title[:40]
 
 
-def add_coupang_block(content, keyword):
-    """본문 면책 문구 앞에 쿠팡 파트너스 추천 링크 블록을 넣는다. 이미 있으면 None."""
-    if "link.coupang.com" in content:
-        return None
-    link = coupang_short_link(keyword)
+def insert_coupang_block(content, keyword, link):
     block = (f'<p><strong>{html.escape(keyword)}</strong> 가격과 구매 옵션은 아래에서 확인할 수 있어요: '
              f'<a href="{link}" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 가격 보기</a></p>'
              f'<p><small>{COUPANG_DISCLOSURE}</small></p>')
@@ -214,30 +216,52 @@ def add_coupang_block(content, keyword):
     return content + block
 
 
+def mode_restore():
+    """cleanup 때 비공개로 돌린 제품 후기 글을 다시 공개."""
+    ids = json.load(open(os.path.join(HERE, "cleanup_ids.json")))["draft_ids"]
+    for pid in ids:
+        r = call("POST", f"/posts/{pid}", {"status": "publish"})
+        print("restored", pid, r.get("status"))
+
+
 def mode_coupang():
-    """쿠팡 파트너스 추적링크를 큐 글과 공개·예약 글 본문에 추가. 키가 없으면 안내 후 종료."""
+    """공개·예약 글 중 쿠팡 링크가 없는 글에 추적 링크 블록을 추가 (API 호출 1회로 묶어서 처리)."""
     if not os.environ.get("COUPANG_ACCESS_KEY") or not os.environ.get("COUPANG_SECRET_KEY"):
-        print("COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 시크릿이 없습니다. 깃허브 저장 후 다시 실행하세요.")
+        print("COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 시크릿이 없습니다.")
         sys.exit(1)
-    # 1) 큐 파일 갱신 (update 모드가 덮어써도 링크가 유지되도록)
-    for f in sorted(glob.glob(os.path.join(HERE, "queue", "*.json"))):
-        post = json.load(open(f, encoding="utf-8"))
-        new = add_coupang_block(post["content"], coupang_keyword(post["title"]))
-        if new:
-            post["content"] = new
-            json.dump(post, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-            print("queue", post["slug"])
-    # 2) 워드프레스에 이미 올라간 공개·예약 글
-    posts = call("GET", "/posts?status=publish,future&per_page=100&_fields=id,title,content")
-    for p in posts:
-        title = plain(p["title"]["rendered"])
-        new = add_coupang_block(p["content"]["raw"] if "raw" in p["content"] else p["content"]["rendered"],
-                                coupang_keyword(title))
-        if new:
-            call("POST", f"/posts/{p['id']}", {"content": new})
-            print("wp", p["id"], title[:40])
+    posts = call("GET", "/posts?status=publish,future&per_page=100&context=edit&_fields=id,title,content")
+    todo = [p for p in posts if "link.coupang.com" not in p["content"]["raw"]]
+    print("대상 글:", len(todo))
+    if not todo:
+        return
+    keys = [coupang_keyword(plain(p["title"]["raw"] if "raw" in p["title"] else p["title"]["rendered"])) for p in todo]
+    links = coupang_short_links(keys)
+    for p, kw, link in zip(todo, keys, links):
+        new = insert_coupang_block(p["content"]["raw"], kw, link)
+        call("POST", f"/posts/{p['id']}", {"content": new})
+        print("coupang", p["id"], kw[:30])
+
+
+def mode_banner():
+    """상단 안내 문구의 편수를 현재 공개 글 수로 갱신 (위젯 raw만 수정)."""
+    req = urllib.request.Request(BASE + "/posts?status=publish&per_page=1",
+                                 headers={"User-Agent": "rr-autopost/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        total = int(r.headers.get("X-WP-Total", "0"))
+    text = f"올리브영 고르는 법 가이드 {total}편 공개 중 · 어워즈 정리를 계속 올립니다"
+    widgets = call("GET", "/widgets?context=edit&per_page=100")
+    for w in widgets:
+        raw = w.get("instance", {}).get("raw")
+        if not isinstance(raw, dict):
+            continue
+        dumped = json.dumps(raw, ensure_ascii=False)
+        if not BANNER_RE.search(dumped):
+            continue
+        new_raw = json.loads(BANNER_RE.sub(text, dumped))
+        call("POST", f"/widgets/{w['id']}", {"instance": {"raw": new_raw}})
+        print("banner updated", w["id"], text)
 
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update, "inspect": mode_inspect, "notice": mode_notice, "olympick": mode_olympick, "coupang": mode_coupang}[mode]()
+    {"cleanup": mode_cleanup, "excerpt": mode_excerpt, "schedule": mode_schedule, "update": mode_update, "inspect": mode_inspect, "notice": mode_notice, "olympick": mode_olympick, "coupang": mode_coupang, "restore": mode_restore, "banner": mode_banner}[mode]()
