@@ -309,9 +309,43 @@ def build_video(scenes, seed, power=False):
 
 
 # ---------- 업로드 ----------
+def repo_cdn(path, mime):
+    """영상·커버를 저장소에 커밋·푸시한 뒤 jsDelivr 주소로 넘긴다(임시 호스팅 사이트를 인스타가 못 가져갈 때 대비). 실패면 None."""
+    import shutil, urllib.parse, urllib.request
+    try:
+        root = Path(__file__).resolve().parent.parent
+        dst = root / "threads" / "_host" / Path(path).name
+        dst.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(path, dst)
+        g = lambda *a, **k: subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, **k)
+        g("config", "user.name", "wp-autopost-bot"); g("config", "user.email", "actions@users.noreply.github.com")
+        g("add", "-f", str(dst.relative_to(root)))
+        g("commit", "-m", f"릴스 임시 파일 {dst.name}")
+        for _ in range(5):
+            g("pull", "--rebase", "-q")
+            if g("push", "-q").returncode == 0: break
+            time.sleep(4)
+        else:
+            raise RuntimeError("push 실패")
+        sha = g("rev-parse", "HEAD").stdout.strip()
+        u = f"https://cdn.jsdelivr.net/gh/Kim-beomjun-0112/wp-autopost@{sha}/threads/_host/{urllib.parse.quote(dst.name)}"
+        for _ in range(6):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=60) as r:
+                    ct = r.headers.get("Content-Type", ""); n = int(r.headers.get("Content-Length") or 0)
+                if ct.startswith(mime) and n == dst.stat().st_size:
+                    print("  (호스팅: jsdelivr)"); return u
+                print(f"  (jsdelivr 확인 불일치: {ct} {n})")
+            except Exception as e:
+                print(f"  (jsdelivr 실패: {str(e)[:70]})")
+            time.sleep(5)
+    except Exception as e:
+        print(f"  (저장소 호스팅 실패: {str(e)[:70]})")
+    return None
+
+
 def host_video(path):
     import hosting
-    return hosting.upload(path, "video/mp4")
+    return repo_cdn(path, "video/mp4") or hosting.upload(path, "video/mp4")
 
 
 def wait(cid, token, tries=60):
@@ -365,7 +399,8 @@ def main():
         params = {"media_type": "REELS", "video_url": url, "caption": cap, "share_to_feed": "true", "access_token": token}
         try:   # 커버(썸네일): 실패해도 영상 업로드는 계속
             import hosting
-            params["cover_url"] = hosting.upload(build_cover(scenes, now.toordinal() * 10 + n, name), "image/jpeg")
+            cov = build_cover(scenes, now.toordinal() * 10 + n, name)
+            params["cover_url"] = repo_cdn(cov, "image/jpeg") or hosting.upload(cov, "image/jpeg")
         except Exception as e:
             print("커버 생략:", e)
         cid = tp.call("POST", f"{API}/{uid}/media", params)["id"]
