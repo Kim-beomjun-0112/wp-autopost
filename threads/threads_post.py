@@ -165,7 +165,9 @@ def host_temp(path):
     import hosting
     jpg = Path(path).with_suffix(".jpg")
     Image.open(path).convert("RGB").save(jpg, quality=92)
-    return hosting.upload(jpg, "image/jpeg")
+    # 저장소+jsDelivr 우선(임시 호스팅 사이트는 깃허브 서버를 막는 일이 잦음). 이름에 시각·프로세스를 넣어 Threads/인스타 동시 실행 충돌 방지
+    uniq = f"card_{now_kst():%Y%m%d%H%M%S}_{os.getpid()}_{jpg.name}"
+    return hosting.repo_cdn(jpg, "image/jpeg", uniq) or hosting.upload(jpg, "image/jpeg")
 
 
 def post_carousel(pngs, text, reply, token):
