@@ -1,5 +1,38 @@
 [
  {
+  "word": "ADP 민간고용",
+  "define": "ADP 민간고용은 미국 급여 처리 회사 ADP가 집계한 한 달 동안의 민간 일자리 증감이에요. 정부 고용보고서보다 이틀쯤 먼저 나와 고용 분위기를 미리 가늠하는 데 쓰이지만, 정부 숫자와 다를 수 있어요.",
+  "dates": [
+   "2026-12-03"
+  ],
+  "links": [
+   {
+    "date": "2026-12-03",
+    "url": "https://eco.happylife9004.com/economy-20261203-kospi-fed-bitcoin-etf/"
+   }
+  ],
+  "more": [
+   {
+    "title": "ADP 민간고용보고서 뜻과 발표일, 고용지표 미리 보는 법",
+    "url": "https://happylife9004.com/adp-employment-report-meaning-schedule/"
+   }
+  ]
+ },
+ {
+  "word": "bp(베이시스포인트)",
+  "define": "bp는 금리 변화를 말할 때 쓰는 단위로, 1bp는 0.01%포인트예요. 100bp가 1%포인트라서 ‘25bp 인상’은 금리를 0.25%포인트 올린다는 뜻이에요.",
+  "dates": [
+   "2026-12-08"
+  ],
+  "links": [
+   {
+    "date": "2026-12-08",
+    "url": "https://eco.happylife9004.com/economy-20261208-kospi-fomc-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "CME 페드워치",
   "define": "CME 페드워치는 금리 선물 가격으로 계산한, 다음 FOMC에서 금리가 바뀔 확률이에요. 시장 참가자들이 금리를 어떻게 보는지를 확률로 바꿔 보여 주는 값이라, 미래를 맞히는 숫자가 아니라 '시장의 기대'로 읽어야 해요.",
   "dates": [
@@ -75,6 +108,25 @@
   "more": []
  },
  {
+  "word": "JOLTS(구인·이직)",
+  "define": "JOLTS는 미국 노동부가 매달 발표하는 구인·채용·퇴직·해고 통계예요. 기업이 사람을 얼마나 구하는지(구인), 실제로 얼마나 뽑았는지(채용)를 함께 보여 줘서 고용시장의 수요를 살피는 데 쓰여요.",
+  "dates": [
+   "2026-12-02"
+  ],
+  "links": [
+   {
+    "date": "2026-12-02",
+    "url": "https://eco.happylife9004.com/economy-20261202-exports-kospi-bitcoin-etf/"
+   }
+  ],
+  "more": [
+   {
+    "title": "JOLTS(구인·이직보고서) 뜻과 발표일, 연준이 주목하는 이유",
+    "url": "https://happylife9004.com/jolts-job-openings-report-meaning/"
+   }
+  ]
+ },
+ {
   "word": "PCE(개인소비지출) 물가",
   "define": "PCE 물가는 미국 가계가 쓰는 상품과 서비스의 가격이 얼마나 올랐는지 재는 물가지수예요. 소비자가 사는 품목 중심인 CPI와 달리 가계 소비 전체를 넓게 담아, 미국 연준이 물가 목표 2%를 따질 때 기준으로 써요.",
   "dates": [
@@ -122,6 +174,20 @@
    {
     "date": "2026-11-26",
     "url": "https://eco.happylife9004.com/economy-20261126-kospi-plunge-bok-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "10-Q(분기보고서)",
+  "define": "10-Q는 미국 상장사가 분기마다 SEC에 내는 재무 보고서예요. 마지막 분기를 뺀 세 분기마다 내고, 연간 결과는 10-K로 내요.",
+  "dates": [
+   "2026-12-07"
+  ],
+  "links": [
+   {
+    "date": "2026-12-07",
+    "url": "https://eco.happylife9004.com/economy-20261207-nvidia-jobs-fomc-bitcoin/"
    }
   ],
   "more": []
@@ -226,6 +292,20 @@
   ]
  },
  {
+  "word": "내부통제 중대한 미비",
+  "define": "내부통제 중대한 미비(Material Weakness)는 재무보고를 걸러 주는 회사 내부 장치에 구멍이 있어 중요한 오류를 못 잡을 수 있는 상태를 말해요. 장부가 틀렸다는 확정은 아니지만, 믿을 수 있는지 시장이 따져 보게 돼요.",
+  "dates": [
+   "2026-12-09"
+  ],
+  "links": [
+   {
+    "date": "2026-12-09",
+    "url": "https://eco.happylife9004.com/economy-20261209-kospi-nvidia-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "매파",
   "define": "매파(Hawkish)는 물가를 잡기 위해 금리를 올리거나 높게 유지하자는 쪽을 부르는 말이에요. 반대로 금리를 낮춰 경기를 살리자는 쪽은 비둘기파라고 해요.",
   "dates": [
@@ -252,6 +332,25 @@
    }
   ],
   "more": []
+ },
+ {
+  "word": "무역수지",
+  "define": "무역수지는 일정 기간 상품 수출액에서 수입액을 뺀 값이에요. 플러스면 흑자, 마이너스면 적자라고 불러요.",
+  "dates": [
+   "2026-12-01"
+  ],
+  "links": [
+   {
+    "date": "2026-12-01",
+    "url": "https://eco.happylife9004.com/economy-20261201-kospi-exports-bitcoin-etf/"
+   }
+  ],
+  "more": [
+   {
+    "title": "무역수지 뜻과 발표일, 적자·흑자가 시장에 주는 신호",
+    "url": "https://happylife9004.com/trade-balance-meaning-release-schedule/"
+   }
+  ]
  },
  {
   "word": "반대매매",
@@ -587,6 +686,34 @@
   "more": []
  },
  {
+  "word": "양자내성암호(PQC)",
+  "define": "양자내성암호(PQC)는 아주 강력한 양자컴퓨터로도 풀기 어렵게 설계한 새 암호 방식이에요. 지금 쓰는 일부 암호가 먼 미래에 뚫릴 수 있다는 우려 때문에 미리 바꾸자는 표준이에요.",
+  "dates": [
+   "2026-12-04"
+  ],
+  "links": [
+   {
+    "date": "2026-12-04",
+    "url": "https://eco.happylife9004.com/economy-20261204-kospi-jobs-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "엔 캐리 트레이드",
+  "define": "엔 캐리 트레이드(Yen Carry Trade)는 금리가 낮은 엔화를 빌려 금리가 더 높은 다른 나라 자산에 투자하는 거래예요. 싸게 빌린 돈을 이자가 더 높은 곳에 넣어 금리 차이를 얻는 방식이라, 일본 금리가 오르면 빌린 돈의 비용이 커져 거래를 정리하는 움직임이 나올 수 있어요.",
+  "dates": [
+   "2026-12-13"
+  ],
+  "links": [
+   {
+    "date": "2026-12-13",
+    "url": "https://eco.happylife9004.com/economy-20261213-weekly-fed-kospi-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "옵션 만기일",
   "define": "옵션 만기일은 옵션 계약이 끝나 정산되는 날이에요. 한국은 매월 둘째 목요일이고, 11/12가 11월 옵션 만기일이었어요.",
   "dates": [
@@ -626,7 +753,12 @@
     "url": "https://eco.happylife9004.com/economy-20261129-weekly-kospi-bok-bitcoin-etf/"
    }
   ],
-  "more": []
+  "more": [
+   {
+    "title": "FOMC 점도표(Dot Plot) 뜻과 발표 시기, 기준금리 전망과 다른 점",
+    "url": "https://happylife9004.com/fomc-dot-plot-meaning-guide/"
+   }
+  ]
  },
  {
   "word": "조정장",
@@ -662,6 +794,20 @@
   ]
  },
  {
+  "word": "중립금리",
+  "define": "중립금리는 경기를 과열시키지도 식히지도 않는 이론상의 금리 수준이에요. 눈에 보이는 숫자가 아니라 추정치라서, 연준의 장기 금리 전망(점도표의 ‘장기’ 값)을 단서로 삼기도 해요.",
+  "dates": [
+   "2026-12-10"
+  ],
+  "links": [
+   {
+    "date": "2026-12-10",
+    "url": "https://eco.happylife9004.com/economy-20261210-fed-kospi-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "증시안정펀드(증안펀드)",
   "define": "증시안정펀드는 주식시장이 크게 흔들릴 때 금융기관과 유관기관이 함께 돈을 모아 주식을 사들이는 펀드예요. 사려는 사람이 갑자기 사라질 때 '대기 매수자' 역할을 해서 급락을 누그러뜨리려는 장치이고, 2020년 코로나 급락 때도 조성된 적이 있어요.",
   "dates": [
@@ -676,6 +822,34 @@
   "more": []
  },
  {
+  "word": "지수 정기변경(리밸런싱)",
+  "define": "지수 정기변경은 코스피200처럼 대표 종목을 모은 지수의 구성종목을 정해진 때마다 새로 정하는 일이에요. 지수를 따라가는 펀드는 바뀐 종목에 맞춰 사고팔기도 해요.",
+  "dates": [
+   "2026-12-11"
+  ],
+  "links": [
+   {
+    "date": "2026-12-11",
+    "url": "https://eco.happylife9004.com/economy-20261211-us-selloff-kospi-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "지정학적 프리미엄",
+  "define": "지정학적 프리미엄은 전쟁·분쟁 같은 정치적 위험 때문에 원유 같은 원자재 가격에 더 붙는 웃돈을 말해요. 실제 공급이 줄지 않았더라도 \"막힐 수 있다\"는 걱정만으로 가격이 오르기도 하고, 걱정이 줄면 이 웃돈이 빠지면서 가격이 내려가요.",
+  "dates": [
+   "2026-12-12"
+  ],
+  "links": [
+   {
+    "date": "2026-12-12",
+    "url": "https://eco.happylife9004.com/economy-20261212-kospi-oil-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "차익실현",
   "define": "차익실현은 가격이 오른 자산을 팔아서 이익을 확정하는 일이에요. 많은 사람이 한꺼번에 팔면 가격이 내려갈 수 있어요.",
   "dates": [
@@ -685,6 +859,20 @@
    {
     "date": "2026-10-23",
     "url": "https://eco.happylife9004.com/economy-20261023-kospi-nasdaq-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "캐피털콜",
+  "define": "캐피털콜(Capital Call)은 투자자가 약속해 둔 출자금을 필요할 때 실제로 내도록 요청하는 절차예요. 펀드는 약정만 해 두고 투자할 때 나눠서 돈을 받는 경우가 많거든요.",
+  "dates": [
+   "2026-11-30"
+  ],
+  "links": [
+   {
+    "date": "2026-11-30",
+    "url": "https://eco.happylife9004.com/economy-20261130-stabilization-fund-nasdaq-bitcoin-etf/"
    }
   ],
   "more": []
@@ -713,6 +901,20 @@
    {
     "date": "2026-11-22",
     "url": "https://eco.happylife9004.com/economy-20261122-weekly-nasdaq-kospi-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "프로그램 매매",
+  "define": "프로그램 매매는 미리 정한 조건에 따라 컴퓨터가 여러 종목을 한꺼번에 사고파는 거래예요. 사람이 종목을 하나씩 고르는 대신 정해 둔 규칙대로 주식 묶음을 한 번에 주문하기 때문에, 물량이 커지면 지수가 빠르게 움직일 수 있어요.",
+  "dates": [
+   "2026-12-05"
+  ],
+  "links": [
+   {
+    "date": "2026-12-05",
+    "url": "https://eco.happylife9004.com/economy-20261205-kospi-jobs-bitcoin/"
    }
   ],
   "more": []
