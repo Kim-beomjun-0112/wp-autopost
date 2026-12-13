@@ -235,7 +235,9 @@ def mode_coupang():
     if not todo:
         return
     keys = [coupang_keyword(plain(p["title"]["raw"] if "raw" in p["title"] else p["title"]["rendered"])) for p in todo]
-    links = coupang_short_links(keys)
+    links = []
+    for i in range(0, len(keys), 20):  # 쿠팡 API는 한 번에 최대 20개 URL
+        links += coupang_short_links(keys[i:i + 20])
     for p, kw, link in zip(todo, keys, links):
         new = insert_coupang_block(p["content"]["raw"], kw, link)
         call("POST", f"/posts/{p['id']}", {"content": new})
