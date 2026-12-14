@@ -7155,6 +7155,24 @@
   "page": "https://run-42195.com/race-detail.html?id=r381"
  },
  {
+  "id": "r407",
+  "title": "2027 전국마라톤협회 제주 10km 마라톤",
+  "region": "jeju",
+  "date": "2027-01-24",
+  "location": "제주 서귀포시 효돈 축구공원 (예정)",
+  "price": null,
+  "courses": [
+   "10K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "전국마라톤협회가 주최하는 제주 10km 대회로, 서귀포 효돈 일대에서 열릴 예정입니다. 장소는 변경될 수 있어 공식 공지를 확인해야 합니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r407"
+ },
+ {
   "id": "r372",
   "title": "2027 전마협 고흥 누리호 마라톤대회",
   "region": "jeolla",
@@ -7172,6 +7190,25 @@
   "applyUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
   "description": "전국마라톤협회가 주최하는 겨울 대회로, 고흥만 수변노을공원에서 10km와 5km 코스로 열립니다. 오전 9시 출발입니다.",
   "page": "https://run-42195.com/race-detail.html?id=r372"
+ },
+ {
+  "id": "r408",
+  "title": "2027 전마협 청주 무심천 노을 마라톤대회",
+  "region": "chungcheong",
+  "date": "2027-02-20",
+  "location": "충북 청주시 무심천 롤러스케이트장",
+  "price": null,
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "청주 무심천 롤러스케이트장 일원에서 열리는 전국마라톤협회 대회로, 10km와 5km 종목이 운영됩니다. 같은 날 투데이 마라톤대회도 함께 열립니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r408"
  },
  {
   "id": "r382",
@@ -7295,6 +7332,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r383"
  },
  {
+  "id": "r409",
+  "title": "2027 경기수원국제하프마라톤",
+  "region": "gyeonggi",
+  "date": "2027-02-28",
+  "location": "경기 수원시 수원종합운동장",
+  "price": null,
+  "courses": [
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "수원종합운동장에서 열리는 하프마라톤 대회로, 하프·10km·5km 종목이 있습니다. 참가비와 접수 일정은 공식 공지를 확인해야 합니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r409"
+ },
+ {
   "id": "r401",
   "title": "제11회 산불조심한국 서울마라톤",
   "region": "seoul",
@@ -7356,6 +7413,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r384"
  },
  {
+  "id": "r417",
+  "title": "2027 안양천 새봄맞이 마라톤",
+  "region": "seoul",
+  "date": "2027-03-06",
+  "location": "서울 양천구 신정교 하부 영롱이 억새구장",
+  "price": 50000,
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-09",
+   "end": "2027-02-28"
+  },
+  "applyUrl": "https://new-spring.kr/join/register.asp",
+  "description": "(사)국민성공시대가 여는 대회로 안양천 신정교 하부 영롱이 억새구장에서 하프·10km·5km 코스로 진행됩니다. 오전 9시 출발이며 참가비는 코스 구분 없이 5만원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r417"
+ },
+ {
   "id": "r389",
   "title": "2027 부천국제10km로드레이스",
   "region": "gyeonggi",
@@ -7413,6 +7490,26 @@
   "applyUrl": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29/registration/apply",
   "description": "전국마라톤협회가 여는 금산 마라톤으로 금산인삼엑스포주차장에서 하프·10km·5km 코스로 진행됩니다. 오전 9시 출발이며 접수 마감일은 공식 페이지에서 확인해야 합니다.",
   "page": "https://run-42195.com/race-detail.html?id=r385"
+ },
+ {
+  "id": "r410",
+  "title": "2027 부산다대포마라톤",
+  "region": "busan",
+  "date": "2027-03-14",
+  "location": "부산 사하구 다대포해수욕장(다대포해변공원) 일원",
+  "price": null,
+  "courses": [
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-17",
+   "end": null
+  },
+  "applyUrl": "https://dadaeporun.kr/sub/register.php",
+  "description": "부산다대포마라톤조직위가 주최하는 대회로, 다대포해변공원 일대에서 하프·10km·5km 종목으로 열립니다. 오전 9시 출발이며, 접수는 2026년 12월 초에 마감된 것으로 확인됩니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r410"
  },
  {
   "id": "r403",
@@ -7491,6 +7588,87 @@
   "page": "https://run-42195.com/race-detail.html?id=r204"
  },
  {
+  "id": "r413",
+  "title": "2027 제2회 입춘대길 춘천 소양강마라톤대회",
+  "region": "gangwon",
+  "date": "2027-03-27",
+  "location": "강원 춘천시 소양강댐 하류 주차장",
+  "price": null,
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-02",
+   "end": "2027-02-12"
+  },
+  "applyUrl": null,
+  "description": "춘천 소양강댐 하류 주차장 일대에서 열리는 마라톤 대회로, 10km와 5km 종목이 있습니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r413"
+ },
+ {
+  "id": "r412",
+  "title": "제24회 태화강 국제마라톤",
+  "region": "gyeongsang",
+  "date": "2027-03-27",
+  "location": "울산 중구 태화강국가정원 야외공연장",
+  "price": "풀 45,000원 · 하프 40,000원 · 10km 40,000원 · 5km 20,000원",
+  "courses": [
+   "풀(42.195K)",
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2027-01-01",
+   "end": "2027-02-21"
+  },
+  "applyUrl": null,
+  "description": "울산매일신문사가 주최하는 마라톤으로, 태화강국가정원 야외공연장에서 풀·하프·10km·5km 종목으로 열립니다. 오전 8시 20분 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r412"
+ },
+ {
+  "id": "r411",
+  "title": "제12회 김대중 평화 마라톤",
+  "region": "seoul",
+  "date": "2027-03-27",
+  "location": "서울 광진구 뚝섬한강공원 수변무대",
+  "price": 50000,
+  "courses": [
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-01",
+   "end": "2027-03-21"
+  },
+  "applyUrl": "https://kdjrun.kr/join/register.asp",
+  "description": "김대중재단이 주최하는 마라톤으로, 뚝섬한강공원 수변무대에서 하프·10km·5km 종목으로 열립니다. 오전 8시 출발이며 참가비는 종목별 5만원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r411"
+ },
+ {
+  "id": "r414",
+  "title": "제26회 합천벚꽃마라톤",
+  "region": "gyeongsang",
+  "date": "2027-03-28",
+  "location": "경남 합천군 합천공설운동장",
+  "price": null,
+  "courses": [
+   "풀(42.195K)",
+   "하프(21K)",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "합천공설운동장에서 열리는 벚꽃 시즌 마라톤으로, 풀·하프·10km·5km 종목이 운영됩니다. 접수가 12월 초 짧게 열린 것으로 확인되어 공식 공지를 확인해야 합니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r414"
+ },
+ {
   "id": "r343",
   "title": "제3회 영광 광풍 마라톤대회",
   "region": "jeolla",
@@ -7509,6 +7687,27 @@
   "applyUrl": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
   "description": "영광군민의날 행사와 연계해 2027년 3월 영광스포티움에서 열리는 마라톤으로, 하프·10km·5km 코스에 최대 8,000명을 모집한다. 전국마라톤협회 접수 플랫폼에서 신청을 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r343"
+ },
+ {
+  "id": "r415",
+  "title": "2027 장수트레일레이스 Spring with 노스페이스",
+  "region": "jeolla",
+  "date": "2027-04-03",
+  "location": "전북 장수군 장수종합경기장",
+  "price": null,
+  "courses": [
+   "70K",
+   "38K",
+   "20K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-02",
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "장수종합경기장에서 열리는 봄 트레일 대회로, 70km·38km·20km·5km 종목이 운영됩니다. 접수는 선착순입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r415"
  },
  {
   "id": "r405",
@@ -7532,6 +7731,27 @@
   "page": "https://run-42195.com/race-detail.html?id=r405"
  },
  {
+  "id": "r419",
+  "title": "2027 월드런 마라톤 페스타",
+  "region": "chungcheong",
+  "date": "2027-04-10",
+  "location": "충남 금산군 금산세계인삼엑스포광장 일원",
+  "price": "풀 55,000원 · 하프 50,000원 · 10km 50,000원 · 4km 35,000원",
+  "courses": [
+   "풀(42.195K)",
+   "하프(21K)",
+   "10K",
+   "4K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-09",
+   "end": "2027-03-31"
+  },
+  "applyUrl": "https://mara1080.com/event/3dfc6737-6633-40a0-bffb-0d07c69d638a",
+  "description": "전국마라톤협회가 금산세계인삼엑스포광장에서 여는 대회로 풀·하프·10km·4km 코스로 진행됩니다. 오전 8시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r419"
+ },
+ {
   "id": "r344",
   "title": "제23회 청남대울트라마라톤대회",
   "region": "chungcheong",
@@ -7548,6 +7768,26 @@
   "applyUrl": "http://cndu.org",
   "description": "청남대 일원에서 열리는 100km 단일 종목 울트라마라톤으로 4월 10일 14:00에 출발해 다음 날 06:00까지(제한 16시간) 진행한다. 900명 선착순이며 접수는 2027년 1월 1일부터 시작한다.",
   "page": "https://run-42195.com/race-detail.html?id=r344"
+ },
+ {
+  "id": "r418",
+  "title": "제2회 안양천 벚꽃 마라톤 2027",
+  "region": "seoul",
+  "date": "2027-04-11",
+  "location": "서울 양천구 신정교 하부 영롱이 억새구장",
+  "price": 50000,
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-09",
+   "end": "2027-04-04"
+  },
+  "applyUrl": "https://flowerrun.kr/join/register.asp",
+  "description": "안양천 영롱이 억새구장에서 하프·10km·5km 코스로 열리는 봄 대회입니다. 오전 9시 출발이며 참가비는 코스 구분 없이 5만원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r418"
  },
  {
   "id": "r390",
@@ -7665,6 +7905,25 @@
   "applyUrl": "https://soaam.runningdr.co.kr/",
   "description": "(사)소아암환우돕기 조직위가 여는 대회로, 여의도 한강 물빛광장에서 하프·10km·5km와 3km 걷기로 진행됩니다. 오전 8시 출발입니다.",
   "page": "https://run-42195.com/race-detail.html?id=r392"
+ },
+ {
+  "id": "r416",
+  "title": "사바스티안 사웨 2027 세계 신기록 국제 마라톤 축제",
+  "region": "chungcheong",
+  "date": "2027-05-15",
+  "location": "충남 금산군 금산세계인삼엑스포광장",
+  "price": null,
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": null,
+  "description": "금산세계인삼엑스포광장에서 열리는 마라톤 축제로, 10km와 5km 종목이 운영됩니다. 참가비와 접수 일정은 공식 공지를 확인해야 합니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r416"
  },
  {
   "id": "r348",
