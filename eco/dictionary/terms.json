@@ -226,6 +226,20 @@
   "more": []
  },
  {
+  "word": "고용률",
+  "define": "고용률은 15세 이상 인구 중 취업자가 차지하는 비율이에요. 일하는 사람 수를 일할 수 있는 나이의 인구 전체로 나눈 값이라 인구가 변해도 일자리 상황을 비교하기 쉬워요.",
+  "dates": [
+   "2026-12-17"
+  ],
+  "links": [
+   {
+    "date": "2026-12-17",
+    "url": "https://eco.happylife9004.com/economy-20261217-kospi-jobs-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "근원 CPI",
   "define": "근원 CPI는 가격이 크게 오르내리는 식품과 에너지를 뺀 소비자물가지수예요. 물가의 기본 흐름을 보려고 헤드라인 CPI와 함께 챙겨 봐요.",
   "dates": [
@@ -301,6 +315,20 @@
    {
     "date": "2026-12-09",
     "url": "https://eco.happylife9004.com/economy-20261209-kospi-nvidia-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "내외 금리차",
+  "define": "내외 금리차(Interest Rate Differential)는 한 나라의 금리와 다른 나라 금리 사이의 차이를 말해요. 돈은 이자를 더 주는 쪽으로 움직이려는 성질이 있어서, 금리 차이가 커지거나 줄면 환율과 투자 자금 흐름이 달라질 수 있어요.",
+  "dates": [
+   "2026-12-19"
+  ],
+  "links": [
+   {
+    "date": "2026-12-19",
+    "url": "https://eco.happylife9004.com/economy-20261219-kospi-boj-bitcoin-etf/"
    }
   ],
   "more": []
@@ -489,6 +517,20 @@
   "more": []
  },
  {
+  "word": "산타랠리",
+  "define": "산타랠리(Santa Claus Rally)는 크리스마스 전후부터 새해 초까지 주가가 오르는 경향을 부르는 말이에요. 이 시기에 주가가 오른 해가 많아 붙은 이름이지만, 매년 나타나는 것은 아니라서 규칙이 아니라 '경향'으로 봐야 해요.",
+  "dates": [
+   "2026-12-20"
+  ],
+  "links": [
+   {
+    "date": "2026-12-20",
+    "url": "https://eco.happylife9004.com/economy-20261220-weekly-kospi-rates-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "생산자물가지수(PPI)",
   "define": "생산자물가지수(PPI)는 생산자가 기업에 공급하는 상품·서비스의 가격 변동을 보여 주는 지수예요. 소비자물가가 우리가 가게에서 내는 가격이라면, 생산자물가는 공장·도매 단계의 가격이라 소비자물가 흐름을 가늠하는 단서로 자주 쓰여요.",
   "dates": [
@@ -616,6 +658,20 @@
   "more": []
  },
  {
+  "word": "수출통제",
+  "define": "수출통제(Export Controls)는 국가안보 등을 이유로 특정 물품·기술을 수출할 때 정부 허가를 받게 하는 제도예요. 허가를 받으면 팔 수 있고, 못 받으면 팔 수 없어요.",
+  "dates": [
+   "2026-12-14"
+  ],
+  "links": [
+   {
+    "date": "2026-12-14",
+    "url": "https://eco.happylife9004.com/economy-20261214-kospi-uschina-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "순매도",
   "define": "순매도는 일정 기간 동안 판 금액이 산 금액보다 많은 상태를 말해요. 외국인·기관·개인처럼 투자자 무리별로 계산하는데, 산 돈이 더 많으면 반대로 순매수라고 해요.",
   "dates": [
@@ -700,6 +756,20 @@
   "more": []
  },
  {
+  "word": "어닝 서프라이즈",
+  "define": "어닝 서프라이즈(Earnings Surprise)는 기업 실적이 시장 예상치(컨센서스)보다 좋게 나오는 것을 말해요. 반대로 예상보다 나쁘면 어닝 쇼크라고 불러요.",
+  "dates": [
+   "2026-12-18"
+  ],
+  "links": [
+   {
+    "date": "2026-12-18",
+    "url": "https://eco.happylife9004.com/economy-20261218-kospi-chips-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "엔 캐리 트레이드",
   "define": "엔 캐리 트레이드(Yen Carry Trade)는 금리가 낮은 엔화를 빌려 금리가 더 높은 다른 나라 자산에 투자하는 거래예요. 싸게 빌린 돈을 이자가 더 높은 곳에 넣어 금리 차이를 얻는 방식이라, 일본 금리가 오르면 빌린 돈의 비용이 커져 거래를 정리하는 움직임이 나올 수 있어요.",
   "dates": [
@@ -709,6 +779,20 @@
    {
     "date": "2026-12-13",
     "url": "https://eco.happylife9004.com/economy-20261213-weekly-fed-kospi-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "예금금리",
+  "define": "예금금리(Deposit Facility Rate)는 유로존 은행이 남는 돈을 ECB에 하룻밤 맡길 때 받는 금리로, ECB가 기준으로 삼는 정책금리예요. 미국은 기준금리, 영국은 Bank Rate처럼 나라마다 이름이 달라요.",
+  "dates": [
+   "2026-12-15"
+  ],
+  "links": [
+   {
+    "date": "2026-12-15",
+    "url": "https://eco.happylife9004.com/economy-20261215-kospi-rates-bitcoin/"
    }
   ],
   "more": []
@@ -737,6 +821,20 @@
    {
     "date": "2026-10-26",
     "url": "https://eco.happylife9004.com/economy-20261026-oil-fomc-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "장단기 금리 역전",
+  "define": "장단기 금리 역전은 만기가 짧은 채권 금리가 긴 채권 금리보다 높아진 상태예요. 보통은 오래 빌려줄수록 이자를 더 받는데, 그 순서가 뒤집힌 거예요.",
+  "dates": [
+   "2026-12-16"
+  ],
+  "links": [
+   {
+    "date": "2026-12-16",
+    "url": "https://eco.happylife9004.com/economy-20261216-kospi-yield-inversion-bitcoin/"
    }
   ],
   "more": []
