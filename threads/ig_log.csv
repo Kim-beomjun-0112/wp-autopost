@@ -58,3 +58,4 @@ date,time,kind,status,post_id,note
 2026-12-18,09:50,A,error,,"POST https://graph.instagram.com/v21.0/17841436532485436/media → 400: {""error"":{""message"":""The image format is not supported."",""type"":""OAuthException"""
 2026-12-18,11:14,A,posted,18224885269349516,
 2026-12-20,09:49,A,posted,18123057950046572,
+2026-12-22,09:50,A,posted,18123202552796840,
