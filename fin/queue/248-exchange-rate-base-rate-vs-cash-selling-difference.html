@@ -1,0 +1,130 @@
+---
+title: 매매기준율 현찰 환율 차이, 살 때·팔 때 달라지는 이유와 스프레드 계산표
+slug: exchange-rate-base-rate-vs-cash-selling-difference
+keyword: 매매기준율 현찰 환율 차이
+description: 매매기준율 현찰 환율 차이를 전신환 개념과 살 때·팔 때 스프레드 예시표로 쉽게 정리했습니다. 우대율 적용 원리도 확인하세요.
+---
+<p>환율 화면을 보면 같은 날, 같은 달러인데 숫자가 서너 개씩 나옵니다. 이 매매기준율 현찰 환율 차이를 모르면 환전할 때 내가 얼마를 더 내는지 계산할 수가 없어요. 오늘은 그 숫자들이 각각 무슨 뜻인지부터 차근차근 풀어보겠습니다.</p>
+<p>결론부터 말하면 <strong class="hl">매매기준율은 중간값이고, 현찰을 살 때는 그보다 높게, 팔 때는 그보다 낮게 환율이 붙습니다</strong>. 그 사이의 간격이 은행의 몫인 스프레드이고, 실물 지폐를 다루는 현찰이 계좌 간 이동인 전신환보다 간격이 큰 것이 보통이에요.</p>
+<p>이 글에서는 매매기준율과 전신환·현찰의 개념, 살 때·팔 때 환율이 갈리는 이유, 가정 숫자로 계산한 스프레드 예시표, 환전 전에 확인할 점을 정리했습니다. 매매기준율 현찰 환율 차이가 헷갈렸던 분이라면 끝까지 확인해 보세요.</p>
+
+<!-- 광고 위치 (본문 상단) -->
+
+<div style="background:#fff8f2; border:2px solid #ff9244; border-radius:12px; padding:20px; margin:25px 0;">
+<p style="margin:0 0 10px; font-size:18px; font-weight:bold; color:#2c3e50;">📍 3초 핵심 요약</p>
+<ul style="margin:0; padding-left:20px; line-height:1.9;">
+<li><strong>매매기준율:</strong> 외환시장 거래를 가중평균한 <strong>기준 환율</strong>(고객이 실제 거래하는 값이 아님)</li>
+<li><strong>살 때:</strong> 기준율 <strong>+ 스프레드</strong> / <strong>팔 때:</strong> 기준율 <strong>− 스프레드</strong></li>
+<li><strong>현찰 vs 전신환:</strong> 실물 지폐를 다루는 현찰의 스프레드가 보통 더 큼</li>
+<li><strong>매매기준율 현찰 환율 차이 핵심:</strong> 우대율은 환율이 아니라 <strong>스프레드</strong>만 깎아줌</li>
+</ul>
+</div>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">매매기준율이란? 은행 화면의 숫자들이 갈리는 출발점</h3>
+<p>서울외국환중개는 매매기준율을 당일 외국환중개회사를 통해 거래된 미국 달러 등의 현물환 거래량과 거래환율을 가중평균해 산출한다고 안내합니다. 쉽게 말해 <strong class="hl">은행끼리 거래한 가격을 거래량으로 평균낸 값</strong>이라서, 특정 순간의 호가가 아니라 하루의 거래를 대표하는 숫자예요.</p>
+<p>이 값은 서울외국환중개 외환거래중개망 등을 통해 고시되고, 고시 시간은 익영업일 오전 8시 30분으로 안내되어 있습니다. 즉 매매기준율 현찰 환율 차이를 이야기할 때 가장 먼저 짚을 점은, 매매기준율이 '은행 창구에서 내가 적용받는 환율'이 아니라 '그 계산의 출발점'이라는 사실입니다.</p>
+<p>한국은행 강연 자료에서도 은행 간 시장에서 결정된 환율을 기준으로 은행이 스프레드, 즉 마진을 붙여 고객에게 가격을 제시한다고 설명합니다. 그래서 같은 날이어도 은행 앱에 뜨는 살 때·팔 때 환율이 서로 다른 거예요.</p>
+
+<!-- 광고 위치 (본문 중간) -->
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">현찰 살 때·팔 때 환율과 전신환, 용어를 표로 정리</h3>
+<p>은행 환율 조회 화면에는 보통 매매기준율과 함께 현찰 살 때, 현찰 팔 때, 송금 보낼 때, 송금 받을 때 같은 항목이 나란히 나옵니다. 여기서 '살 때·팔 때'는 은행이 아니라 <strong class="hl">고객 기준</strong>이라는 점이 중요해요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">용어</th><th style="border:1px solid #ddd; padding:10px;">뜻</th><th style="border:1px solid #ddd; padding:10px;">기준율 대비</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>매매기준율</strong></td><td style="border:1px solid #ddd; padding:10px;">시장 거래를 가중평균한 기준 환율</td><td style="border:1px solid #ddd; padding:10px;">기준(0)</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>현찰 살 때</strong></td><td style="border:1px solid #ddd; padding:10px;">내가 원화로 외화 지폐를 살 때 적용</td><td style="border:1px solid #ddd; padding:10px;">기준율보다 <strong>높음</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>현찰 팔 때</strong></td><td style="border:1px solid #ddd; padding:10px;">내가 외화 지폐를 원화로 바꿀 때 적용</td><td style="border:1px solid #ddd; padding:10px;">기준율보다 <strong>낮음</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>전신환(송금)</strong></td><td style="border:1px solid #ddd; padding:10px;">해외송금·외화예금처럼 장부로 옮기는 거래</td><td style="border:1px solid #ddd; padding:10px;">기준율에 비교적 <strong>작은</strong> 스프레드</td></tr>
+</tbody>
+</table>
+
+<p>신한은행 금융 정보 페이지는 고객이 외화를 살 때는 매매기준율보다 높은 환율이, 팔 때는 낮은 환율이 적용되며 그 차이가 은행의 환전 수익이자 고객의 환전 비용이라고 설명합니다. 또 현찰은 보관·운송 비용이 들어 스프레드가 전신환보다 크다고 안내해요.</p>
+<p>전신환은 실물 이동 없이 장부상으로 처리되는 거래입니다. 그래서 같은 은행, 같은 날이라도 현찰 환율과 송금 환율은 다르게 고시됩니다. 매매기준율 현찰 환율 차이가 생기는 가장 큰 이유가 바로 이 거래 방식의 차이예요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">매매기준율 현찰 스프레드 계산, 가정 숫자로 따라 하기</h3>
+<p>아래 숫자는 이해를 돕기 위한 <strong class="hl">가정</strong>입니다. 실제 오늘 환율이나 특정 은행의 스프레드가 아니니 그대로 믿지 마세요. 매매기준율을 <strong>1,400원</strong>, 현찰 스프레드를 <strong>1.75%</strong>(살 때·팔 때 각각)라고 두겠습니다.</p>
+<p>스프레드 금액은 1,400원 × 1.75% = <strong>24.5원</strong>입니다. 그러면 우대가 없을 때 현찰 살 때는 1,400 + 24.5 = 1,424.5원, 팔 때는 1,400 − 24.5 = 1,375.5원이에요. <strong class="hl">우대율은 이 24.5원에만 적용</strong>됩니다.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">우대율</th><th style="border:1px solid #ddd; padding:10px;">현찰 살 때 환율</th><th style="border:1px solid #ddd; padding:10px;">1,000달러 살 때 비용</th><th style="border:1px solid #ddd; padding:10px;">현찰 팔 때 환율</th><th style="border:1px solid #ddd; padding:10px;">1,000달러 팔 때 수령액</th><th style="border:1px solid #ddd; padding:10px;">샀다 바로 팔면 손실</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">0%</td><td style="border:1px solid #ddd; padding:10px;">1,424.5원</td><td style="border:1px solid #ddd; padding:10px;">1,424,500원</td><td style="border:1px solid #ddd; padding:10px;">1,375.5원</td><td style="border:1px solid #ddd; padding:10px;">1,375,500원</td><td style="border:1px solid #ddd; padding:10px;"><strong>49,000원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">50%</td><td style="border:1px solid #ddd; padding:10px;">1,412.25원</td><td style="border:1px solid #ddd; padding:10px;">1,412,250원</td><td style="border:1px solid #ddd; padding:10px;">1,387.75원</td><td style="border:1px solid #ddd; padding:10px;">1,387,750원</td><td style="border:1px solid #ddd; padding:10px;"><strong>24,500원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">70%</td><td style="border:1px solid #ddd; padding:10px;">1,407.35원</td><td style="border:1px solid #ddd; padding:10px;">1,407,350원</td><td style="border:1px solid #ddd; padding:10px;">1,392.65원</td><td style="border:1px solid #ddd; padding:10px;">1,392,650원</td><td style="border:1px solid #ddd; padding:10px;"><strong>14,700원</strong></td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">90%</td><td style="border:1px solid #ddd; padding:10px;">1,402.45원</td><td style="border:1px solid #ddd; padding:10px;">1,402,450원</td><td style="border:1px solid #ddd; padding:10px;">1,397.55원</td><td style="border:1px solid #ddd; padding:10px;">1,397,550원</td><td style="border:1px solid #ddd; padding:10px;"><strong>4,900원</strong></td></tr>
+</tbody>
+</table>
+
+<p>표에서 보듯 1,000달러를 샀다가 환율 변동 없이 바로 되팔면 우대가 없을 때 4만 9천 원이 사라집니다. 이게 <strong class="hl">환율 변동 없이도 왕복 비용이 생긴다</strong>는 뜻이고, 매매기준율 현찰 환율 차이가 실제 돈으로 나타나는 모습이에요.</p>
+<p>이어서 같은 가정에서 전신환 스프레드를 0.9%로 두고 현찰과 비교해 보겠습니다. 이 0.9%도 설명을 위한 가정일 뿐이에요.</p>
+<table style="width:100%; border-collapse:collapse; margin:15px 0; text-align:center;">
+<thead>
+<tr style="background:#f4f6f8;"><th style="border:1px solid #ddd; padding:10px;">구분(가정)</th><th style="border:1px solid #ddd; padding:10px;">스프레드</th><th style="border:1px solid #ddd; padding:10px;">살 때 환율</th><th style="border:1px solid #ddd; padding:10px;">1,000달러 비용</th><th style="border:1px solid #ddd; padding:10px;">팔 때 환율</th><th style="border:1px solid #ddd; padding:10px;">1,000달러 수령액</th></tr>
+</thead>
+<tbody>
+<tr><td style="border:1px solid #ddd; padding:10px;">현찰(우대 없음)</td><td style="border:1px solid #ddd; padding:10px;">1.75% (24.5원)</td><td style="border:1px solid #ddd; padding:10px;">1,424.5원</td><td style="border:1px solid #ddd; padding:10px;">1,424,500원</td><td style="border:1px solid #ddd; padding:10px;">1,375.5원</td><td style="border:1px solid #ddd; padding:10px;">1,375,500원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;">전신환(우대 없음)</td><td style="border:1px solid #ddd; padding:10px;">0.9% (12.6원)</td><td style="border:1px solid #ddd; padding:10px;">1,412.6원</td><td style="border:1px solid #ddd; padding:10px;">1,412,600원</td><td style="border:1px solid #ddd; padding:10px;">1,387.4원</td><td style="border:1px solid #ddd; padding:10px;">1,387,400원</td></tr>
+<tr><td style="border:1px solid #ddd; padding:10px;"><strong>차이</strong></td><td style="border:1px solid #ddd; padding:10px;"></td><td style="border:1px solid #ddd; padding:10px;"><strong>11.9원</strong></td><td style="border:1px solid #ddd; padding:10px;"><strong>11,900원</strong></td><td style="border:1px solid #ddd; padding:10px;"><strong>11.9원</strong></td><td style="border:1px solid #ddd; padding:10px;"><strong>11,900원</strong></td></tr>
+</tbody>
+</table>
+
+<p>같은 1,000달러라도 매매기준율 현찰 환율 차이에 따라 <strong class="hl">현찰이냐 전신환이냐에 따라 1만 원 넘게</strong> 달라지는 셈입니다. 다만 해외송금은 별도 송금수수료나 전신료가 붙을 수 있어, 환율만으로 유불리를 단정할 수는 없어요.</p>
+
+<h3 style="color: #2c3e50; border-left: 5px solid #ff9244; padding-left: 10px; margin-top: 35px; margin-bottom: 15px; font-weight: bold; font-size: 20px;">환전 전에 매매기준율 현찰 환율 차이를 확인하는 순서</h3>
+<p>매매기준율 현찰 환율 차이의 개념을 알았다면 이제 실제로 환율을 볼 때 확인할 순서를 정리해 보겠습니다. 어렵지 않게 세 단계면 충분해요.</p>
+<ol>
+<li><strong>매매기준율 확인:</strong> 서울외국환중개나 은행 환율 화면에서 기준이 되는 값부터 봅니다. 은행 환율은 하루 중 여러 번 바뀔 수 있으니 <strong class="hl">조회 시각</strong>도 함께 확인하세요.</li>
+<li><strong>적용 환율과 스프레드 계산:</strong> 내가 쓸 환율(현찰 살 때 등)에서 매매기준율을 뺀 값이 스프레드입니다. 그 값을 기준율로 나누면 비율이 나와요.</li>
+<li><strong>우대율 적용 방식 확인:</strong> 우대율이 현찰·전신환에 똑같이 적용되는지, 최대 우대율이 얼마인지 <strong class="hl">은행별 안내</strong>를 확인합니다.</li>
+</ol>
+<p>한 가지 더, 환율 숫자만 비교하지 말고 총비용으로 보는 습관이 좋습니다. 현찰은 수령 장소나 한도, 송금은 수수료까지 포함해야 실제 부담이 보이거든요.</p>
+<p>정리하면 매매기준율 현찰 환율 차이는 '기준율이 같아도 거래 방식에 따라 스프레드가 달라서 생긴다'는 한 문장으로 요약됩니다. 환율이 오르고 내리는 방향과는 별개로, 이 간격은 환전할 때마다 확정적으로 발생하는 비용이에요.</p>
+
+<!-- 광고 위치 (본문 하단) -->
+
+<div style="margin:30px 0; padding:20px; background:#fff8f2; border:1px solid #ffd9bd; border-radius:12px;">
+<p style="margin:0 0 12px; font-weight:bold; color:#2c3e50;">🔎 함께 보면 좋은 사이트</p>
+<div style="display:flex; flex-wrap:wrap; gap:10px;">
+<a href="https://ec.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">경제 캘린더 · 환율·금리 일정 →</a>
+<a href="https://ipo.qjawnsl112.com" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">공모주 캘린더 · 투자 일정 →</a>
+<a href="https://total.qjawnsl112.com/rich/" target="_blank" rel="noopener" style="display:inline-block; padding:12px 18px; background:#ff9244; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">돈이 보이는 사이트 모음 →</a>
+</div>
+</div>
+
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/dollar-exchange-timing-split/">달러 환전 시기 환율, 분할 환전과 수수료·우대율 계산표</a></p>
+<p>▶ [함께 보면 좋은 글] <a href="https://fin.happylife9004.com/overseas-card-exchange-fee-usd/">해외결제 환전 수수료 비교, 카드·현금·DCC 100만 원 계산표</a></p>
+
+<div style="background:#f9fafb; border:1px solid #e3e6ea; border-radius:12px; padding:20px; margin:30px 0;">
+<p style="margin:0 0 15px; font-size:18px; font-weight:bold; color:#2c3e50;">❓ 자주 묻는 질문 (Q&amp;A)</p>
+
+<p style="margin:0 0 4px;"><strong>Q1. 매매기준율 현찰 환율 차이가 있다면 기준율로는 환전할 수 없나요?</strong></p>
+<p style="margin:0 0 15px;">A1. 일반 고객이 은행 창구에서 매매기준율 그대로 거래하는 경우는 드뭅니다. 매매기준율은 기준 값이고, 실제 거래에는 스프레드가 더해지거나 빠져요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q2. 현찰 살 때와 팔 때 환율은 왜 다른가요?</strong></p>
+<p style="margin:0 0 15px;">A2. 은행이 외화를 사고파는 가격 차이가 곧 마진이기 때문입니다. 고객이 살 때는 기준율보다 높게, 팔 때는 낮게 적용되는 것이 일반적이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q3. 전신환 환율은 현찰보다 항상 유리한가요?</strong></p>
+<p style="margin:0 0 15px;">A3. 환율만 보면 스프레드가 작은 경우가 많지만, 해외송금은 송금수수료·전신료 같은 별도 비용이 붙을 수 있어 총비용으로 비교해야 합니다.</p>
+
+<p style="margin:0 0 4px;"><strong>Q4. 우대율 90%면 환율이 90% 깎이나요?</strong></p>
+<p style="margin:0 0 15px;">A4. 아닙니다. 우대율은 환율이 아니라 스프레드에만 적용됩니다. 위 가정에서는 24.5원의 스프레드가 90% 줄어 2.45원만 남는 식이에요.</p>
+
+<p style="margin:0 0 4px;"><strong>Q5. 매매기준율은 어디서 확인하나요?</strong></p>
+<p style="margin:0 0 0px;">A5. 서울외국환중개 사이트의 매매기준율 표와 각 은행 환율 조회 화면에서 볼 수 있습니다. 은행 화면은 시각에 따라 달라질 수 있으니 조회 시각을 확인하세요.</p>
+</div>
+
+<div style="background:#f4f6f8; border-radius:8px; padding:15px; margin:25px 0; font-size:14px; line-height:1.7;">
+<strong>출처 및 안내</strong> (2026.12.26 확인)<br>
+· 매매기준율 산출·고시 방법: <a href="http://www.smbs.biz/Company/Buss_3_1.jsp" target="_blank" rel="noopener">서울외국환중개 환율고시 안내</a><br>
+· 스프레드·현찰·전신환 개념: <a href="https://solgit.shinhan.com/sc26090605.html" target="_blank" rel="noopener">신한 SOL 금융 정보(환율 우대받는 법)</a><br>
+· 은행 간 환율과 스프레드 설명: <a href="https://www.bok.or.kr/portal/bbs/B0000217/view.do?menuNo=200144&amp;nttId=10098570" target="_blank" rel="noopener">한국은행 강연 자료(환율과 외환시장에 대한 이해)</a><br>
+· 본문의 1,400원·1.75%·0.9% 등은 설명용 가정이며 실제 환율이나 특정 은행의 스프레드가 아닙니다. 실제 적용 환율은 은행·시각·상품마다 다릅니다.<br>
+· 이 글은 개념과 계산 예시를 담은 정보 제공 글이며 투자·환전 권유가 아닙니다.
+</div>
+
+<p>정리하면 매매기준율 현찰 환율 차이는 '기준율은 하나, 내가 쓰는 환율은 거래 방식에 따라 여러 개'라는 구조에서 나옵니다. 환전하기 전에 기준율과 적용 환율의 간격만 계산해 봐도 비용이 훨씬 또렷하게 보여요.</p>
+<p>궁금한 점은 댓글로 남겨주시면 답변드릴게요!</p>
