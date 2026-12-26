@@ -66,6 +66,20 @@
   ]
  },
  {
+  "word": "ETF 순유출입",
+  "define": "ETF 순유출입(ETF Net Flows)은 ETF에 들어온 돈과 빠져나간 돈의 차이를 합친 값이에요. 순유입이면 들어온 돈이 더 많고, 순유출이면 빠져나간 돈이 더 많다는 뜻이에요.",
+  "dates": [
+   "2026-12-22"
+  ],
+  "links": [
+   {
+    "date": "2026-12-22",
+    "url": "https://eco.happylife9004.com/economy-20261222-kospi-exports-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "FOMC 의사록",
   "define": "FOMC 의사록은 미국 연준의 통화정책회의에서 위원들이 나눈 논의를 정리한 기록으로, 회의가 끝나고 약 3주 뒤에 공개돼요. 금리를 왜 그렇게 정했는지, 위원들 생각이 어땠는지 엿볼 수 있어서 시장이 주목해요.",
   "dates": [
@@ -273,6 +287,34 @@
   "more": []
  },
  {
+  "word": "기대인플레이션",
+  "define": "기대인플레이션(Inflation Expectations)은 사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는지를 나타낸 값이에요. 많은 사람이 물가가 오를 거라고 생각하면 가격과 임금을 정할 때도 그 생각이 반영될 수 있어서 중앙은행이 따로 살펴봐요.",
+  "dates": [
+   "2026-12-21"
+  ],
+  "links": [
+   {
+    "date": "2026-12-21",
+    "url": "https://eco.happylife9004.com/economy-20261221-korea-us-summit-sentiment-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "기업경기실사지수(BSI)",
+  "define": "기업경기실사지수(BSI, Business Survey Index)는 기업이 느끼는 경기를 설문으로 물어 숫자로 만든 지표예요. 경기가 좋아질 것이라는 기업이 많으면 100보다 높고, 나빠질 것이라는 기업이 많으면 100보다 낮아요.",
+  "dates": [
+   "2026-12-27"
+  ],
+  "links": [
+   {
+    "date": "2026-12-27",
+    "url": "https://eco.happylife9004.com/economy-20261227-weekly-chip-export-pce-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "기저효과",
   "define": "기저효과는 비교 대상이 되는 시점의 수준 때문에 증감률이 실제보다 크거나 작아 보이는 현상이에요. 작년 같은 달 값이 높았다면 올해 증가율이 낮게 나오고, 반대로 낮았다면 높게 나오기 쉬워요.",
   "dates": [
@@ -390,6 +432,20 @@
    {
     "date": "2026-11-09",
     "url": "https://eco.happylife9004.com/economy-20261109-margin-cpi-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "배당락",
+  "define": "배당락(Ex-dividend)은 배당을 받을 권리가 없어진 상태, 또는 그 권리가 없어지는 날이에요. 배당은 기준일까지 주식을 갖고 있어야 받을 수 있어서, 배당락일 이후에 산 주식에는 그해 배당이 붙지 않아요.",
+  "dates": [
+   "2026-12-25"
+  ],
+  "links": [
+   {
+    "date": "2026-12-25",
+    "url": "https://eco.happylife9004.com/economy-20261225-kospi-chip-export-bitcoin-options/"
    }
   ],
   "more": []
@@ -742,6 +798,34 @@
   "more": []
  },
  {
+  "word": "신용등급",
+  "define": "신용등급(Credit Rating)은 기업이나 나라가 빚을 갚을 능력을 신용평가사가 등급으로 매긴 거예요. 보통 AAA에서 D까지 글자로 나타내고, 등급이 낮아지면 돈을 빌릴 때 이자를 더 줘야 할 수 있어요.",
+  "dates": [
+   "2026-12-24"
+  ],
+  "links": [
+   {
+    "date": "2026-12-24",
+    "url": "https://eco.happylife9004.com/economy-20261224-kospi-pce-bitcoin-etf/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "실질금리",
+  "define": "실질금리(Real interest rate)는 명목금리에서 물가상승률을 뺀 금리예요. 예금 이자가 3%여도 물가가 3% 오르면 실제로 늘어난 구매력은 거의 없기 때문에, 물가를 뺀 금리를 따로 봐요.",
+  "dates": [
+   "2026-12-26"
+  ],
+  "links": [
+   {
+    "date": "2026-12-26",
+    "url": "https://eco.happylife9004.com/economy-20261226-us-stocks-tokyo-cpi-bitcoin-coinbase/"
+   }
+  ],
+  "more": []
+ },
+ {
   "word": "양자내성암호(PQC)",
   "define": "양자내성암호(PQC)는 아주 강력한 양자컴퓨터로도 풀기 어렵게 설계한 새 암호 방식이에요. 지금 쓰는 일부 암호가 먼 미래에 뚫릴 수 있다는 우려 때문에 미리 바꾸자는 표준이에요.",
   "dates": [
@@ -821,6 +905,20 @@
    {
     "date": "2026-10-26",
     "url": "https://eco.happylife9004.com/economy-20261026-oil-fomc-bitcoin/"
+   }
+  ],
+  "more": []
+ },
+ {
+  "word": "잠재성장률",
+  "define": "잠재성장률(Potential Growth Rate)은 물가를 자극하지 않으면서 한 나라가 중장기로 낼 수 있는 성장률이에요. 그해 경기 등락으로 나오는 성장률과 달리 노동·자본·기술 같은 생산 능력으로 정해지는 기초 체력에 가까워요.",
+  "dates": [
+   "2026-12-23"
+  ],
+  "links": [
+   {
+    "date": "2026-12-23",
+    "url": "https://eco.happylife9004.com/economy-20261223-kospi-growth-bitcoin-etf/"
    }
   ],
   "more": []
