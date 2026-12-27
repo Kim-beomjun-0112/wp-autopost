@@ -7076,6 +7076,24 @@
   "page": "https://run-42195.com/race-detail.html?id=r379"
  },
  {
+  "id": "r420",
+  "title": "2027 서울 불암산트레일",
+  "region": "seoul",
+  "date": "2027-01-09",
+  "location": "서울 노원구 불암산자연공원관리사무소",
+  "price": 30500,
+  "courses": [
+   "12K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-28",
+   "end": "2027-01-08"
+  },
+  "applyUrl": null,
+  "description": "불암산자연공원관리사무소에서 출발해 12km 코스로 열리는 겨울 트레일런입니다. 오전 9시 출발이며 접수는 1월 8일까지입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r420"
+ },
+ {
   "id": "r380",
   "title": "제21회 여수해양마라톤대회",
   "region": "jeolla",
@@ -7155,6 +7173,25 @@
   "page": "https://run-42195.com/race-detail.html?id=r381"
  },
  {
+  "id": "r421",
+  "title": "스노우 트레일 런 태백 2027",
+  "region": "gangwon",
+  "date": "2027-01-24",
+  "location": "강원 태백시 태백 고원체육관",
+  "price": "30km 85,000원 · 17km 70,000원",
+  "courses": [
+   "30K",
+   "17K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-25",
+   "end": "2026-12-31"
+  },
+  "applyUrl": "https://snowtrail.kr",
+  "description": "태백 고원체육관 일대에서 30km·17km 코스로 열리는 겨울 트레일런입니다. 오전 8시 출발이며 접수는 12월 31일까지입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r421"
+ },
+ {
   "id": "r407",
   "title": "2027 전국마라톤협회 제주 10km 마라톤",
   "region": "jeju",
@@ -7171,6 +7208,66 @@
   "applyUrl": null,
   "description": "전국마라톤협회가 주최하는 제주 10km 대회로, 서귀포 효돈 일대에서 열릴 예정입니다. 장소는 변경될 수 있어 공식 공지를 확인해야 합니다.",
   "page": "https://run-42195.com/race-detail.html?id=r407"
+ },
+ {
+  "id": "r423",
+  "title": "대관령시리즈 겨울편 트레일런&트레킹",
+  "region": "gangwon",
+  "date": "2027-01-30",
+  "location": "강원 평창군 대관령 하늘목장",
+  "price": "11km 80,000원 · 5km 50,000원 · 키즈런 30,000원",
+  "courses": [
+   "11K",
+   "5K",
+   "키즈런 1.2K",
+   "키즈런 600m"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-23",
+   "end": "2027-01-08"
+  },
+  "applyUrl": "https://daegwallyeongrun.com/ko/races/go-winter",
+  "description": "대관령 하늘목장에서 열리는 겨울 트레일런&트레킹으로 11km·5km 코스와 어린이용 1.2km·600m 키즈런이 있습니다. 오전 9시 30분 출발이며 접수는 1월 8일까지입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r423"
+ },
+ {
+  "id": "r422",
+  "title": "2027 동계훈련마라톤대회",
+  "region": "gyeonggi",
+  "date": "2027-01-30",
+  "location": "경기 화성시 궁평항 에코팜 테마파크",
+  "price": null,
+  "courses": [
+   "32km",
+   "하프",
+   "10K"
+  ],
+  "applyPeriod": {
+   "start": null,
+   "end": null
+  },
+  "applyUrl": "https://kihogprun.co.kr/",
+  "description": "화성 궁평항 에코팜 테마파크에서 32km·하프·10km 코스로 열리는 동계 훈련 대회입니다. 오전 9시 30분부터 코스별로 출발하며 참가 인원은 결제 완료 기준 선착순 3,000명입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r422"
+ },
+ {
+  "id": "r424",
+  "title": "2027 평창 대관령 알몸마라톤",
+  "region": "gangwon",
+  "date": "2027-01-31",
+  "location": "강원 평창군 대관령눈꽃축제장",
+  "price": "10km 55,000원 · 5km 50,000원",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-19",
+   "end": "2027-01-31"
+  },
+  "applyUrl": "https://mara1080.com/event/d243ad5f-f193-4e72-9c7e-c46969437cf8/registration/apply",
+  "description": "대관령눈꽃축제장에서 10km·5km 코스로 열리는 겨울 이색 마라톤입니다. 오전 10시 30분 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r424"
  },
  {
   "id": "r372",
@@ -7190,6 +7287,25 @@
   "applyUrl": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
   "description": "전국마라톤협회가 주최하는 겨울 대회로, 고흥만 수변노을공원에서 10km와 5km 코스로 열립니다. 오전 9시 출발입니다.",
   "page": "https://run-42195.com/race-detail.html?id=r372"
+ },
+ {
+  "id": "r425",
+  "title": "2027 초코런",
+  "region": "seoul",
+  "date": "2027-02-14",
+  "location": "서울 양천구 신정교 하부 육상트랙구장",
+  "price": 50000,
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-25",
+   "end": "2027-01-27"
+  },
+  "applyUrl": null,
+  "description": "안양천 신정교 하부 육상트랙구장에서 10km·5km 코스로 열립니다. 오전 9시 출발이며 참가비는 코스 구분 없이 5만 원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r425"
  },
  {
   "id": "r408",
@@ -7332,6 +7448,27 @@
   "page": "https://run-42195.com/race-detail.html?id=r383"
  },
  {
+  "id": "r426",
+  "title": "2027 고구려마라톤",
+  "region": "seoul",
+  "date": "2027-02-28",
+  "location": "서울 광진구 한강시민공원 뚝섬유원지 수변무대",
+  "price": "풀·하프·32km 60,000원 · 10km 50,000원",
+  "courses": [
+   "풀",
+   "하프",
+   "32km",
+   "10K"
+  ],
+  "applyPeriod": {
+   "start": "2026-11-20",
+   "end": "2027-01-21"
+  },
+  "applyUrl": "https://runable.me/product/22062?comp=21523",
+  "description": "한강시민공원 뚝섬유원지 수변무대에서 풀·하프·32km·10km 코스로 열립니다. 오전 8시 출발입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r426"
+ },
+ {
   "id": "r409",
   "title": "2027 경기수원국제하프마라톤",
   "region": "gyeonggi",
@@ -7393,6 +7530,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r010"
  },
  {
+  "id": "r427",
+  "title": "2027 서대문독립민주마라톤",
+  "region": "seoul",
+  "date": "2027-03-01",
+  "location": "서울 서대문구 서대문형무소역사관",
+  "price": "10km 60,000원 · 5.18km 60,000원 · 3.1km 걷기 40,000원",
+  "courses": [
+   "10K",
+   "5.18K",
+   "3.1K 걷기"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-14",
+   "end": "2027-01-28"
+  },
+  "applyUrl": "https://sdmrun.com",
+  "description": "삼일절에 서대문형무소역사관 일대에서 10km 독립길·5.18km 민주길·3.1km 만세길 걷기로 진행됩니다. 오전 7시 첫 출발이며 정원이 차면 접수 기간 중에도 조기 마감될 수 있습니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r427"
+ },
+ {
   "id": "r384",
   "title": "2027 머니투데이방송 삼일절 마라톤",
   "region": "seoul",
@@ -7433,6 +7590,26 @@
   "page": "https://run-42195.com/race-detail.html?id=r417"
  },
  {
+  "id": "r428",
+  "title": "제15회 안중근 평화 마라톤",
+  "region": "seoul",
+  "date": "2027-03-07",
+  "location": "서울 영등포구 여의도한강공원 물빛광장",
+  "price": 50000,
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-04",
+   "end": "2027-02-28"
+  },
+  "applyUrl": "https://ajgrun.kr/join/register.asp",
+  "description": "여의도한강공원 물빛광장에서 하프·10km·5km 코스로 열리는 제15회 대회입니다. 오전 8시 출발이며 참가비는 코스 구분 없이 5만 원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r428"
+ },
+ {
   "id": "r389",
   "title": "2027 부천국제10km로드레이스",
   "region": "gyeonggi",
@@ -7450,6 +7627,26 @@
   "applyUrl": "https://bskrun.co.kr/",
   "description": "부천시육상연맹이 여는 로드레이스로, 부천시청 차없는거리에서 10km와 3.5km 건강달리기로 진행됩니다. 오전 8시 출발입니다.",
   "page": "https://run-42195.com/race-detail.html?id=r389"
+ },
+ {
+  "id": "r429",
+  "title": "제5회 코리아오픈 레이스",
+  "region": "seoul",
+  "date": "2027-03-13",
+  "location": "서울 광진구 뚝섬한강공원 수변광장",
+  "price": "하프 60,000원 · 10km 55,000원 · 5km 40,000원 (마니아 구분 별도)",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-18",
+   "end": "2027-01-31"
+  },
+  "applyUrl": null,
+  "description": "뚝섬한강공원 수변광장에서 하프·10km·5km 코스로 열리는 제5회 대회입니다. 오전 9시 출발이며 정원이 차면 접수 기간 중에도 조기 마감될 수 있습니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r429"
  },
  {
   "id": "r402",
@@ -7490,6 +7687,26 @@
   "applyUrl": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29/registration/apply",
   "description": "전국마라톤협회가 여는 금산 마라톤으로 금산인삼엑스포주차장에서 하프·10km·5km 코스로 진행됩니다. 오전 9시 출발이며 접수 마감일은 공식 페이지에서 확인해야 합니다.",
   "page": "https://run-42195.com/race-detail.html?id=r385"
+ },
+ {
+  "id": "r430",
+  "title": "제2회 청춘레이스",
+  "region": "seoul",
+  "date": "2027-03-14",
+  "location": "서울 우이천 다목적광장",
+  "price": 50000,
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-01",
+   "end": "2027-03-07"
+  },
+  "applyUrl": "https://youngrace.kr/join/register.asp",
+  "description": "우이천 다목적광장에서 하프·10km·5km 코스로 열리는 제2회 대회입니다. 오전 9시 출발이며 참가비는 코스 구분 없이 5만 원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r430"
  },
  {
   "id": "r410",
@@ -7548,6 +7765,26 @@
   "applyUrl": "http://koreatrail.net/home/main.php?link=event&einc=eindex&csno=20220129141659&opp=20260326180029",
   "description": "한국트레일러너연맹 주관으로 동대입구역 6번 출구에서 09:00에 출발해 남산을 달리는 15km·8km 트레일 대회다. 접수는 2027년 3월 10일까지 받는다.",
   "page": "https://run-42195.com/race-detail.html?id=r342"
+ },
+ {
+  "id": "r431",
+  "title": "제17회 여의도 벚꽃 마라톤대회",
+  "region": "seoul",
+  "date": "2027-03-20",
+  "location": "서울 양천구 신정교 하부 육상트랙구장",
+  "price": 50000,
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "applyPeriod": {
+   "start": "2026-12-16",
+   "end": "2027-02-22"
+  },
+  "applyUrl": null,
+  "description": "제17회 대회로 신정교 하부 육상트랙구장에서 하프·10km·5km 코스로 열립니다. 오전 9시 출발이며 참가비는 코스 구분 없이 5만 원입니다.",
+  "page": "https://run-42195.com/race-detail.html?id=r431"
  },
  {
   "id": "r404",
